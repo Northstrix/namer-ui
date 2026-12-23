@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { componentsMetadata } from "@/lib/component-meta";
+import { componentNavItems } from "@/lib/component-nav";
 import { showcaseItems } from "@/app/(showcase)/showcase/page";
-import { db } from "@/lib/firebase";
+import { db, isMockFirebaseMode } from "@/lib/firebase";
+import { cleanMockMetricKey, initializeMockMetrics } from "@/lib/mockFirebaseStore";
 import {
   doc,
   getDoc,
@@ -35,34 +36,19 @@ const getShowcaseCardClickEvent = (
     langs.map((lang) => `showcase-card:${id}:clicked:${lang}`)
   );
 
-const cleanMetricKey = (str: string) =>
-  str.replace(/[.#$\[\]/ ]+/g, "_").toLowerCase();
-
 function Console({ logs }: { logs: string[] }) {
   return (
     <div
       role="log"
       aria-live="polite"
       tabIndex={0}
-      style={{
-        backgroundColor: "#121228",
-        borderRadius: 8,
-        flexGrow: 1,
-        overflowY: "auto",
-        padding: 14,
-        fontFamily: "monospace",
-        fontSize: 14,
-        color: "#aaddff",
-        maxHeight: "95vh",
-        border: "1px solid #444",
-        whiteSpace: "pre-wrap",
-        wordBreak: "break-word",
-      }}
+      className="flex-1 overflow-y-auto rounded-lg border border-border bg-surface-recessed p-3.5 font-mono text-sm text-foreground/90 whitespace-pre-wrap break-words"
+      style={{ maxHeight: "95vh" }}
     >
       {logs.length > 0 ? (
         logs.map((logMsg, i) => <div key={i}>{logMsg}</div>)
       ) : (
-        <p style={{ color: "#777" }}>No logs yet.</p>
+        <p className="text-muted-foreground">No logs yet.</p>
       )}
     </div>
   );
@@ -74,12 +60,20 @@ export default function NextjsAppMetrics() {
 
   const addLog = (msg: string) => {
     setLogs((prev) => [...prev, msg]);
-    console.log(msg);
   };
 
-  const metricsDocRef = doc(db, "data", "nextjsAppMetrics");
-
   async function initializeFields(fieldsToCreate: string[]) {
+    if (isMockFirebaseMode || !db) {
+      const { createdCount, totalCount } = initializeMockMetrics(fieldsToCreate);
+      if (createdCount > 0) {
+        addLog(`Mock Firebase store: initialized ${createdCount} metric fields (${totalCount} total).`);
+      } else {
+        addLog(`Mock Firebase store: all ${totalCount} metric fields already exist.`);
+      }
+      return;
+    }
+
+    const metricsDocRef = doc(db, "data", "nextjsAppMetrics");
     try {
       const snap = await getDoc(metricsDocRef);
       const existing = snap.exists() ? snap.data() : {};
@@ -89,12 +83,12 @@ export default function NextjsAppMetrics() {
       }
       if (Object.keys(toCreate).length > 0) {
         await setDoc(metricsDocRef, toCreate, { merge: true });
-        addLog(`✅ Created ${Object.keys(toCreate).length} metric fields.`);
+        addLog(`Created ${Object.keys(toCreate).length} metric fields.`);
       } else {
-        addLog("ℹ️ All metric fields already exist. No fields created.");
+        addLog("All metric fields already exist. No fields created.");
       }
     } catch (err: any) {
-      addLog(`❌ Initialization error: ${err.message || err.toString()}`);
+      addLog(`Initialization error: ${err.message || err.toString()}`);
     }
   }
 
@@ -103,19 +97,19 @@ export default function NextjsAppMetrics() {
 
     const metrics: string[] = [];
 
-    for (const { id } of componentsMetadata) {
+    for (const { id } of componentNavItems) {
       for (const suffix of EVENT_SUFFIXES) {
         for (const lang of LANGUAGES) {
-          metrics.push(cleanMetricKey(`${id}:${suffix}:${lang}`));
+          metrics.push(cleanMockMetricKey(`${id}:${suffix}:${lang}`));
         }
       }
     }
 
-    metrics.push(...get21stDevLinkEvents(componentsMetadata, LANGUAGES).map(cleanMetricKey));
+    metrics.push(...get21stDevLinkEvents(componentNavItems, LANGUAGES).map(cleanMockMetricKey));
 
-    metrics.push(...CUSTOM_EVENTS.map(cleanMetricKey));
+    metrics.push(...CUSTOM_EVENTS.map(cleanMockMetricKey));
 
-    metrics.push(...getShowcaseCardClickEvent(showcaseItems, LANGUAGES).map(cleanMetricKey));
+    metrics.push(...getShowcaseCardClickEvent(showcaseItems, LANGUAGES).map(cleanMockMetricKey));
 
     await initializeFields(metrics);
 
@@ -124,48 +118,19 @@ export default function NextjsAppMetrics() {
 
   return (
     <section
-      style={{
-        maxWidth: 720,
-        margin: "2rem auto",
-        fontFamily: "Arial, sans-serif",
-        backgroundColor: "#1e1e2f",
-        color: "#ddd",
-        borderRadius: 8,
-        padding: "24px 32px",
-        boxShadow: "0 0 12px rgba(0,0,0,0.8)",
-        display: "flex",
-        flexDirection: "column",
-        height: "95vh",
-      }}
+      className="mx-auto my-8 flex h-[95vh] max-w-[720px] flex-col rounded-xl border border-border bg-surface-base px-8 py-6 text-foreground shadow-lg"
     >
-      <h2 style={{ color: "#a5c8ff", marginBottom: "0.5em" }}>
-        Firebase Analytics: Initialize Metrics
+      <h2 className="mb-2 text-xl font-semibold text-foreground">
+        Analytics: Initialize Metrics {isMockFirebaseMode ? "(Local Mock Store)" : ""}
       </h2>
-      <p
-        style={{
-          fontSize: "1rem",
-          lineHeight: 1.4,
-          color: "#bbb",
-          marginBottom: "1.5rem",
-        }}
-      >
-        Creates missing Firestore metric fields initialized to 0 for all tracked events and languages.
+      <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
+        Creates missing metric fields initialized to 0 for all tracked events and languages.
       </p>
-      <div style={{ marginBottom: 32 }}>
+      <div className="mb-8">
         <button
           onClick={initializeAllMetrics}
           disabled={initializing}
-          style={{
-            backgroundColor: "#3a3a6e",
-            border: "none",
-            borderRadius: 8,
-            padding: "0.6em 1.4em",
-            fontSize: "1rem",
-            fontWeight: 600,
-            color: "#e0e0ff",
-            cursor: initializing ? "not-allowed" : "pointer",
-            opacity: initializing ? 0.5 : 1,
-          }}
+          className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
         >
           {initializing ? "Initializing..." : "Initialize All Metrics"}
         </button>

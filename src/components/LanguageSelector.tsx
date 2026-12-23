@@ -35,15 +35,20 @@ function WheelPicker({
   ...props
 }: React.ComponentProps<typeof WheelPickerPrimitive.WheelPicker>) {
   return (
-    <WheelPickerPrimitive.WheelPicker
-      classNames={{
-        optionItem: "text-muted-foreground",
-        highlightWrapper:
-          "bg-[var(--language-selector-center-line-bg,#39bdff)] text-[hsl(var(--accent-foreground))]",
-        ...classNames,
-      }}
-      {...props}
-    />
+    <WheelPickerPrimitive.WheelPickerWrapper className="w-full">
+      <WheelPickerPrimitive.WheelPicker
+        optionItemHeight={38}
+        visibleCount={12}
+        classNames={{
+          optionItem: "text-muted-foreground text-sm",
+          highlightWrapper:
+            "bg-[#232323] text-foreground rounded-md border border-[var(--border-subtle)]",
+          highlightItem: "text-foreground font-medium text-sm",
+          ...classNames,
+        }}
+        {...props}
+      />
+    </WheelPickerPrimitive.WheelPickerWrapper>
   );
 }
 
@@ -103,19 +108,19 @@ export const LanguageSelector = React.forwardRef<
             transition={{ duration: ANIMATION_DURATION, ease: "easeInOut" }}
             tabIndex={-1}
             onClick={(e) => e.stopPropagation()}
-            className="relative rounded-lg shadow-xl p-4 md:p-6 min-w-[240px] max-w-[90vw] border flex flex-col items-center outline-none"
+            className="relative rounded-xl shadow-2xl p-4 md:p-6 min-w-[240px] max-w-[90vw] border flex flex-col items-center outline-none"
             style={{
-              backgroundColor: `hsl(var(--background))`,
-              borderColor: `hsl(var(--border))`,
+              backgroundColor: "var(--surface-card)",
+              borderColor: "var(--border-elevated)",
               boxShadow:
-                "0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0,0,0,0.1)",
+                "0 20px 36px -8px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255,255,255,0.05)",
             }}
           >
             <div
               className="w-full rounded-md mb-4 md:mb-7 overflow-hidden flex justify-center"
               style={{
-                backgroundColor: "var(--language-selector-list-bg, hsl(var(--card), 0.95))",
-                border: `1px solid hsl(var(--border))`,
+                backgroundColor: "var(--language-selector-list-bg, var(--surface-recessed))",
+                border: "1px solid var(--border-subtle)",
               }}
             >
               <WheelPicker

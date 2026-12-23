@@ -1,15 +1,13 @@
 "use client";
 
 import { useApp } from "@/context/app-context";
-import { db } from "@/lib/firebase";
+import { db, isMockFirebaseMode } from "@/lib/firebase";
+import { cleanMockMetricKey, incrementMockMetric } from "@/lib/mockFirebaseStore";
 import { doc, updateDoc, setDoc, increment } from "firebase/firestore";
 import { useState } from "react";
 
 const ANALYTICS_ENABLED = true;
 const LOGGING_ENABLED = false;
-
-const cleanMetricKey = (str: string) =>
-  str.replace(/[.#$\[\]/ ]+/g, "_").toLowerCase();
 
 export function useMetrics() {
   const { lang } = useApp(); // detect current language inside hook
@@ -21,8 +19,6 @@ export function useMetrics() {
     console.log(msg);
   };
 
-  const metricsDocRef = doc(db, "data", "nextjsAppMetrics");
-
   // baseMetricKey is without language suffix
   async function sendAnalyticsIncrement(baseMetricKey: string): Promise<void> {
     if (!ANALYTICS_ENABLED) {
@@ -30,9 +26,17 @@ export function useMetrics() {
       return;
     }
 
-    // Append language here dynamically
     const fullMetricKey = `${baseMetricKey}:${lang}`;
-    const safeKey = cleanMetricKey(fullMetricKey);
+    const safeKey = cleanMockMetricKey(fullMetricKey);
+
+    // LocalStorage / memory-backed mock Firebase store when Firebase env vars are absent
+    if (isMockFirebaseMode || !db) {
+      const result = incrementMockMetric(safeKey, 1);
+      addLog(`[Mock Firebase] Incremented metric '${result.key}' -> ${result.value}`);
+      return;
+    }
+
+    const metricsDocRef = doc(db, "data", "nextjsAppMetrics");
 
     try {
       await updateDoc(metricsDocRef, {

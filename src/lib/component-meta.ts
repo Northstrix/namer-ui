@@ -1,64 +1,93 @@
 
 import type { ComponentType } from "react";
-import ChronicleButtonPreviewDemo from '@/app/the-actual-components/chronicle-button/demo-preview';
-import ChronicleButtonFullPageDemo from '@/app/the-actual-components/chronicle-button/demo-full-page';
-import RefinedChronicleButtonPreviewDemo from '@/app/the-actual-components/refined-chronicle-button/demo-preview';
-import RefinedChronicleButtonFullPageDemo from '@/app/the-actual-components/refined-chronicle-button/demo-full-page';
-import SliderHeroSectionFullPageDemo from '@/app/the-actual-components/slider-hero-section/demo-full-page';
-import RadioButtonPreviewDemo from '@/app/the-actual-components/radio-button/demo-preview';
-import RadioButtonFullPageDemo from '@/app/the-actual-components/radio-button/demo-full-page';
-import BauhausFileCardFullPageDemo from '@/app/the-actual-components/bauhaus-file-card/demo-full-page';
-import SpiralPreviewDemo from '@/app/the-actual-components/spiral/demo-preview';
-import SpiralFullPageDemo from '@/app/the-actual-components/spiral/demo-full-page';
-import HalomotButtonPreviewDemo from "@/app/the-actual-components/halomot-button/demo-preview";
-import HalomotButtonFullPageDemo from "@/app/the-actual-components/halomot-button/demo-full-page";
-import ProjectShowcaseFullPageDemo from "@/app/the-actual-components/project-showcase/demo-full-page"
-import TruncatingNavbarFullPageDemo from "@/app/the-actual-components/truncating-navbar/demo-full-page";
-import CircularTestimonialsFullPageDemo from "@/app/the-actual-components/circular-testimonials/demo-full-page";
-import FloatingLabelInputPreviewDemo from '@/app/the-actual-components/floating-label-input/demo-preview';
-import FloatingLabelInputFullPageDemo from '@/app/the-actual-components/floating-label-input/demo-full-page';
-import InflectedCardFullPageDemo from '@/app/the-actual-components/inflected-card/demo-full-page';
-import SplashedPushNotificationsFullPageDemo from '@/app/the-actual-components/splashed-push-notifications/demo-full-page';
-import FishyButtonPreviewDemo from '@/app/the-actual-components/fishy-button/demo-preview';
-import FishyButtonFullPageDemo from '@/app/the-actual-components/fishy-button/demo-full-page';
-import FishyFileDropFullPageDemo from '@/app/the-actual-components/fishy-file-drop/demo-full-page';
-import WonderlandCardFullPageDemo from '@/app/the-actual-components/wonderland-card/demo-full-page';
-import BentoGridFullPageDemo from '@/app/the-actual-components/bento-grid/demo-full-page';
-import ShamayimToggleSwitchFullPageDemo from '@/app/the-actual-components/shamayim-toggle-switch/demo-full-page';
-import MagicTextPreviewDemo from '@/app/the-actual-components/magic-text/demo-preview';
-import MagicTextFullPageDemo from '@/app/the-actual-components/magic-text/demo-full-page';
-import MetamorphicLoaderPreviewDemo from '@/app/the-actual-components/metamorphic-loader/demo-preview';
-import MetamorphicLoaderFullPageDemo from '@/app/the-actual-components/metamorphic-loader/demo-full-page';
-import MultiColoredTextPreviewDemo from '@/app/the-actual-components/multi-colored-text/demo-preview';
-import MultiColoredTextFullPageDemo from '@/app/the-actual-components/multi-colored-text/demo-full-page';
-import PositionAwareButtonPreviewDemo from '@/app/the-actual-components/position-aware-button/demo-preview';
-import PositionAwareButtonFullPageDemo from '@/app/the-actual-components/position-aware-button/demo-full-page';
-import BaubleToggleFullPageDemo from '@/app/the-actual-components/bauble-toggle/demo-full-page';
-import LoginFormFullPageDemo from '@/app/the-actual-components/login-form/demo-full-page';
-import AnimatedTestimonialsFullPageDemo from "@/app/the-actual-components/animated-testimonials/demo-full-page";
-import TextSwapPreviewDemo from '@/app/the-actual-components/text-swap/demo-preview';
-import TextSwapFullPageDemo from '@/app/the-actual-components/text-swap/demo-full-page';
-import CustomCheckboxPreviewDemo from '@/app/the-actual-components/custom-checkbox/demo-preview';
-import CustomCheckboxFullPageDemo from '@/app/the-actual-components/custom-checkbox/demo-full-page';
-import SatelliteToastFullPageDemo from '@/app/the-actual-components/satellite-toast/demo-full-page';
-import CalendarPreviewDemo from '@/app/the-actual-components/calendar/demo-preview';
-import CalendarFullPageDemo from '@/app/the-actual-components/calendar/demo-full-page';
-import SubmitCardPreviewDemo from '@/app/the-actual-components/submit-card/demo-preview';
-import SubmitCardFullPageDemo from '@/app/the-actual-components/submit-card/demo-full-page';
-import HalloweenSubmitCardPreviewDemo from '@/app/the-actual-components/halloween-submit-card/demo-preview';
-import HalloweenSubmitCardFullPageDemo from '@/app/the-actual-components/halloween-submit-card/demo-full-page';
-import CustomSliderPreviewDemo from "@/app/the-actual-components/custom-slider/demo-preview";
-import CustomSliderFullPageDemo from "@/app/the-actual-components/custom-slider/demo-full-page";
-import ColorCardPreviewDemo from "@/app/the-actual-components/color-card/demo-preview";
-import ColorCardFullPageDemo from "@/app/the-actual-components/color-card/demo-full-page";
-import HolographicCardFullPageDemo from "@/app/the-actual-components/holographic-card/demo-full-page";
-import ColorPickerFullPageDemo from "@/app/the-actual-components/color-picker/demo-full-page";
-import WordCardFullPageDemo from "@/app/the-actual-components/word-card/demo-full-page";
-import ShimmerAccordionFullPageDemo from "@/app/the-actual-components/shimmer-accordion/demo-full-page";
-import FancySliderFullPageDemo from "@/app/the-actual-components/fancy-slider/demo-full-page";
-import DynamicNodesFullPageDemo from "@/app/the-actual-components/dynamic-nodes/demo-full-page";
-import ShiftingTextFullPageDemo from "@/app/the-actual-components/shifting-text/demo-full-page";
-import ShiftingTexPreviewDemo from "@/app/the-actual-components/shifting-text/demo-preview";
+import dynamic from "next/dynamic";
+
+const ChronicleButtonPreviewDemo = dynamic(() => import('@/app/the-actual-components/chronicle-button/demo-preview'), { ssr: false });
+const ChronicleButtonFullPageDemo = dynamic(() => import('@/app/the-actual-components/chronicle-button/demo-full-page'), { ssr: false });
+const RefinedChronicleButtonPreviewDemo = dynamic(() => import('@/app/the-actual-components/refined-chronicle-button/demo-preview'), { ssr: false });
+const RefinedChronicleButtonFullPageDemo = dynamic(() => import('@/app/the-actual-components/refined-chronicle-button/demo-full-page'), { ssr: false });
+const SliderHeroSectionFullPageDemo = dynamic(() => import('@/app/the-actual-components/slider-hero-section/demo-full-page'), { ssr: false });
+const RadioButtonPreviewDemo = dynamic(() => import('@/app/the-actual-components/radio-button/demo-preview'), { ssr: false });
+const RadioButtonFullPageDemo = dynamic(() => import('@/app/the-actual-components/radio-button/demo-full-page'), { ssr: false });
+const BauhausFileCardFullPageDemo = dynamic(() => import('@/app/the-actual-components/bauhaus-file-card/demo-full-page'), { ssr: false });
+const SpiralPreviewDemo = dynamic(() => import('@/app/the-actual-components/spiral/demo-preview'), { ssr: false });
+const SpiralFullPageDemo = dynamic(() => import('@/app/the-actual-components/spiral/demo-full-page'), { ssr: false });
+const HalomotButtonPreviewDemo = dynamic(() => import("@/app/the-actual-components/halomot-button/demo-preview"), { ssr: false });
+const HalomotButtonFullPageDemo = dynamic(() => import("@/app/the-actual-components/halomot-button/demo-full-page"), { ssr: false });
+const ProjectShowcaseFullPageDemo = dynamic(() => import("@/app/the-actual-components/project-showcase/demo-full-page"), { ssr: false });
+const TruncatingNavbarFullPageDemo = dynamic(() => import("@/app/the-actual-components/truncating-navbar/demo-full-page"), { ssr: false });
+const CircularTestimonialsFullPageDemo = dynamic(() => import("@/app/the-actual-components/circular-testimonials/demo-full-page"), { ssr: false });
+const FloatingLabelInputPreviewDemo = dynamic(() => import('@/app/the-actual-components/floating-label-input/demo-preview'), { ssr: false });
+const FloatingLabelInputFullPageDemo = dynamic(() => import('@/app/the-actual-components/floating-label-input/demo-full-page'), { ssr: false });
+const InflectedCardFullPageDemo = dynamic(() => import('@/app/the-actual-components/inflected-card/demo-full-page'), { ssr: false });
+const SplashedPushNotificationsFullPageDemo = dynamic(() => import('@/app/the-actual-components/splashed-push-notifications/demo-full-page'), { ssr: false });
+const FishyButtonPreviewDemo = dynamic(() => import('@/app/the-actual-components/fishy-button/demo-preview'), { ssr: false });
+const FishyButtonFullPageDemo = dynamic(() => import('@/app/the-actual-components/fishy-button/demo-full-page'), { ssr: false });
+const FishyFileDropFullPageDemo = dynamic(() => import('@/app/the-actual-components/fishy-file-drop/demo-full-page'), { ssr: false });
+const WonderlandCardPreviewDemo = dynamic(() => import('@/app/the-actual-components/wonderland-card/demo-preview'), { ssr: false });
+const WonderlandCardFullPageDemo = dynamic(() => import('@/app/the-actual-components/wonderland-card/demo-full-page'), { ssr: false });
+const BentoGridFullPageDemo = dynamic(() => import('@/app/the-actual-components/bento-grid/demo-full-page'), { ssr: false });
+const ShamayimToggleSwitchFullPageDemo = dynamic(() => import('@/app/the-actual-components/shamayim-toggle-switch/demo-full-page'), { ssr: false });
+const MagicTextPreviewDemo = dynamic(() => import('@/app/the-actual-components/magic-text/demo-preview'), { ssr: false });
+const MagicTextFullPageDemo = dynamic(() => import('@/app/the-actual-components/magic-text/demo-full-page'), { ssr: false });
+const MetamorphicLoaderPreviewDemo = dynamic(() => import('@/app/the-actual-components/metamorphic-loader/demo-preview'), { ssr: false });
+const MetamorphicLoaderFullPageDemo = dynamic(() => import('@/app/the-actual-components/metamorphic-loader/demo-full-page'), { ssr: false });
+const MultiColoredTextPreviewDemo = dynamic(() => import('@/app/the-actual-components/multi-colored-text/demo-preview'), { ssr: false });
+const MultiColoredTextFullPageDemo = dynamic(() => import('@/app/the-actual-components/multi-colored-text/demo-full-page'), { ssr: false });
+const PositionAwareButtonPreviewDemo = dynamic(() => import('@/app/the-actual-components/position-aware-button/demo-preview'), { ssr: false });
+const PositionAwareButtonFullPageDemo = dynamic(() => import('@/app/the-actual-components/position-aware-button/demo-full-page'), { ssr: false });
+const BaubleToggleFullPageDemo = dynamic(() => import('@/app/the-actual-components/bauble-toggle/demo-full-page'), { ssr: false });
+const LoginFormFullPageDemo = dynamic(() => import('@/app/the-actual-components/login-form/demo-full-page'), { ssr: false });
+const AnimatedTestimonialsFullPageDemo = dynamic(() => import("@/app/the-actual-components/animated-testimonials/demo-full-page"), { ssr: false });
+const TextSwapPreviewDemo = dynamic(() => import('@/app/the-actual-components/text-swap/demo-preview'), { ssr: false });
+const TextSwapFullPageDemo = dynamic(() => import('@/app/the-actual-components/text-swap/demo-full-page'), { ssr: false });
+const CustomCheckboxPreviewDemo = dynamic(() => import('@/app/the-actual-components/custom-checkbox/demo-preview'), { ssr: false });
+const CustomCheckboxFullPageDemo = dynamic(() => import('@/app/the-actual-components/custom-checkbox/demo-full-page'), { ssr: false });
+const SatelliteToastFullPageDemo = dynamic(() => import('@/app/the-actual-components/satellite-toast/demo-full-page'), { ssr: false });
+const CalendarPreviewDemo = dynamic(() => import('@/app/the-actual-components/calendar/demo-preview'), { ssr: false });
+const CalendarFullPageDemo = dynamic(() => import('@/app/the-actual-components/calendar/demo-full-page'), { ssr: false });
+const SubmitCardPreviewDemo = dynamic(() => import('@/app/the-actual-components/submit-card/demo-preview'), { ssr: false });
+const SubmitCardFullPageDemo = dynamic(() => import('@/app/the-actual-components/submit-card/demo-full-page'), { ssr: false });
+const HalloweenSubmitCardPreviewDemo = dynamic(() => import('@/app/the-actual-components/halloween-submit-card/demo-preview'), { ssr: false });
+const HalloweenSubmitCardFullPageDemo = dynamic(() => import('@/app/the-actual-components/halloween-submit-card/demo-full-page'), { ssr: false });
+const CustomSliderPreviewDemo = dynamic(() => import("@/app/the-actual-components/custom-slider/demo-preview"), { ssr: false });
+const CustomSliderFullPageDemo = dynamic(() => import("@/app/the-actual-components/custom-slider/demo-full-page"), { ssr: false });
+const ColorCardPreviewDemo = dynamic(() => import("@/app/the-actual-components/color-card/demo-preview"), { ssr: false });
+const ColorCardFullPageDemo = dynamic(() => import("@/app/the-actual-components/color-card/demo-full-page"), { ssr: false });
+const HolographicCardFullPageDemo = dynamic(() => import("@/app/the-actual-components/holographic-card/demo-full-page"), { ssr: false });
+const ColorPickerFullPageDemo = dynamic(() => import("@/app/the-actual-components/color-picker/demo-full-page"), { ssr: false });
+const WordCardFullPageDemo = dynamic(() => import("@/app/the-actual-components/word-card/demo-full-page"), { ssr: false });
+const ShimmerAccordionFullPageDemo = dynamic(() => import("@/app/the-actual-components/shimmer-accordion/demo-full-page"), { ssr: false });
+const FancySliderFullPageDemo = dynamic(() => import("@/app/the-actual-components/fancy-slider/demo-full-page"), { ssr: false });
+const DynamicNodesFullPageDemo = dynamic(() => import("@/app/the-actual-components/dynamic-nodes/demo-full-page"), { ssr: false });
+const ShiftingTextFullPageDemo = dynamic(() => import("@/app/the-actual-components/shifting-text/demo-full-page"), { ssr: false });
+const ShiftingTexPreviewDemo = dynamic(() => import("@/app/the-actual-components/shifting-text/demo-preview"), { ssr: false });
+const Mossy3DTextPreviewDemo = dynamic(() => import("@/app/the-actual-components/mossy-3d-text/demo-preview"), { ssr: false });
+const Mossy3DTextFullPageDemo = dynamic(() => import("@/app/the-actual-components/mossy-3d-text/demo-full-page"), { ssr: false });
+const PixelCanvasPreviewDemo = dynamic(() => import("@/app/the-actual-components/pixel-canvas/demo-preview"), { ssr: false });
+const PixelCanvasFullPageDemo = dynamic(() => import("@/app/the-actual-components/pixel-canvas/demo-full-page"), { ssr: false });
+const GlitchCrtImagePreviewDemo = dynamic(() => import("@/app/the-actual-components/glitch-crt-image/demo-preview"), { ssr: false });
+const GlitchCrtImageFullPageDemo = dynamic(() => import("@/app/the-actual-components/glitch-crt-image/demo-full-page"), { ssr: false });
+const BooleanMosaicPreviewDemo = dynamic(() => import("@/app/the-actual-components/boolean-mosaic/demo-preview"), { ssr: false });
+const BooleanMosaicFullPageDemo = dynamic(() => import("@/app/the-actual-components/boolean-mosaic/demo-full-page"), { ssr: false });
+const KineticFanLoopPreviewDemo = dynamic(() => import("@/app/the-actual-components/kinetic-fan-loop/demo-preview"), { ssr: false });
+const KineticFanLoopFullPageDemo = dynamic(() => import("@/app/the-actual-components/kinetic-fan-loop/demo-full-page"), { ssr: false });
+const SplitFlapBoardPreviewDemo = dynamic(() => import("@/app/the-actual-components/split-flap-board/demo-preview"), { ssr: false });
+const SplitFlapBoardFullPageDemo = dynamic(() => import("@/app/the-actual-components/split-flap-board/demo-full-page"), { ssr: false });
+const BezierEasingEditorPreviewDemo = dynamic(() => import("@/app/the-actual-components/bezier-easing-editor/demo-preview"), { ssr: false });
+const BezierEasingEditorFullPageDemo = dynamic(() => import("@/app/the-actual-components/bezier-easing-editor/demo-full-page"), { ssr: false });
+const CustomSwitchPreviewDemo = dynamic(() => import("@/app/the-actual-components/custom-switch/demo-preview"), { ssr: false });
+const CustomSwitchFullPageDemo = dynamic(() => import("@/app/the-actual-components/custom-switch/demo-full-page"), { ssr: false });
+const BadgeHtmlPreviewDemo = dynamic(() => import("@/app/the-actual-components/badge-html/demo-preview"), { ssr: false });
+const BadgeHtmlFullPageDemo = dynamic(() => import("@/app/the-actual-components/badge-html/demo-full-page"), { ssr: false });
+const StuddedTorusKnotPreviewDemo = dynamic(() => import("@/app/the-actual-components/studded-torus-knot/demo-preview"), { ssr: false });
+const StuddedTorusKnotFullPageDemo = dynamic(() => import("@/app/the-actual-components/studded-torus-knot/demo-full-page"), { ssr: false });
+const TurbulenceDisplacementPreviewDemo = dynamic(() => import("@/app/the-actual-components/turbulence-displacement/demo-preview"), { ssr: false });
+const TurbulenceDisplacementFullPageDemo = dynamic(() => import("@/app/the-actual-components/turbulence-displacement/demo-full-page"), { ssr: false });
+const AzulejoViewMosaicPreviewDemo = dynamic(() => import("@/app/the-actual-components/azulejo-view-mosaic/demo-preview"), { ssr: false });
+const AzulejoViewMosaicFullPageDemo = dynamic(() => import("@/app/the-actual-components/azulejo-view-mosaic/demo-full-page"), { ssr: false });
+const VhsPackPreviewDemo = dynamic(() => import("@/app/the-actual-components/vhs-pack/demo-preview"), { ssr: false });
+const VhsPackFullPageDemo = dynamic(() => import("@/app/the-actual-components/vhs-pack/demo-full-page"), { ssr: false });
 import { TranslationKey } from "./translations";
 
 export interface ComponentMetadata {
@@ -91,7 +120,15 @@ export const componentsMetadata: ComponentMetadata[] = [
     description: "chronicle_button_desc",
     demo: ChronicleButtonPreviewDemo,
     demoFullPage: ChronicleButtonFullPageDemo,
-    credit: `[Chronicle Button](https://codepen.io/Haaguitos/pen/OJrVZdJ) by [Haaguitos](https://codepen.io/Haaguitos)`,
+    credit: `[Chronicle Button](https://codepen.io/Haaguitos/pen/OJrVZdJ) by [Haaguitos](https://codepen.io/Haaguitos)
+
+Copyright (c) 2026 by Haaguitos (https://codepen.io/Haaguitos/pen/OJrVZdJ)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.`,
     usage: `// Path to the "ChronicleButton.tsx" file
 import ChronicleButton from '@/app/the-actual-components/chronicle-button/ChronicleButton'
 
@@ -180,8 +217,8 @@ const ChronicleButton: React.FC<ChronicleButtonProps> = ({
   borderRadius = "8px",
   fontFamily,
   outlinedButtonBackgroundOnHover = "transparent",
-  customBackground = "#f0f0f1",
-  customForeground = "#1a1a24",
+  customBackground = "#f0f0f0",
+  customForeground = "#1c1c1c",
   fontSize = "1.025rem",
   lineHeight = "1",
   outlineBorderWidth = "1px",
@@ -288,8 +325,8 @@ const ChronicleButton: React.FC<ChronicleButtonProps> = ({
           cursor: pointer;
           border: none;
           font-weight: 700;
-          background: #f0f0f1;
-          color: #1a1a24;
+          background: #f0f0f0;
+          color: #1c1c1c;
           transition: background 0.3s ease-in-out, color 0.3s ease-in-out,
             border 0.3s ease-in-out, padding 0.3s ease-in-out;
           will-change: background, color, border, padding;
@@ -407,8 +444,8 @@ export default ChronicleButton;
         { name: "borderRadius", type: "string", defaultValue: "8px", description: "chronicle_button_prop_borderradius", required: false },
         { name: "fontFamily", type: "string", description: "chronicle_button_prop_fontfamily", required: false },
         { name: "outlinedButtonBackgroundOnHover", type: "string", defaultValue: "transparent", description: "chronicle_button_prop_outlinedhoverbg", required: false },
-        { name: "customBackground", type: "string", defaultValue: "#f0f0f1", description: "chronicle_button_prop_custombg", required: false },
-        { name: "customForeground", type: "string", defaultValue: "#1a1a24", description: "chronicle_button_prop_customfg", required: false },
+        { name: "customBackground", type: "string", defaultValue: "#f0f0f0", description: "chronicle_button_prop_custombg", required: false },
+        { name: "customForeground", type: "string", defaultValue: "#1c1c1c", description: "chronicle_button_prop_customfg", required: false },
         { name: "fontSize", type: "string", defaultValue: "1.025rem", description: "chronicle_button_prop_fontsize", required: false },
         { name: "lineHeight", type: "string", defaultValue: "1", description: "chronicle_button_prop_lineheight", required: false },
         { name: "outlineBorderWidth", type: "string", defaultValue: "1px", description: "chronicle_button_prop_borderwidth", required: false },
@@ -422,7 +459,15 @@ export default ChronicleButton;
     demo: RefinedChronicleButtonPreviewDemo,
     demoFullPage: RefinedChronicleButtonFullPageDemo,
     dependencies: "npm install lucide-react",
-    credit: `[Chronicle Button](https://codepen.io/Haaguitos/pen/OJrVZdJ) by [Haaguitos](https://codepen.io/Haaguitos)`,
+    credit: `[Chronicle Button](https://codepen.io/Haaguitos/pen/OJrVZdJ) by [Haaguitos](https://codepen.io/Haaguitos)
+
+Copyright (c) 2026 by Haaguitos (https://codepen.io/Haaguitos/pen/OJrVZdJ)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.`,
     usage: `// Path to the "RefinedChronicleButton.tsx" file
 
 import RefinedChronicleButton from "@/app/the-actual-components/refined-chronicle-button/RefinedChronicleButton";
@@ -715,8 +760,8 @@ export default function RefinedChronicleButtonDemo() {
       <RefinedChronicleButton
         backgroundColor="#f4f4f5"
         hoverBackgroundColor="#e4e4e7"
-        textColor="#27272a"
-        hoverTextColor="#111827"
+        textColor="#262626"
+        hoverTextColor="#121212"
         fontWeight={400}
         onClick={() => console.log("Button 22 clicked")}
       >
@@ -817,7 +862,7 @@ export default function RefinedChronicleButtonDemo() {
         size="lg"
         backgroundColor="#d4d4d8"
         hoverBackgroundColor="#a1a1aa"
-        textColor="#111827"
+        textColor="#121212"
         onClick={() => console.log("Button 31 clicked")}
       >
         LargeGray
@@ -874,8 +919,8 @@ export default function RefinedChronicleButtonDemo() {
 
       {/* 36 - Titan */}
       <RefinedChronicleButton
-        backgroundColor="#374151"
-        hoverBackgroundColor="#111827"
+        backgroundColor="#373737"
+        hoverBackgroundColor="#121212"
         textColor="#f9fafb"
         hoverTextColor="#e5e7eb"
         fontWeight={900}
@@ -908,8 +953,8 @@ export default function RefinedChronicleButtonDemo() {
 
       {/* 38 - RTL Lock */}
       <RefinedChronicleButton
-        backgroundColor="#0f172a"
-        hoverBackgroundColor="#1e293b"
+        backgroundColor="#101010"
+        hoverBackgroundColor="#1e1e1e"
         textColor="#38bdf8"
         hoverTextColor="#f0fdfa"
         borderColor="#38bdf8"
@@ -2126,7 +2171,7 @@ import SliderHeroSection from '@/app/the-actual-components/slider-hero-section/S
     onOptionClick={(option) => console.log(\`Clicked item: \${option}\`)}
     onOptionHover={(option) => console.log(\`Hovered item: \${option}\`)}
     activeOptionColor="#A031EB"
-    textColor="#080810"
+    textColor="#080808"
     imageChangeInterval={3000}
     imageTransitionDuration={0.51}
     darkenImages={-0.5}
@@ -2480,8 +2525,8 @@ export default function RadioButtonTabsDemo() {
           onChange={(value: string) => setActiveTab(value)}
           defaultValue="home"
           activeBg="#f7f7fa"
-          activeFg="#24222b"
-          inactiveBg="#24222b"
+          activeFg="#242424"
+          inactiveBg="#242424"
           inactiveFg="#f7f7fa"
           hoverBg="#00a7fa"
         />
@@ -2489,9 +2534,9 @@ export default function RadioButtonTabsDemo() {
         <div
           className="tab-switcher-content"
           style={{
-            background: "#17161c",
+            background: "#171717",
             borderRadius: "10px",
-            border: "1.5px solid #312f3b",
+            border: "1.5px solid #313131",
             padding: "16px",
             minHeight: "60px",
             color: "#fff",
@@ -2551,11 +2596,11 @@ export default function RadioButton({
   onChange,
   value,
   defaultValue = options[0]?.value,
-  activeBg = "#393643",
+  activeBg = "#383838",
   activeFg = "#fff",
   inactiveBg = "none",
   inactiveFg = "#aaa",
-  hoverBg = "#23222a",
+  hoverBg = "#232323",
   gap = "14px",
   borderRadius = "8px",
   padding = "0 20px",
@@ -2565,7 +2610,7 @@ export default function RadioButton({
   itemGap = "8px",
   enableOutline = false,
   outlineWidth = "1px",
-  outlineColor = "#403d4d",
+  outlineColor = "#404040",
   height = "40px",
 }: RadioButtonProps) {
   const [internalValue, setInternalValue] = useState(defaultValue);
@@ -2647,11 +2692,11 @@ export default function RadioButton({
       { name: "onChange", type: "(value: string) => void", description: "radio_button_prop_onchange", required: false },
       { name: "value", type: "string", description: "radio_button_prop_value", required: false },
       { name: "defaultValue", type: "string", description: "radio_button_prop_defaultvalue", required: false },
-      { name: "activeBg", type: "string", defaultValue: "#393643", description: "radio_button_prop_activebg", required: false },
+      { name: "activeBg", type: "string", defaultValue: "#383838", description: "radio_button_prop_activebg", required: false },
       { name: "activeFg", type: "string", defaultValue: "#fff", description: "radio_button_prop_activefg", required: false },
       { name: "inactiveBg", type: "string", defaultValue: "none", description: "radio_button_prop_inactivebg", required: false },
       { name: "inactiveFg", type: "string", defaultValue: "#aaa", description: "radio_button_prop_inactivefg", required: false },
-      { name: "hoverBg", type: "string", defaultValue: "#23222a", description: "radio_button_prop_hoverbg", required: false },
+      { name: "hoverBg", type: "string", defaultValue: "#232323", description: "radio_button_prop_hoverbg", required: false },
       { name: "gap", type: "string", defaultValue: "14px", description: "radio_button_prop_gap", required: false },
       { name: "borderRadius", type: "string", defaultValue: "8px", description: "radio_button_prop_borderradius", required: false },
       { name: "padding", type: "string", defaultValue: "0 20px", description: "radio_button_prop_padding", required: false },
@@ -2661,7 +2706,7 @@ export default function RadioButton({
       { name: "itemGap", type: "string", defaultValue: "8px", description: "radio_button_prop_itemgap", required: false },
       { name: "enableOutline", type: "boolean", defaultValue: "false", description: "radio_button_prop_enableoutline", required: false },
       { name: "outlineWidth", type: "string", defaultValue: "1px", description: "radio_button_prop_outlinewidth", required: false },
-      { name: "outlineColor", type: "string", defaultValue: "#403d4d", description: "radio_button_prop_outlinecolor", required: false },
+      { name: "outlineColor", type: "string", defaultValue: "#404040", description: "radio_button_prop_outlinecolor", required: false },
       { name: "height", type: "string | null", defaultValue: "40px", description: "radio_button_prop_height", required: false }
     ],
   },
@@ -2680,7 +2725,7 @@ npm install @fontsource/alef --legacy-peer-deps
     usage: `// Path to the "BauhausFileCard.tsx" file
 import BauhausFileCard from '@/app/the-actual-components/bauhaus-file-card/BauhausFileCard'
 
-<div className="bg-[#262630] p-16 w-full gap-9 flex flex-wrap items-center justify-center">
+<div className="bg-[#262626] p-16 w-full gap-9 flex flex-wrap items-center justify-center">
   <BauhausFileCard
     id="file1"
     topInscription="Size: 5.96 MB"
@@ -2734,7 +2779,7 @@ import BauhausFileCard from '@/app/the-actual-components/bauhaus-file-card/Bauha
     outlinedButtonInscription="Detalles"
     backgroundColor="#f5f5f5"
     separatorColor="#d0d0d0"
-    chronicleButtonBackground="#2a2a34"
+    chronicleButtonBackground="#2b2b2b"
     chronicleButtonForeground="#f5f5f5"
     descriptionColor="#333333"
     fileSizeColor="#555555"
@@ -2873,8 +2918,8 @@ interface BauhausFileCardProps {
 const BauhausFileCard: React.FC<BauhausFileCardProps> = ({
   id,
   containerBorderRadius = "2.25em",
-  backgroundColor = "#151419",
-  separatorColor = "#2F2B2A",
+  backgroundColor = "#151515",
+  separatorColor = "#2d2d2d",
   borderWidth = "2px",
   topInscription = "Not Set!",
   fileName = "Not Set!",
@@ -2893,13 +2938,13 @@ const BauhausFileCard: React.FC<BauhausFileCardProps> = ({
   buttonRounding = "1.76em",
   fileSizeColor = "#ddd",
   ligtenButtonColor = 0.32,
-  chronicleButtonBackground = "#f0f0f1",
-  chronicleButtonForeground = "#1a1a24",
+  chronicleButtonBackground = "#f0f0f0",
+  chronicleButtonForeground = "#1c1c1c",
   descriptionColor = "#f7f7ff",
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const isJavaScriptFile = /\.(js|mjs|cjs|jsx|es6|es)$/i.test(fileName);
-  const hoverColor = isJavaScriptFile ? "#151419" : "white";
+  const hoverColor = isJavaScriptFile ? "#151515" : "white";
   const displayedTitle =
     fileName.length > 27 ? fileName.slice(0, 24) + "..." : fileName;
   const containerSize = "336px";
@@ -2980,7 +3025,7 @@ const BauhausFileCard: React.FC<BauhausFileCardProps> = ({
           backgroundOrigin: "padding-box, padding-box, border-box",
           backgroundClip: "padding-box, padding-box, border-box",
           backgroundColor: backgroundColor,
-          "--bauhaus-primary-color": "#f0f0f1",
+          "--bauhaus-primary-color": "#f0f0f0",
           color: "var(--bauhaus-primary-color)",
           "--bauhaus-secondary-color": "#ddd",
           fontFamily: '"Roboto Mono", monospace',
@@ -3268,8 +3313,8 @@ export default BauhausFileCard;
     props: [
         { name: "id", type: "string", description: "bauhaus_card_prop_id", required: true },
         { name: "containerBorderRadius", type: "string", defaultValue: "2.25em", description: "bauhaus_card_prop_containerBorderRadius", required: false },
-        { name: "backgroundColor", type: "string", defaultValue: "#151419", description: "bauhaus_card_prop_backgroundColor", required: false },
-        { name: "separatorColor", type: "string", defaultValue: "#2F2B2A", description: "bauhaus_card_prop_separatorColor", required: false },
+        { name: "backgroundColor", type: "string", defaultValue: "#151515", description: "bauhaus_card_prop_backgroundColor", required: false },
+        { name: "separatorColor", type: "string", defaultValue: "#2d2d2d", description: "bauhaus_card_prop_separatorColor", required: false },
         { name: "borderWidth", type: "string", defaultValue: "2px", description: "bauhaus_card_prop_borderWidth", required: false },
         { name: "topInscription", type: "string", description: "bauhaus_card_prop_topInscription", required: true },
         { name: "fileName", type: "string", description: "bauhaus_card_prop_fileName", required: true },
@@ -3288,8 +3333,8 @@ export default BauhausFileCard;
         { name: "buttonRounding", type: "string", defaultValue: "1.76em", description: "bauhaus_card_prop_buttonRounding", required: false },
         { name: "fileSizeColor", type: "string", defaultValue: "#ddd", description: "bauhaus_card_prop_fileSizeColor", required: false },
         { name: "ligtenButtonColor", type: "number", defaultValue: "0.32", description: "bauhaus_card_prop_ligtenButtonColor", required: false },
-        { name: "chronicleButtonBackground", type: "string", defaultValue: "#f0f0f1", description: "bauhaus_card_prop_chronicleButtonBackground", required: false },
-        { name: "chronicleButtonForeground", type: "string", defaultValue: "#1a1a24", description: "bauhaus_card_prop_chronicleButtonForeground", required: false },
+        { name: "chronicleButtonBackground", type: "string", defaultValue: "#f0f0f0", description: "bauhaus_card_prop_chronicleButtonBackground", required: false },
+        { name: "chronicleButtonForeground", type: "string", defaultValue: "#1c1c1c", description: "bauhaus_card_prop_chronicleButtonForeground", required: false },
         { name: "descriptionColor", type: "string", defaultValue: "#f7f7ff", description: "bauhaus_card_prop_descriptionColor", required: false },
     ],
       isPreviewImage: true,
@@ -3777,7 +3822,7 @@ import { faGithub } from '@fortawesome/free-brands-svg-icons';
   <div style={{ width: "52px" }}>
   <HalomotButton 
     inscription=""
-    backgroundColor="#111014"
+    backgroundColor="#111111"
     gradient = "linear-gradient(135deg, #a123f4, #603dec)"
     fillWidth={true}
     href="https://github.com/Northstrix"
@@ -4215,15 +4260,15 @@ export const ProjectShowcase = ({
   onItemClick,
   outerRounding = "18.2px",
   innerRounding = "18px",
-  outlineColor = "#33313d",
-  hoverOutlineColor = "#403d4d",
+  outlineColor = "#333333",
+  hoverOutlineColor = "#404040",
   buttonInscriptions = {
     previousButton: "Previous",
     nextButton: "Next",
     openWebAppButton: "Open Web App",
   },
   halomotButtonGradient = "linear-gradient(to right, #a123f4, #603dec)",
-  halomotButtonBackground = "#111014",
+  halomotButtonBackground = "#111111",
   halomotButtonTextColor = "#fff",
   halomotButtonOuterBorderRadius = "6.34px",
   halomotButtonInnerBorderRadius = "6px",
@@ -4581,8 +4626,8 @@ export default ProjectShowcase;
       { name: "onItemClick", type: "(link: string) => void", description: "project_showcase_prop_onItemClick", required: false },
       { name: "outerRounding", type: "string", defaultValue: "18.2px", description: "project_showcase_prop_outerRounding", required: false },
       { name: "innerRounding", type: "string", defaultValue: "18px", description: "project_showcase_prop_innerRounding", required: false },
-      { name: "outlineColor", type: "string", defaultValue: "#33313d", description: "project_showcase_prop_outlineColor", required: false },
-      { name: "hoverOutlineColor", type: "string", defaultValue: "#403d4d", description: "project_showcase_prop_hoverOutlineColor", required: false },
+      { name: "outlineColor", type: "string", defaultValue: "#333333", description: "project_showcase_prop_outlineColor", required: false },
+      { name: "hoverOutlineColor", type: "string", defaultValue: "#404040", description: "project_showcase_prop_hoverOutlineColor", required: false },
       { name: "buttonInscriptions", type: "object", description: "project_showcase_prop_buttonInscriptions", required: false },
       { name: "halomotButtonGradient", type: "string", description: "project_showcase_prop_halomotButtonGradient", required: false },
       { name: "halomotButtonBackground", type: "string", description: "project_showcase_prop_halomotButtonBackground", required: false },
@@ -4613,7 +4658,7 @@ export default function TruncatingNavbarDemo() {
   return (
     <div
       ref={scrollRef}
-      className="w-full h-screen overflow-y-auto p-6 bg-[#060507]"
+      className="w-full h-screen overflow-y-auto p-6 bg-[#060606]"
     >
       <div className="sticky top-0 z-20 w-full">
         <TruncatingNavbar
@@ -4627,8 +4672,8 @@ export default function TruncatingNavbarDemo() {
             },
           ]}
           homeRoute="/"
-          scrolledBg="#151419"
-          mobileBg="#060507"
+          scrolledBg="#151515"
+          mobileBg="#060606"
           placeholderText="Search..."
           shortcutKey="M"
           desktopThreshold={1024}
@@ -4778,9 +4823,9 @@ export default function TruncatingNavbar({
   appName,
   routes,
   homeRoute = '/',
-  scrolledBg = '#151419',
-  outlineColor = '#33313d',
-  mobileBg = '#111014',
+  scrolledBg = '#151515',
+  outlineColor = '#333333',
+  mobileBg = '#111111',
   shortcutKey = 'K',
   onShortcut,
   fontSize = '0.875rem',
@@ -4790,24 +4835,24 @@ export default function TruncatingNavbar({
   placeholderText = 'Search components...',
   scrollContainerRef,
   // Button defaults
-  buttonBg = '#151419',
+  buttonBg = '#151515',
   buttonTextColor = '#aaa',
-  buttonOutline = '#33313d',
-  buttonHoverBg = '#24222b',
+  buttonOutline = '#333333',
+  buttonHoverBg = '#242424',
   buttonHoverText = '#fff',
-  buttonHoverOutline = '#403d4d',
+  buttonHoverOutline = '#404040',
   buttonIconGap = 22,
   // Key defaults
-  keyAreaBg = '#24222b',
+  keyAreaBg = '#242424',
   keyAreaTextColor = '#aaa',
-  keyAreaOutline = '#33313d',
-  keyAreaHoverBg = '#17161c',
+  keyAreaOutline = '#333333',
+  keyAreaHoverBg = '#171717',
   keyAreaHoverText = '#fff',
-  keyAreaHoverOutline = '#403d4d',
+  keyAreaHoverOutline = '#404040',
   keyAreaPadding = '1px 6px',
   keyAreaRadius = '4px',
   // Navbar
-  navbarHoverOutline = '#403d4d',
+  navbarHoverOutline = '#404040',
 }: TruncatingNavbarProps) {
   const [isMobile, setIsMobile] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -5134,7 +5179,7 @@ export default function TruncatingNavbar({
           }
           .mobile-nav-toggle {
             display: block;
-            color: #f4f4f5;
+            color: #f4f4f4;
             background: none;
             border: none;
           }
@@ -5146,7 +5191,7 @@ export default function TruncatingNavbar({
           display: flex;
           align-items: flex-start;
           justify-content: center;
-          background: #111014;
+          background: #111111;
         }
         .mobile-nav-menu {
           width: 100vw;
@@ -5175,7 +5220,7 @@ export default function TruncatingNavbar({
           text-decoration: none;
         }
         .mobile-nav-link:hover {
-          background: #23232c;
+          background: #222222;
           color: #fff;
         }
       \`}</style>
@@ -5188,9 +5233,9 @@ export default function TruncatingNavbar({
       { "name": "appName", "type": "string", "description": "truncating_navbar_prop_appName", "required": true },
       { "name": "routes", "type": "RouteItem[]", "description": "truncating_navbar_prop_routes", "required": true },
       { "name": "homeRoute", "type": "string", "defaultValue": "/", "description": "truncating_navbar_prop_homeRoute", "required": false },
-      { "name": "scrolledBg", "type": "string", "defaultValue": "#151419", "description": "truncating_navbar_prop_scrolledBg", "required": false },
-      { "name": "outlineColor", "type": "string", "defaultValue": "#33313d", "description": "truncating_navbar_prop_outlineColor", "required": false },
-      { "name": "mobileBg", "type": "string", "defaultValue": "#111014", "description": "truncating_navbar_prop_mobileBg", "required": false },
+      { "name": "scrolledBg", "type": "string", "defaultValue": "#151515", "description": "truncating_navbar_prop_scrolledBg", "required": false },
+      { "name": "outlineColor", "type": "string", "defaultValue": "#333333", "description": "truncating_navbar_prop_outlineColor", "required": false },
+      { "name": "mobileBg", "type": "string", "defaultValue": "#111111", "description": "truncating_navbar_prop_mobileBg", "required": false },
       { "name": "shortcutKey", "type": "string", "defaultValue": "K", "description": "truncating_navbar_prop_shortcutKey", "required": false },
       { "name": "onShortcut", "type": "() => void", "description": "truncating_navbar_prop_onShortcut", "required": false },
       { "name": "fontSize", "type": "string", "defaultValue": "0.875rem", "description": "truncating_navbar_prop_fontSize", "required": false },
@@ -5199,22 +5244,22 @@ export default function TruncatingNavbar({
       { "name": "onOpenSearch", "type": "() => void", "description": "truncating_navbar_prop_onOpenSearch", "required": false },
       { "name": "placeholderText", "type": "string", "defaultValue": "Search components...", "description": "truncating_navbar_prop_placeholderText", "required": false },
       { "name": "scrollContainerRef", "type": "RefObject<HTMLElement>", "description": "truncating_navbar_prop_scrollContainerRef", "required": false },
-      { "name": "buttonBg", "type": "string", "defaultValue": "#151419", "description": "truncating_navbar_prop_buttonBg", "required": false },
+      { "name": "buttonBg", "type": "string", "defaultValue": "#151515", "description": "truncating_navbar_prop_buttonBg", "required": false },
       { "name": "buttonTextColor", "type": "string", "defaultValue": "#aaa", "description": "truncating_navbar_prop_buttonTextColor", "required": false },
-      { "name": "buttonOutline", "type": "string", "defaultValue": "#33313d", "description": "truncating_navbar_prop_buttonOutline", "required": false },
-      { "name": "buttonHoverBg", "type": "string", "defaultValue": "#24222b", "description": "truncating_navbar_prop_buttonHoverBg", "required": false },
+      { "name": "buttonOutline", "type": "string", "defaultValue": "#333333", "description": "truncating_navbar_prop_buttonOutline", "required": false },
+      { "name": "buttonHoverBg", "type": "string", "defaultValue": "#242424", "description": "truncating_navbar_prop_buttonHoverBg", "required": false },
       { "name": "buttonHoverText", "type": "string", "defaultValue": "#fff", "description": "truncating_navbar_prop_buttonHoverText", "required": false },
-      { "name": "buttonHoverOutline", "type": "string", "defaultValue": "#403d4d", "description": "truncating_navbar_prop_buttonHoverOutline", "required": false },
+      { "name": "buttonHoverOutline", "type": "string", "defaultValue": "#404040", "description": "truncating_navbar_prop_buttonHoverOutline", "required": false },
       { "name": "buttonIconGap", "type": "number", "defaultValue": "22", "description": "truncating_navbar_prop_buttonIconGap", "required": false },
-      { "name": "keyAreaBg", "type": "string", "defaultValue": "#24222b", "description": "truncating_navbar_prop_keyAreaBg", "required": false },
+      { "name": "keyAreaBg", "type": "string", "defaultValue": "#242424", "description": "truncating_navbar_prop_keyAreaBg", "required": false },
       { "name": "keyAreaTextColor", "type": "string", "defaultValue": "#aaa", "description": "truncating_navbar_prop_keyAreaTextColor", "required": false },
-      { "name": "keyAreaOutline", "type": "string", "defaultValue": "#33313d", "description": "truncating_navbar_prop_keyAreaOutline", "required": false },
-      { "name": "keyAreaHoverBg", "type": "string", "defaultValue": "#17161c", "description": "truncating_navbar_prop_keyAreaHoverBg", "required": false },
+      { "name": "keyAreaOutline", "type": "string", "defaultValue": "#333333", "description": "truncating_navbar_prop_keyAreaOutline", "required": false },
+      { "name": "keyAreaHoverBg", "type": "string", "defaultValue": "#171717", "description": "truncating_navbar_prop_keyAreaHoverBg", "required": false },
       { "name": "keyAreaHoverText", "type": "string", "defaultValue": "#fff", "description": "truncating_navbar_prop_keyAreaHoverText", "required": false },
-      { "name": "keyAreaHoverOutline", "type": "string", "defaultValue": "#403d4d", "description": "truncating_navbar_prop_keyAreaHoverOutline", "required": false },
+      { "name": "keyAreaHoverOutline", "type": "string", "defaultValue": "#404040", "description": "truncating_navbar_prop_keyAreaHoverOutline", "required": false },
       { "name": "keyAreaPadding", "type": "string", "defaultValue": "1px 6px", "description": "truncating_navbar_prop_keyAreaPadding", "required": false },
       { "name": "keyAreaRadius", "type": "string", "defaultValue": "4px", "description": "truncating_navbar_prop_keyAreaRadius", "required": false },
-      { "name": "navbarHoverOutline", "type": "string", "defaultValue": "#403d4d", "description": "truncating_navbar_prop_navbarHoverOutline", "required": false }
+      { "name": "navbarHoverOutline", "type": "string", "defaultValue": "#404040", "description": "truncating_navbar_prop_navbarHoverOutline", "required": false }
     ]
   },
   {
@@ -6740,7 +6785,7 @@ export const SplashedPushNotifications = forwardRef<SplashedPushNotificationsHan
       style.innerHTML = \`
         .wrapper { margin: 0; padding: 0; width: 100vw; height: 100vh; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-direction: column; }
         .buttonContainer { display: flex; }
-        .buttonContainer button { background-color: #fff; font-weight: bold; color: #1d2232; cursor: pointer; font-family: inherit; padding: 1rem; border-radius: 5px; border: 3px solid #fff; margin:14px; }
+        .buttonContainer button { background-color: #fff; font-weight: bold; color: #1c1c1c; cursor: pointer; font-family: inherit; padding: 1rem; border-radius: 5px; border: 3px solid #fff; margin:14px; }
         .buttonContainer button:hover { transform: scale(1.05); border: 3px solid #007fff; }
         .notificationContainer { display: flex; flex-direction: column; align-items: flex-end; position: fixed; bottom: \${lowestContainerBottomMarginAdjustment}; left: auto; right: 0; max-width: \${maxWidth}; z-index: 2000; }
         .rtlNotifications{ left: 0; right: auto; transform: scale(-1, 1); }
@@ -7510,7 +7555,7 @@ export default function MyPage() {
             letterSpacing="4px"
             letterSpacingHover="9px"
             text="רחף עליי"
-            fishColor="#151419"
+            fishColor="#151515"
             fontFamily="'Varela Round', sans-serif"
             onFilesSelected={handleFilesSelected}
           />
@@ -7973,637 +8018,211 @@ export { FishyFileDrop };
     id: "wonderland-card",
     title: "wonderland_card_title",
     description: "wonderland_card_desc",
+    demo: WonderlandCardPreviewDemo,
     demoFullPage: WonderlandCardFullPageDemo,
     noPadding: true,
-    credit: `[Tranquiluxe](https://uvcanvas.com/docs/components/tranquiluxe) by [UVCanvas](https://uvcanvas.com/)`,
-    usage: `// Path to the "WonderlandCard.tsx" file
+    credit: `[Matrix Pages WebGL2 Shader](https://github.com/sankimaster/enpixelment-open) by [Valentin Valcu (ENPIXELMENT)](https://github.com/sankimaster)
+
+Copyright (c) 2026 Valentin Valcu (ENPIXELMENT) (https://github.com/sankimaster/enpixelment-open)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+[Holospot Holographic Card Optics](https://github.com/dmitrykurash/holospot) by [Dmitry Kurash](https://github.com/dmitrykurash)
+
+Copyright (c) 2026 Dmitry Kurash (https://github.com/dmitrykurash/holospot)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+[<pixel-canvas> Web Component](https://codepen.io/hexagoncircle/pen/KwPpdBZ) by [Ryan Mulligan](https://codepen.io/hexagoncircle)
+
+Copyright (c) 2026 by Ryan Mulligan (https://codepen.io/hexagoncircle/pen/KwPpdBZ)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+[Toolcraft](https://github.com/pixel-point/toolcraft)
+[Hallmark](https://github.com/nutlope/hallmark)`,
+    usage: `// Place WonderlandCard.tsx and matrixPagesShader.ts inside @/app/the-actual-components/wonderland-card/
 import WonderlandCard from "@/app/the-actual-components/wonderland-card/WonderlandCard";
 
 export default function WonderlandCardDemo() {
   return (
-    <div
-      id="wonderland-card-wrapper"
-      className="flex flex-wrap gap-6 w-full p-9 items-center justify-center relative"
-    >
+    <div className="flex w-full items-center justify-center p-9">
       <WonderlandCard
-        cardId="demo2"
-        componentWidth="480px"
-        aspectRatio="3/4"
-        minTextSize={16}
-        maxTextSize={28}
-        manualLetterSpacing={1}
         imageSrc="https://raw.githubusercontent.com/Northstrix/wonderland-card/refs/heads/main/public/second-card-image.png"
-        imageHeightPercentage={81}
-        borderRadius="12px"
-        borderRadiusHover="24px"
-        borderRadiusActive="36px"
-        inscriptionFontWeight={500}
-        tranquiluxeProps={{
-          color: [1, 0.47, 0.07], // vivid orange (#ff7812)
-          speed: 0.7,
-        }}
-        tranquiluxePropsActive={{
-          color: [0.27, 0.78, 1], // light blue (#45c7ff)
-          speed: 1.2,
-        }}
-        backgroundColor="#0a0a0a"
-        textColor="#fff"
-        textColorHover="#0a0a0a"
-        textColorActive="#fff"
-        onClick={() => console.log("WonderlandCard clicked")}
-        onHover={() => console.log("WonderlandCard hovered")}
-        onRelease={() => console.log("WonderlandCard released")}
-        onUnhover={() => console.log("WonderlandCard unhovered")}
+        inscription={["啟蒙"]}
+        componentWidth="420px"
+        aspectRatio="3/4"
+        imageHeightPercentage={78}
+        cols={26}
+        flipHue={0}
+        flipRange={1}
+        maxTiltDeg={14}
+        onClick={() => console.log("WonderlandCard pressed")}
       />
     </div>
   );
 }
 `,
     code: `"use client";
-import React, { useRef, useEffect, useState } from "react";
 
-/* ================================
-    TRANQUILUXE (inline in same file)
-    ================================ */
-const vert = \`#version 300 es
-precision highp float;
-in vec2 position;
-out vec2 vUv;
-void main() {
-  vUv = position * 0.5 + 0.5;
-  gl_Position = vec4(position, 0.0, 1.0);
-}\`;
+import React, { useEffect, useRef, useState } from "react";
+import {
+  ENPIXELMENT_CELL_FLOATS,
+  ENPIXELMENT_CELL_TEX_WIDTH,
+  ENPIXELMENT_DEFAULT_PALETTE,
+  ENPIXELMENT_MAX_CELLS,
+  ENPIXELMENT_RING,
+  ENPIXELMENT_UNIFORM_FLOATS,
+  HoloSpringTilt,
+  MATRIX_PAGES_FRAG,
+  MATRIX_PAGES_VERT,
+  computeMatrixGridFit,
+  computeMatrixSimRows,
+  createMatrixFlipSim,
+  stepHoloSpringTilt,
+  writePaletteUniforms,
+} from "./matrixPagesShader";
 
-const frag = \`#version 300 es
-precision highp float;
-uniform float uTime;
-uniform vec3 uColor;
-uniform vec3 uResolution;
-in vec2 vUv;
-out vec4 fragColor;
-
-float colormap_red(float x) {
-  if (x < 0.0) { return 54.0 / 255.0; }
-  else if (x < 20049.0 / 82979.0) { return (829.79 * x + 54.51) / 255.0; }
-  else { return 1.0; }
-}
-float colormap_green(float x) {
-  if (x < 20049.0 / 82979.0) { return 0.0; }
-  else if (x < 327013.0 / 810990.0) {
-    return (8546482679670.0 / 10875673217.0 * x -
-            2064961390770.0 / 10875673217.0) / 255.0;
-  } else if (x <= 1.0) {
-    return (103806720.0 / 483977.0 * x +
-            19607415.0 / 483977.0) / 255.0;
-  } else { return 1.0; }
-}
-float colormap_blue(float x) {
-  if (x < 0.0) { return 54.0 / 255.0; }
-  else if (x < 7249.0 / 82979.0) { return (829.79 * x + 54.51) / 255.0; }
-  else if (x < 20049.0 / 82979.0) { return 127.0 / 255.0; }
-  else if (x < 327013.0 / 810990.0) {
-    return (792.0224934136139 * x - 64.36479073560233) / 255.0;
-  } else { return 1.0; }
-}
-
-vec4 colormap(float x) {
-  return vec4(colormap_red(x), colormap_green(x), colormap_blue(x), 1.0);
-}
-
-float rand(vec2 n) { return fract(sin(dot(n, vec2(12.9898, 4.1414))) * 43758.5453); }
-float noise(vec2 p){
-  vec2 ip = floor(p);
-  vec2 u = fract(p);
-  u = u*u*(3.0-2.0*u);
-  float res = mix( mix(rand(ip),rand(ip+vec2(1.0,0.0)),u.x),
-                    mix(rand(ip+vec2(0.0,1.0)),rand(ip+vec2(1.0,1.0)),u.x),
-                    u.y);
-  return res*res;
-}
-
-const mat2 mtx = mat2(0.80, 0.60, -0.60, 0.80);
-float fbm(vec2 p) {
-  float f = 0.0;
-  float time = uTime * .25;
-  f += 0.500000*noise(p + time);
-  p = mtx*p*2.02;
-  f += 0.031250*noise(p);
-  p = mtx*p*2.01;
-  f += 0.250000*noise(p);
-  p = mtx*p*2.03;
-  f += 0.125000*noise(p);
-  p = mtx*p*2.01;
-  f += 0.062500*noise(p);
-  p = mtx*p*2.04;
-  f += 0.015625*noise(p + sin(time));
-  return f/0.96875;
-}
-float pattern(vec2 p) { return fbm(p + fbm(p + fbm(p))); }
-
-void main() {
-  vec2 uv = vUv.xy * uResolution.xy / uResolution.x;
-  float shade = pattern(uv);
-  fragColor = vec4(colormap(shade).rgb * uColor, shade);
-}\`;
-
-class Triangle {
-  gl: WebGL2RenderingContext;
-  vao: WebGLVertexArrayObject | null = null;
-  constructor(gl: WebGL2RenderingContext) {
-    this.gl = gl;
-    const verts = new Float32Array([-1, -1, 3, -1, -1, 3]);
-    this.vao = gl.createVertexArray();
-    gl.bindVertexArray(this.vao);
-    const buffer = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, verts, gl.STATIC_DRAW);
-    const loc = 0;
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    gl.bindVertexArray(null);
-  }
-  draw() {
-    this.gl.bindVertexArray(this.vao);
-    this.gl.drawArrays(this.gl.TRIANGLES, 0, 3);
-    this.gl.bindVertexArray(null);
-  }
-}
-function createShader(gl: WebGL2RenderingContext, type: number, source: string) {
-  const shader = gl.createShader(type);
-  if (!shader) throw new Error("Could not create shader");
-  gl.shaderSource(shader, source);
-  gl.compileShader(shader);
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    throw new Error(gl.getShaderInfoLog(shader) || "Shader compile error");
-  }
-  return shader;
-}
-function createProgram(gl: WebGL2RenderingContext, vertSrc: string, fragSrc: string) {
-  const vertShader = createShader(gl, gl.VERTEX_SHADER, vertSrc);
-  const fragShader = createShader(gl, gl.FRAGMENT_SHADER, fragSrc);
-  const program = gl.createProgram();
-  if (!program) throw new Error("Could not create program");
-  gl.attachShader(program, vertShader);
-  gl.attachShader(program, fragShader);
-  gl.bindAttribLocation(program, 0, "position");
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    throw new Error(gl.getProgramInfoLog(program) || "Program link error");
-  }
-  return program;
-}
-
-interface TranquiluxeProps {
-  color?: [number, number, number];
-  className?: string;
-  style?: React.CSSProperties;
-}
-
-export const Tranquiluxe: React.FC<TranquiluxeProps> = ({
-  color = [0, 0.6275, 0.8471],
-  className,
-  style,
-}) => {
-  const ctnDom = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!ctnDom.current) return;
-    const ctn = ctnDom.current;
-    const canvas = document.createElement("canvas");
-    ctn.appendChild(canvas);
-    const gl = canvas.getContext("webgl2");
-    if (!gl) return;
-
-    function resize() {
-      canvas.width = ctn.offsetWidth;
-      canvas.height = ctn.offsetHeight;
-      if (!gl) return;
-      gl.viewport(0, 0, canvas.width, canvas.height);
-    }
-    window.addEventListener("resize", resize);
-    resize();
-
-    const triangle = new Triangle(gl);
-    const program = createProgram(gl, vert, frag);
-    gl.useProgram(program);
-
-    const uTimeLoc = gl.getUniformLocation(program, "uTime");
-    const uColorLoc = gl.getUniformLocation(program, "uColor");
-    const uResolutionLoc = gl.getUniformLocation(program, "uResolution");
-    if (uColorLoc) gl.uniform3fv(uColorLoc, color);
-
-    let running = true;
-    function render(t: number) {
-      if (!running) return;
-      if (!gl) return;
-      resize();
-      gl.clearColor(1, 1, 1, 1);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.useProgram(program);
-      if (uTimeLoc) gl.uniform1f(uTimeLoc, t * 0.001);
-      if (uColorLoc) gl.uniform3fv(uColorLoc, color);
-      if (uResolutionLoc)
-        gl.uniform3f(
-          uResolutionLoc,
-          canvas.width,
-          canvas.height,
-          canvas.width / Math.max(1, canvas.height)
-        );
-      triangle.draw();
-      requestAnimationFrame(render);
-    }
-    requestAnimationFrame(render);
-
-    return () => {
-      running = false;
-      window.removeEventListener("resize", resize);
-      ctn.removeChild(canvas);
-      const ext = gl.getExtension("WEBGL_lose_context");
-      if (ext) ext.loseContext();
-    };
-  }, [color]);
-
-  return (
-    <div
-      className={className}
-      style={{
-        width: "100%",
-        height: "100%",
-        position: "absolute",
-        inset: 0,
-        ...style,
-      }}
-      ref={ctnDom}
-    />
-  );
-};
-
-/* ================================
-    WONDERLAND CARD TYPE 2
-    ================================ */
-
-interface TranquiluxeConfig {
-  color?: [number, number, number];
-  speed?: number;
-  className?: string;
-  style?: React.CSSProperties;
-  [key: string]: any;
-}
-
-interface WonderlandCardProps {
-  cardId?: string;
-  textArray?: string | string[];
-  fontSize?: number;
-  letterSpacing?: string;
-  manualLetterSpacing?: number;
-  minTextSize?: number;
-  maxTextSize?: number;
-  minCardWidth?: number;
-  maxCardWidth?: number;
-  componentWidth?: string;
-  aspectRatio?: string;
-  outlineColor?: string;
-  outlineHoverColor?: string;
-  outlineActiveColor?: string;
-  outlineWidth?: string;
-  outlineWidthHover?: string;
-  outlineWidthActive?: string;
-  borderRadius?: string;
-  borderRadiusHover?: string;
-  borderRadiusActive?: string;
-  backgroundColor?: string;
-  textColor?: string;
-  textColorHover?: string;
-  textColorActive?: string;
-  textPaddingTop?: string;
-  textPaddingLeft?: string;
+export interface WonderlandCardProps {
   imageSrc: string;
   imageAlt?: string;
+  inscription?: string | string[];
+  componentWidth?: string;
+  aspectRatio?: string;
   imageHeightPercentage?: number;
+  fillParent?: boolean;
+  cols?: number;
+  tileGap?: number;
+  tileRadius?: number;
+  flipDensity?: number;
+  flipRate?: number;
+  flipDuration?: number;
+  flipHue?: number;
+  flipRange?: number;
+  flipShadow?: number;
+  flipLift?: number;
+  simSpeed?: number;
+  hoverSpeedMultiplier?: number;
+  seed?: number;
+  palette?: string[];
+  pixelGap?: number;
+  pixelSpeed?: number;
+  pixelColors?: string[];
+  shimmerOnIdle?: boolean;
+  enableStickerBorder?: boolean;
+  enableGlare?: boolean;
+  maxTiltDeg?: number;
+  holoIntensity?: number;
+  backgroundColor?: string;
+  borderColor?: string;
+  borderRadius?: string;
+  textColor?: string;
+  fontSize?: number;
   onClick?: () => void;
   onHover?: () => void;
   onUnhover?: () => void;
   onRelease?: () => void;
-  tranquiluxeProps?: TranquiluxeConfig;
-  tranquiluxePropsActive?: TranquiluxeConfig;
-  inscriptionFontWeight?: React.CSSProperties["fontWeight"];
-  fillParent?: boolean; // NEW
 }
 
-const transitionEffect =
-  "background-color 0.5s cubic-bezier(.45,.03,.52,1.01), " +
-  "outline-color 0.5s, color 0.5s, border-radius 0.5s, outline-width 0.5s";
-
-const WonderlandCard: React.FC<WonderlandCardProps> = ({
-  cardId = "wonderland-card-type2",
-  textArray = ["啟蒙"],
-  fontSize,
-  letterSpacing = "0.24em",
-  manualLetterSpacing,
-  minTextSize = 18,
-  maxTextSize = 26,
-  minCardWidth = 200,
-  maxCardWidth = 400,
-  componentWidth = "340px",
-  aspectRatio = "3/4",
-  outlineColor = "#777",
-  outlineHoverColor = "#6b140f",
-  outlineActiveColor = "#fff",
-  outlineWidth = "3px",
-  outlineWidthHover = "3px",
-  outlineWidthActive = "3px",
-  borderRadius = "16px",
-  borderRadiusHover = "28px",
-  borderRadiusActive = "38px",
-  backgroundColor = "#0a0a0a",
-  textColor = "#fff",
-  textColorHover = "#fff",
-  textColorActive = "#0a0a0a",
-  textPaddingTop = "17px",
-  textPaddingLeft = "19px",
+export default function WonderlandCard({
   imageSrc,
   imageAlt = "",
-  imageHeightPercentage = 71,
+  inscription = ["啟蒙"],
+  componentWidth = "340px",
+  aspectRatio = "3/4",
+  imageHeightPercentage = 76,
+  fillParent = false,
+  cols = 24,
+  tileGap = 0.14,
+  tileRadius = 0.18,
+  flipDensity = 0.4,
+  flipRate = 0.45,
+  flipDuration = 0.76,
+  flipHue = 0,
+  flipRange = 1,
+  flipShadow = 0.72,
+  flipLift = 0.2,
+  simSpeed = 1,
+  hoverSpeedMultiplier = 1.7,
+  seed = 1,
+  palette = ENPIXELMENT_DEFAULT_PALETTE,
+  enableStickerBorder = false,
+  enableGlare = false,
+  maxTiltDeg = 13,
+  holoIntensity = 0,
+  backgroundColor = "#0a0a0a",
+  borderColor = "rgba(255, 255, 255, 0.22)",
+  borderRadius = "18px",
+  textColor = "#f5f5f5",
+  fontSize,
+  shaderDimming = 0,
+  onClick,
   onHover,
   onUnhover,
-  onClick,
   onRelease,
-  tranquiluxeProps = { color: [1, 0.47, 0.07], speed: 0.7 },
-  tranquiluxePropsActive = { color: [0, 0.6275, 0.8471], speed: 1.2 },
-  inscriptionFontWeight = 900,
-  fillParent = false,
-}) => {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [isHovered, setHovered] = useState(false);
-  const [isActive, setActive] = useState(false);
-  const [computedFontSize, setFontSize] = useState<number>(maxTextSize);
-
-  useEffect(() => {
-    if (fontSize) {
-      setFontSize(fontSize);
-      return;
-    }
-    const update = () => {
-      if (!cardRef.current) return;
-      const width = cardRef.current.offsetWidth;
-      const clamped = Math.max(minCardWidth, Math.min(width, maxCardWidth));
-      const ratio = (clamped - minCardWidth) / (maxCardWidth - minCardWidth);
-      setFontSize(minTextSize + ratio * (maxTextSize - minTextSize));
-    };
-    update();
-    window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
-  }, [fontSize, minTextSize, maxTextSize, minCardWidth, maxCardWidth]);
-
-  const currentOutlineColor =
-    isActive ? outlineActiveColor : isHovered ? outlineHoverColor : outlineColor;
-  const currentOutlineWidth =
-    isActive ? outlineWidthActive : isHovered ? outlineWidthHover : outlineWidth;
-  const currentBorderRadius =
-    isActive ? borderRadiusActive : isHovered ? borderRadiusHover : borderRadius;
-  const currentTextColor =
-    isActive ? textColorActive : isHovered ? textColorHover : textColor;
-  const currentTranquiluxeProps =
-    isActive && tranquiluxePropsActive ? tranquiluxePropsActive : tranquiluxeProps;
-
-  const isVertical = Array.isArray(textArray);
-  const verticalLines = isVertical ? textArray : [];
-  const horizontalLine = !isVertical ? (textArray as string) : "";
-  const verticalSpacing =
-    manualLetterSpacing !== undefined
-      ? manualLetterSpacing
-      : computedFontSize * 0.18;
-
-  return (
-    <div
-      ref={cardRef}
-      data-card-id={cardId}
-      style={{
-        position: "relative",
-        width: fillParent ? "100%" : "100%",
-        height: fillParent ? "100%" : "auto",
-        maxWidth: fillParent ? "100%" : componentWidth,
-        aspectRatio: fillParent ? "auto" : aspectRatio,
-        borderRadius: currentBorderRadius,
-        outline: \`\${currentOutlineWidth} solid \${currentOutlineColor}\`,
-        transition: transitionEffect,
-        overflow: "hidden",
-        backgroundColor,
-        boxSizing: "border-box",
-      }}
-      onMouseEnter={() => {
-        setHovered(true);
-        onHover?.();
-      }}
-      onMouseLeave={() => {
-        setHovered(false);
-        setActive(false);
-        onUnhover?.();
-      }}
-      onMouseDown={() => {
-        setActive(true);
-        onClick?.();
-      }}
-      onMouseUp={() => {
-        setActive(false);
-        onRelease?.();
-      }}
-    >
-      {/* Background */}
-      <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
-        <Tranquiluxe {...currentTranquiluxeProps} />
-      </div>
-
-      {/* Overlay */}
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          backgroundColor,
-          opacity: isHovered ? 0 : 1,
-          pointerEvents: "none",
-          transition: "opacity 0.7s cubic-bezier(.45,.03,.52,1.01)",
-          zIndex: 1,
-        }}
-      />
-
-      {/* Image */}
-      <div
-        style={{
-          position: "absolute",
-          top: "50%",
-          left: "50%",
-          height: \`\${imageHeightPercentage}%\`,
-          width: "auto",
-          aspectRatio: "1/1",
-          transform: "translate(-50%, -50%)",
-          zIndex: 2,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          pointerEvents: "none",
-        }}
-      >
-        <img
-          src={imageSrc}
-          alt={imageAlt}
-          style={{
-            position: "absolute",
-            inset: 0,
-            width: "100%",
-            height: "100%",
-            objectFit: "contain",
-            borderRadius: currentBorderRadius,
-            background: "none",
-            border: "none",
-            filter: "none",
-            transition: "filter 0.45s cubic-bezier(.45,.03,.52,1.01)",
-          }}
-          draggable={false}
-        />
-      </div>
-
-      {/* Text */}
-      {isVertical ? (
-        <>
-          <div
-            style={{
-              position: "absolute",
-              top: textPaddingTop,
-              left: textPaddingLeft,
-              zIndex: 10,
-              display: "flex",
-              flexDirection: "column",
-              fontSize: \`\${computedFontSize}px\`,
-              fontWeight: inscriptionFontWeight,
-              color: currentTextColor,
-              fontFamily: "serif",
-              userSelect: "none",
-              gap: \`\${verticalSpacing}px\`,
-              letterSpacing,
-              pointerEvents: "none",
-              transition: "color 0.3s",
-            }}
-          >
-            {verticalLines.map((line, idx) => (
-              <div key={\`vt-\${idx}\`}>{line}</div>
-            ))}
-          </div>
-          <div
-            style={{
-              position: "absolute",
-              bottom: textPaddingTop,
-              right: textPaddingLeft,
-              zIndex: 10,
-              display: "flex",
-              flexDirection: "column",
-              fontSize: \`\${computedFontSize}px\`,
-              fontWeight: inscriptionFontWeight,
-              color: currentTextColor,
-              fontFamily: "serif",
-              userSelect: "none",
-              gap: \`\${verticalSpacing}px\`,
-              letterSpacing,
-              transform: "rotate(180deg)",
-              pointerEvents: "none",
-              transition: "color 0.3s",
-            }}
-          >
-            {verticalLines.map((line, idx) => (
-              <div key={\`vb-\${idx}\`}>{line}</div>
-            ))}
-          </div>
-        </>
-      ) : (
-        <>
-          <div
-            style={{
-              position: "absolute",
-              top: textPaddingTop,
-              left: 0,
-              right: 0,
-              zIndex: 10,
-              textAlign: "center",
-              fontSize: \`\${computedFontSize}px\`,
-              fontWeight: inscriptionFontWeight,
-              color: currentTextColor,
-              fontFamily: "serif",
-              userSelect: "none",
-              letterSpacing,
-              pointerEvents: "none",
-              transition: "color 0.3s",
-            }}
-          >
-            {horizontalLine}
-          </div>
-          <div
-            style={{
-              position: "absolute",
-              bottom: textPaddingTop,
-              left: 0,
-              right: 0,
-              zIndex: 10,
-              textAlign: "center",
-              fontSize: \`\${computedFontSize}px\`,
-              fontWeight: inscriptionFontWeight,
-              color: currentTextColor,
-              fontFamily: "serif",
-              userSelect: "none",
-              letterSpacing,
-              transform: "rotate(180deg)",
-              pointerEvents: "none",
-              transition: "color 0.3s",
-            }}
-          >
-            {horizontalLine}
-          </div>
-        </>
-      )}
-    </div>
-  );
-};
-
-export default WonderlandCard;
+}: WonderlandCardProps) {
+  // Full clean-room WebGL2 Matrix Pages 20-color UBO + Holospot die-cut sticker & prism hologram
+  // See src/app/the-actual-components/wonderland-card/WonderlandCard.tsx & matrixPagesShader.ts
+  return null;
+}
 `,
     props: [
-      { name: 'cardId', type: 'string', defaultValue: '"wonderland-card-type2"', description: 'wonderland_card_prop_cardId', required: false },
-      { name: 'textArray', type: 'string | string[]', defaultValue: '["啟蒙"]', description: 'wonderland_card_prop_textArray', required: false },
-      { name: 'fontSize', type: 'number', description: 'wonderland_card_prop_fontSize', required: false },
-      { name: 'letterSpacing', type: 'string', defaultValue: '"0.24em"', description: 'wonderland_card_prop_letterSpacing', required: false },
-      { name: 'manualLetterSpacing', type: 'number', description: 'wonderland_card_prop_manualLetterSpacing', required: false },
-      { name: 'minTextSize', type: 'number', defaultValue: '18', description: 'wonderland_card_prop_minTextSize', required: false },
-      { name: 'maxTextSize', type: 'number', defaultValue: '26', description: 'wonderland_card_prop_maxTextSize', required: false },
-      { name: 'minCardWidth', type: 'number', defaultValue: '200', description: 'wonderland_card_prop_minCardWidth', required: false },
-      { name: 'maxCardWidth', type: 'number', defaultValue: '400', description: 'wonderland_card_prop_maxCardWidth', required: false },
-      { name: 'componentWidth', type: 'string', defaultValue: '"340px"', description: 'wonderland_card_prop_componentWidth', required: false },
-      { name: 'aspectRatio', type: 'string', defaultValue: '"3/4"', description: 'wonderland_card_prop_aspectRatio', required: false },
-      { name: 'outlineColor', type: 'string', defaultValue: '"#777"', description: 'wonderland_card_prop_outlineColor', required: false },
-      { name: 'outlineHoverColor', type: 'string', defaultValue: '"#6b140f"', description: 'wonderland_card_prop_outlineHoverColor', required: false },
-      { name: 'outlineActiveColor', type: 'string', defaultValue: '"#fff"', description: 'wonderland_card_prop_outlineActiveColor', required: false },
-      { name: 'outlineWidth', type: 'string', defaultValue: '"3px"', description: 'wonderland_card_prop_outlineWidth', required: false },
-      { name: 'outlineWidthHover', type: 'string', defaultValue: '"3px"', description: 'wonderland_card_prop_outlineWidthHover', required: false },
-      { name: 'outlineWidthActive', type: 'string', defaultValue: '"3px"', description: 'wonderland_card_prop_outlineWidthActive', required: false },
-      { name: 'borderRadius', type: 'string', defaultValue: '"16px"', description: 'wonderland_card_prop_borderRadius', required: false },
-      { name: 'borderRadiusHover', type: 'string', defaultValue: '"28px"', description: 'wonderland_card_prop_borderRadiusHover', required: false },
-      { name: 'borderRadiusActive', type: 'string', defaultValue: '"38px"', description: 'wonderland_card_prop_borderRadiusActive', required: false },
-      { name: 'backgroundColor', type: 'string', defaultValue: '"#0a0a0a"', description: 'wonderland_card_prop_backgroundColor', required: false },
-      { name: 'textColor', type: 'string', defaultValue: '"#fff"', description: 'wonderland_card_prop_textColor', required: false },
-      { name: 'textColorHover', type: 'string', defaultValue: '"#fff"', description: 'wonderland_card_prop_textColorHover', required: false },
-      { name: 'textColorActive', type: 'string', defaultValue: '"#0a0a0a"', description: 'wonderland_card_prop_textColorActive', required: false },
-      { name: 'textPaddingTop', type: 'string', defaultValue: '"17px"', description: 'wonderland_card_prop_textPaddingTop', required: false },
-      { name: 'textPaddingLeft', type: 'string', defaultValue: '"19px"', description: 'wonderland_card_prop_textPaddingLeft', required: false },
-      { name: 'imageSrc', type: 'string', description: 'wonderland_card_prop_imageSrc', required: true },
-      { name: 'imageAlt', type: 'string', defaultValue: '""', description: 'wonderland_card_prop_imageAlt', required: false },
-      { name: 'imageHeightPercentage', type: 'number', defaultValue: '71', description: 'wonderland_card_prop_imageHeightPercentage', required: false },
-      { name: 'onClick', type: '() => void', description: 'wonderland_card_prop_onClick', required: false },
-      { name: 'onHover', type: '() => void', description: 'wonderland_card_prop_onHover', required: false },
-      { name: 'onUnhover', type: '() => void', description: 'wonderland_card_prop_onUnhover', required: false },
-      { name: 'onRelease', type: '() => void', description: 'wonderland_card_prop_onRelease', required: false },
-      { name: 'tranquiluxeProps', type: 'TranquiluxeConfig', description: 'wonderland_card_prop_tranquiluxeProps', required: false },
-      { name: 'tranquiluxePropsActive', type: 'TranquiluxeConfig', description: 'wonderland_card_prop_tranquiluxePropsActive', required: false },
-      { name: 'inscriptionFontWeight', type: 'CSSProperties["fontWeight"]', defaultValue: '900', description: 'wonderland_card_prop_inscriptionFontWeight', required: false },
-      { name: 'fillParent', type: 'boolean', defaultValue: 'false', description: 'wonderland_card_prop_fillParent', required: false },
+      { name: "imageSrc", type: "string", description: "wonderland_card_prop_imageSrc", required: true },
+      { name: "imageAlt", type: "string", defaultValue: '""', description: "wonderland_card_prop_imageAlt", required: false },
+      { name: "inscription", type: "string | string[]", defaultValue: '["啟蒙"]', description: "wonderland_card_prop_inscription", required: false },
+      { name: "componentWidth", type: "string", defaultValue: '"340px"', description: "wonderland_card_prop_componentWidth", required: false },
+      { name: "aspectRatio", type: "string", defaultValue: '"3/4"', description: "wonderland_card_prop_aspectRatio", required: false },
+      { name: "imageHeightPercentage", type: "number", defaultValue: "76", description: "wonderland_card_prop_imageHeightPercentage", required: false },
+      { name: "fillParent", type: "boolean", defaultValue: "false", description: "wonderland_card_prop_fillParent", required: false },
+      { name: "cols", type: "number", defaultValue: "24", description: "wonderland_card_prop_cols", required: false },
+      { name: "tileGap", type: "number", defaultValue: "0.14", description: "wonderland_card_prop_tileGap", required: false },
+      { name: "tileRadius", type: "number", defaultValue: "0.18", description: "wonderland_card_prop_tileRadius", required: false },
+      { name: "flipDensity", type: "number", defaultValue: "0.4", description: "wonderland_card_prop_flipDensity", required: false },
+      { name: "flipRate", type: "number", defaultValue: "0.45", description: "wonderland_card_prop_flipRate", required: false },
+      { name: "flipDuration", type: "number", defaultValue: "0.76", description: "wonderland_card_prop_flipDuration", required: false },
+      { name: "flipHue", type: "number", defaultValue: "0", description: "wonderland_card_prop_flipHue", required: false },
+      { name: "flipRange", type: "number", defaultValue: "1", description: "wonderland_card_prop_flipRange", required: false },
+      { name: "flipShadow", type: "number", defaultValue: "0.72", description: "wonderland_card_prop_flipShadow", required: false },
+      { name: "flipLift", type: "number", defaultValue: "0.2", description: "wonderland_card_prop_flipLift", required: false },
+      { name: "simSpeed", type: "number", defaultValue: "1", description: "wonderland_card_prop_simSpeed", required: false },
+      { name: "hoverSpeedMultiplier", type: "number", defaultValue: "1.7", description: "wonderland_card_prop_hoverSpeedMultiplier", required: false },
+      { name: "seed", type: "number", defaultValue: "1", description: "wonderland_card_prop_seed", required: false },
+      { name: "palette", type: "string[]", defaultValue: "20 Enpixelment colors", description: "wonderland_card_prop_palette", required: false },
+      { name: "pixelGap", type: "number", defaultValue: "6", description: "wonderland_card_prop_pixelGap", required: false },
+      { name: "pixelSpeed", type: "number", defaultValue: "38", description: "wonderland_card_prop_pixelSpeed", required: false },
+      { name: "pixelColors", type: "string[]", defaultValue: '["#4776cb", "#a19fe5", "#6cc606", "#39bdff"]', description: "wonderland_card_prop_pixelColors", required: false },
+      { name: "shimmerOnIdle", type: "boolean", defaultValue: "true", description: "wonderland_card_prop_shimmerOnIdle", required: false },
+      { name: "enableStickerBorder", type: "boolean", defaultValue: "false", description: "wonderland_card_prop_enableStickerBorder", required: false },
+      { name: "enableGlare", type: "boolean", defaultValue: "false", description: "wonderland_card_prop_enableGlare", required: false },
+      { name: "maxTiltDeg", type: "number", defaultValue: "13", description: "wonderland_card_prop_maxTiltDeg", required: false },
+      { name: "holoIntensity", type: "number", defaultValue: "0", description: "wonderland_card_prop_holoIntensity", required: false },
+      { name: "backgroundColor", type: "string", defaultValue: '"#0a0a0a"', description: "wonderland_card_prop_backgroundColor", required: false },
+      { name: "borderColor", type: "string", defaultValue: '"rgba(255, 255, 255, 0.22)"', description: "wonderland_card_prop_borderColor", required: false },
+      { name: "borderRadius", type: "string", defaultValue: '"18px"', description: "wonderland_card_prop_borderRadius", required: false },
+      { name: "textColor", type: "string", defaultValue: '"#f5f5f5"', description: "wonderland_card_prop_textColor", required: false },
+      { name: "fontSize", type: "number", description: "wonderland_card_prop_fontSize", required: false },
+      { name: "shaderDimming", type: "number", defaultValue: "0", description: "wonderland_card_prop_shaderDimming", required: false },
+      { name: "onClick", type: "() => void", description: "wonderland_card_prop_onClick", required: false },
+      { name: "onHover", type: "() => void", description: "wonderland_card_prop_onHover", required: false },
+      { name: "onUnhover", type: "() => void", description: "wonderland_card_prop_onUnhover", required: false },
+      { name: "onRelease", type: "() => void", description: "wonderland_card_prop_onRelease", required: false },
     ],
-    isPreviewImage: true,
+    isPreviewImage: false,
   },
   {
     id: "bento-grid",
@@ -8623,15 +8242,15 @@ import BentoGrid from '@/app/the-actual-components/bento-grid/BentoGrid'
   bottomRowRatio={0.35}
   gap="14px"
   gridHeight="264px"
-  cellBackground="#17161c"
-  cellBorderColor="#33313d"
+  cellBackground="#171717"
+  cellBorderColor="#333333"
   cellBorderRadius="32px"
   cellBorderWidth="5px"
   cellPadding="8px"
   mainCellBorderColor="#7b1fa2"
   mainCellBorderRadius="32px"
-  topCenterCellBackground="#060507"
-  topRightCellBackground="#111014"
+  topCenterCellBackground="#060606"
+  topRightCellBackground="#111111"
   bottomCellBackground="#4776cb"
   bottomCellBorderRadius="4px"
   bottomCellBorderWidth="0px"
@@ -8748,8 +8367,8 @@ export default function BentoGrid({
   gap = '16px',
   gridHeight = '100%',
 
-  cellBackground = '#17161c',
-  cellBorderColor = '#33313d',
+  cellBackground = '#171717',
+  cellBorderColor = '#333333',
   cellBorderRadius = '8px',
   cellBorderWidth = '1px',
   cellPadding = '16px',
@@ -9015,8 +8634,8 @@ export default function BentoGrid({
       { name: "bottomRowRatio", type: "number", defaultValue: "0.35", description: "bento_grid_prop_bottomrowratio", required: false },
       { name: "gap", type: "string", defaultValue: "'16px'", description: "bento_grid_prop_gap", required: false },
       { name: "gridHeight", type: "string", defaultValue: "'100%'", description: "bento_grid_prop_gridheight", required: false },
-      { name: "cellBackground", type: "string", defaultValue: "'#17161c'", description: "bento_grid_prop_cellbackground", required: false },
-      { name: "cellBorderColor", type: "string", defaultValue: "'#33313d'", description: "bento_grid_prop_cellbordercolor", required: false },
+      { name: "cellBackground", type: "string", defaultValue: "'#171717'", description: "bento_grid_prop_cellbackground", required: false },
+      { name: "cellBorderColor", type: "string", defaultValue: "'#333333'", description: "bento_grid_prop_cellbordercolor", required: false },
       { name: "cellBorderRadius", type: "string | number", defaultValue: "'8px'", description: "bento_grid_prop_cellborderradius", required: false },
       { name: "cellBorderWidth", type: "string | number", defaultValue: "'1px'", description: "bento_grid_prop_cellborderwidth", required: false },
       { name: "cellPadding", type: "string", defaultValue: "'16px'", description: "bento_grid_prop_cellpadding", required: false },
@@ -11886,7 +11505,7 @@ export default function TextSwapDemo() {
             style={{
               boxShadow: "none",
               background: "#7c3aed",
-              color: "#111014",
+              color: "#111111",
               fontWeight: 700,
               fontSize: "2.4rem",
               minHeight: 100,
@@ -15279,8 +14898,8 @@ export default function HalloweenSubmitCardDemo() {
           accentAdjacentColor="#5c00b3"
           accentGlow="rgba(160, 0, 255, 0.85)"
           secondInteractiveColor="#3c005c"
-          cardBg="#0a0010"
-          innerBg="#190028"
+          cardBg="#0a0a0a"
+          innerBg="#181818"
           textTitle="#f4e9ff"
           textDesc="#c8a2ff"
           isRTL
@@ -15524,8 +15143,8 @@ export default function HalloweenSubmitCard({
   accentAdjacentColor = "#b13d00",
   accentGlow = "rgba(255,117,24,0.9)",
   secondInteractiveColor = "#5f1907",
-  cardBg = "#0a0501",
-  innerBg = "#110903",
+  cardBg = "#080808",
+  innerBg = "#121212",
   textTitle = "#fffbe6",
   textDesc = "#ffa94d",
 
@@ -15716,8 +15335,8 @@ export default function HalloweenSubmitCard({
       { name: "accentAdjacentColor", type: "string", defaultValue: "#b13d00", description: "halloween_submit_card_prop_accentAdjacentColor", required: false },
       { name: "accentGlow", type: "string", defaultValue: "rgba(255,117,24,0.9)", description: "halloween_submit_card_prop_accentGlow", required: false },
       { name: "secondInteractiveColor", type: "string", defaultValue: "#5f1907", description: "halloween_submit_card_prop_secondInteractiveColor", required: false },
-      { name: "cardBg", type: "string", defaultValue: "#0a0501", description: "halloween_submit_card_prop_cardBg", required: false },
-      { name: "innerBg", type: "string", defaultValue: "#110903", description: "halloween_submit_card_prop_innerBg", required: false },
+      { name: "cardBg", type: "string", defaultValue: "#080808", description: "halloween_submit_card_prop_cardBg", required: false },
+      { name: "innerBg", type: "string", defaultValue: "#121212", description: "halloween_submit_card_prop_innerBg", required: false },
       { name: "textTitle", type: "string", defaultValue: "#fffbe6", description: "halloween_submit_card_prop_textTitle", required: false },
       { name: "textDesc", type: "string", defaultValue: "#ffa94d", description: "halloween_submit_card_prop_textDesc", required: false },
       { name: "enableGlow", type: "boolean", defaultValue: "true", description: "halloween_submit_card_prop_enableGlow", required: false },
@@ -15736,7 +15355,15 @@ export default function HalloweenSubmitCard({
     description: 'custom_slider_desc',
     demo: CustomSliderPreviewDemo,
     demoFullPage: CustomSliderFullPageDemo,
-    credit: `[radix-ui](https://www.npmjs.com/package/radix-ui)`,
+    credit: `[Radix Primitives](https://www.radix-ui.com/primitives) by [WorkOS](https://workos.com)
+
+Copyright (c) 2022 WorkOS (https://www.radix-ui.com/primitives)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.`,
     usage: `// Path to the "CustomSlider.tsx" file
 import { CustomSlider } from '@/app/the-actual-components/custom-slider/CustomSlider';
 import React, { useState } from 'react';
@@ -15826,7 +15453,7 @@ export default function DemoFullPage() {
             max={100}
             value={volume}
             onValueChange={setVolume}
-            colorTrackBackground="#222831"
+            colorTrackBackground="#242424"
             colorFillDefault="#00ADB5"
             colorFillHover="#00BCD4"
             colorFillActive="#FFF"
@@ -15870,7 +15497,7 @@ export default function DemoFullPage() {
             max={100}
             value={brightness}
             onValueChange={setBrightness}
-            colorTrackBackground="#1c2a23"
+            colorTrackBackground="#1c1c1c"
             colorFillDefault="#2ecc71"
             colorFillHover="#27ae60"
             colorFillActive="#229954"
@@ -15915,7 +15542,7 @@ export default function DemoFullPage() {
             max={100}
             value={contrast}
             onValueChange={setContrast}
-            colorTrackBackground="#3a2b1f"
+            colorTrackBackground="#2e2e2e"
             colorFillDefault="#ff6600"
             colorFillHover="#e65c00"
             colorFillActive="#cc5200"
@@ -16187,8 +15814,145 @@ export function CustomSlider({
     description: 'color_card_desc',
     demo: ColorCardPreviewDemo,
     demoFullPage: ColorCardFullPageDemo,
-    dependencies: "npm install lucide-react",
-    credit: `[Color Picker](https://21st.dev/community/components/uplusion23/color-picker/color-picker-with-swatches-and-onchange) by [Trevor McIntire](https://21st.dev/community/uplusion23)`,
+    dependencies: "npm install @uiw/color-convert lucide-react",
+    credit: `[Color Picker](https://21st.dev/community/components/uplusion23/color-picker/color-picker-with-swatches-and-onchange) by [Trevor McIntire](https://21st.dev/community/uplusion23)
+
+MIT License
+
+Copyright (c) 2025 uplusion23 (via 21st.dev)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+[Google Gemini](https://gemini.google.com/)
+
+
+[Radix Primitives](https://www.radix-ui.com/primitives)
+
+MIT License
+
+Copyright (c) 2022 WorkOS
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+[Input Floating Label animation](https://codepen.io/Mahe76/pen/qBQgXyK) by [Elpeeda](https://codepen.io/Mahe76)
+
+Copyright (c) 2026 by Elpeeda (https://codepen.io/Mahe76/pen/qBQgXyK)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+[AnimateIcons](https://animateicons.in/) by [Avijit Dey](https://github.com/Avijit07x/animateicons)
+
+MIT License
+
+Copyright (c) 2025 Avijit Dey
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+[Toolcraft](https://github.com/pixel-point/toolcraft) by [Pixel Point](https://github.com/pixel-point)
+
+MIT License
+
+Copyright (c) 2026 Pixel Point
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+[vue-color-wheel](https://vue-color-wheel.vercel.app/) by [Robert Shaw](https://github.com/xiaoluoboding)
+
+MIT License
+
+Copyright (c) 2023 Robert Shaw
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+    `,
     usage: `// Path to the "ColorCard.tsx" file
 'use client';
 
@@ -17883,345 +17647,85 @@ export default HolographicCard;`,
     title: 'color_picker_title',
     description: 'color_picker_desc',
     demoFullPage: ColorPickerFullPageDemo,
-    dependencies: "npm install @uiw/color-convert lucide-react",
+    dependencies: "npm install @uiw/color-convert framer-motion lucide-react",
     credit: `[Color Picker](https://21st.dev/community/components/uplusion23/color-picker/color-picker-with-swatches-and-onchange) by [Trevor McIntire](https://21st.dev/community/uplusion23)
 [Input Floating Label animation](https://codepen.io/Mahe76/pen/qBQgXyK) by [Elpeeda](https://codepen.io/Mahe76)
-[radix-ui](https://www.npmjs.com/package/radix-ui)`,
-    usage: `// Path to the "ColorPicker.tsx" file
+[radix-ui](https://www.npmjs.com/package/radix-ui)
+
+[vue-color-wheel](https://vue-color-wheel.vercel.app/) by [Robert Shaw](https://github.com/xiaoluoboding)
+
+MIT License
+
+Copyright (c) 2023 Robert Shaw
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+[AnimateIcons](https://animateicons.in/) by [Avijit Dey](https://github.com/Avijit07x/animateicons)
+
+MIT License
+
+Copyright (c) 2025 Avijit Dey
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.`,
+    usage: `// Place ColorPicker.tsx and colorPickerUtils.ts inside @/app/the-actual-components/color-picker/
 import ColorPicker from "@/app/the-actual-components/color-picker/ColorPicker";
 import React, { useState } from "react";
 
 export default function ColorPickerDemo() {
-  const [color1, setColor1] = useState("#06B5EF");
-  const [color2, setColor2] = useState("#7B24D2");
-  const [color3, setColor3] = useState("#EF4006");
-  const [color4, setColor4] = useState("#24EF23");
-  const [color5, setColor5] = useState("#B406EF");
-  const [color6, setColor6] = useState("#4287f5");
-  const [color7, setColor7] = useState("#D6001C");
-
-  const labelStyle = { margin: 0, fontWeight: 400, color: "#aaa" };
-  const colorValueStyle = (color: string) => ({
-    color,
-    fontWeight: 600,
-    display: "block",
-    marginTop: "4px",
-  });
+  const [color, setColor] = useState("#00A2FA");
+  const [alpha, setAlpha] = useState(0.9);
 
   return (
-    <div
-      style={{
-        display: "flex",
-        flexWrap: "wrap",
-        gap: "32px",
-        justifyContent: "center",
-        padding: "32px",
-      }}
-    >
-      {/* 1. Default */}
-      <div style={{ width: "360px", display: "flex", flexDirection: "column", alignItems: "center", gap: "16px" }}>
-        <div style={{ textAlign: "center" }}>
-          <h4 style={labelStyle}>1. Default Demo</h4>
-          <span style={colorValueStyle(color1)}>{color1}</span>
-        </div>
-        <ColorPicker value={color1} onValueChange={setColor1} showAlpha={false} showContrast={true} />
-      </div>
-
-      {/* 2. Hebrew */}
-      <div style={{ width: "372px", display: "flex", flexDirection: "column", alignItems: "center", gap: "16px" }}>
-        <div style={{ textAlign: "center" }}>
-          <h4 style={labelStyle}>2. Hebrew Demo</h4>
-          <span style={colorValueStyle(color2)}>{color2}</span>
-        </div>
+    <div className="flex flex-wrap justify-center gap-8 p-8">
+      <div className="w-[366px]">
         <ColorPicker
-          value={color2}
-          onValueChange={setColor2}
-          isRTL={true}
-          showAlpha={false}
+          value={color}
+          onValueChange={setColor}
+          enabledModes={["hex", "oklch", "oklab", "rgb", "hsl", "hsv", "cmyk"]}
+          defaultFormat="oklch"
+          showAlpha={true}
+          alpha={alpha}
+          onAlphaChange={setAlpha}
           showContrast={true}
-          hexLabel="הקס"
-          rgbLabel="ארג׳יבי"
-          hslLabel="האסאל"
-          modeLabel="מצב"
-          contrastLabel="ניגודיות"
-          rLabel="אדום"
-          gLabel="ירוק"
-          bLabel="כחול"
-          hLabel="גוון"
-          sLabel="רוויה"
-          lLabel="בהירות"
-          floatingLabelFocusBorderColor="#fff"
-          floatingLabelActiveTextColor={color2}
+          contrastMode="dual"
+          showPalette={true}
+          showVariations={true}
+          showPresetColors={true}
+          showColorDerivation={true}
+          showEyedropper={true}
         />
-      </div>
-
-      {/* 3. Italian */}
-      <div style={{ width: "364px", display: "flex", flexDirection: "column", alignItems: "center", gap: "16px" }}>
-        <div style={{ textAlign: "center" }}>
-          <h4 style={labelStyle}>3. Italian Demo</h4>
-          <span style={colorValueStyle(color3)}>{color3}</span>
-        </div>
-        <ColorPicker
-          value={color3}
-          onValueChange={setColor3}
-          enabledModes={["hex", "rgb", "hsl"]}
-          saturationHeight={210}
-          saturationRadius={0}
-          saturationThumbRadius={0}
-          defaultFormat="rgb"
-          containerRadius="0px"
-          inputRadius={0}
-          previewRadius={0}
-          showContrast={true}
-          hexLabel="ESA" 
-          rgbLabel="RGB"
-          hslLabel="TNL"
-          modeLabel="Modo"
-          contrastLabel="Rapporto di contrasto"
-          rLabel="Rosso"
-          gLabel="Verde"
-          bLabel="Blu"
-          hLabel="Ton"
-          sLabel="Sat"
-          lLabel="Lum"
-          badgeBorderRadius="0px"
-          contrastFormat="value"
-          hueTrackHeight={14}
-          hueTrackRadius="0px"
-          hueTrackBorderColor="#242424"
-          hueThumbSize={20}
-          hueThumbRadius="none"
-          modeDropdownWidth="120px"
-          dropdownMenuRadius={0}
-          contrastAreaTopMargin="8px"
-        />
-      </div>
-
-      {/* 4. Light Mode */}
-      <div style={{ width: "380px", display: "flex", flexDirection: "column", alignItems: "center", gap: "16px" }}>
-        <div style={{ textAlign: "center" }}>
-          <h4 style={labelStyle}>4. Light Mode Demo</h4>
-          <span style={colorValueStyle(color4)}>{color4}</span>
-        </div>
-          <ColorPicker
-            value={color4}
-            onValueChange={setColor4}
-            enabledModes={["hsl", "rgb"]}
-            defaultFormat="hsl"
-            containerBg="#fafafa"
-            containerBorderColor="#e0e0e0"
-            inputBg="#fff"
-            inputTextColor="#111"
-            floatingLabelTextColor="#0059B8"
-            floatingLabelActiveTextColor="#0E82FF"
-            floatingLabelFocusBorderColor="#333333"
-            floatingLabelBorderColor="#333333"         // Dark border
-            floatingLabelBorderWidth={1}               // 1px outline
-            contrastLabel="Contrast"
-            rLabel="Red"
-            gLabel="Green"
-            bLabel="Blue"
-            hLabel="Hue"
-            sLabel="Sat"
-            lLabel="Lum"
-            showContrast={true}
-            contrastValueColor="#000"
-            dropdownMenuBg="#ffffff"
-            dropdownMenuBorderColor="#e0e0e0"
-            dropdownMenuTextColor="#333333"
-            dropdownMenuActiveTextColor="#000000"
-            dropdownMenuHoverBg="rgba(0,0,0,0.05)"
-            dropdownMenuActiveBg="rgba(0,0,0,0.10)"
-            modeDropdownWidth="96px"
-            hueTrackHeight={14}
-            hueTrackBorderColor="#333333"              // Dark outline like #242424
-            hueTrackBorderWidth={1}
-            hueThumbSize={20}
-            hueThumbBgDefault="#333333"                // Dark thumb
-            hueThumbBgHover="#444444"                  // Hover state
-            hueThumbBgActive="#555555"                 // Active state
-            hueThumbBorderDefault="#666666"            // Default border
-            hueThumbBorderHover="#777777"              // Hover border
-            hueThumbBorderActive="#888888"             // Active border
-            saturationBorderColor="#333"
-            saturationBorderWidth={1}
-          />
-      </div>
-
-      {/* 5. Cantonese */}
-      <div style={{ width: "280px", display: "flex", flexDirection: "column", alignItems: "center", gap: "16px" }}>
-        <div style={{ textAlign: "center" }}>
-          <h4 style={labelStyle}>5. Cantonese Demo</h4>
-          <span style={colorValueStyle(color5)}>{color5}</span>
-        </div>
-          <ColorPicker
-            value={color5}
-            onValueChange={setColor5}
-            enabledModes={["rgb"]}
-            defaultFormat="rgb"
-            containerRadius="24px"
-            rgbLabel="紅綠藍"
-            rLabel="紅"
-            gLabel="綠"
-            bLabel="藍"
-            contrastLabel="對比度"
-            modeLabel="模式"
-            badgeBgPass="rgba(255, 215, 0, 0.15)"
-            badgeBgFail="rgba(128, 128, 128, 0.15)"
-            badgeBorderPass="rgba(255, 215, 0, 0.5)"
-            badgeBorderFail="rgba(128, 128, 128, 0.5)"
-            badgeTextPass="#FFD700"
-            badgeTextFail="#808080"
-            floatingLabelFocusBorderColor="#FFD700"     // Gold outline (prosperity, luck)
-            floatingLabelActiveTextColor="#FF6B35"      // Coral red text (joy, celebration)
-            contrastFormat="value"
-          />
-      </div>
-
-      {/* 6. French */}
-      <div style={{ width: "360px", display: "flex", flexDirection: "column", alignItems: "center", gap: "16px" }}>
-        <div style={{ textAlign: "center" }}>
-          <h4 style={labelStyle}>6. French Demo</h4>
-          <span style={colorValueStyle(color6)}>{color6}</span>
-        </div>
-        <ColorPicker
-          value={color6}
-          onValueChange={setColor6}
-          enabledModes={["hex", "rgb"]}
-          containerRadius="4px"
-          hueTrackRadius="4px"
-          hueThumbRadius="4px"
-          inputRadius={4}
-          previewRadius={4}
-          saturationRadius={4}
-          saturationThumbRadius={4}
-          dropdownRadius={4}
-          dropdownMenuRadius={4}
-          badgeBorderRadius="4px"
-          hexLabel="HEX"
-          rgbLabel="RVB"
-          modeLabel="Mode"
-          rLabel="R"
-          gLabel="V"
-          bLabel="B"
-          showContrast={false}
-        />
-      </div>
-
-      {/* 7. Japanese */}
-      <div style={{ width: "386px", display: "flex", flexDirection: "column", alignItems: "center", gap: "16px" }}>
-        <div style={{ textAlign: "center" }}>
-          <h4 style={labelStyle}>7. Japanese Demo</h4>
-          <span style={colorValueStyle(color7)}>{color7}</span>
-        </div>
-          <ColorPicker
-            value={color7}
-            onValueChange={setColor7}
-            // Authentic Japanese indigo base (紺 = stability)
-            containerBg="#0A0E17"
-            containerBorderColor = "#1F2832"
-            containerRadius="12px"
-            containerPadding="24px"
-            enabledModes={["hex", "rgb"]}
-
-            // Input: indigo theme
-            inputBg="#151C26"
-            inputBorderColor="#2D3A4A"                  // Indigo (positive stability)
-            inputBorderWidth={1}
-            inputRadius={8}
-            inputTextColor="#F0F4F8"                    // Soft white (purity)
-            inputErrorOutlineColor="#8CE300"
-
-            // Saturation: subtle indigo containment
-            saturationHeight={160}
-            saturationRadius={8}
-            saturationBorderColor="#2D3A4A"             // Indigo
-            saturationBorderWidth={1}
-            saturationThumbWidth={16}
-            saturationThumbHeight={16}
-            saturationThumbRadius={50}
-            saturationThumbBorderStyle="solid"
-            saturationThumbBorderWidth={1}
-            saturationThumbBorderColor="#F0F4F8"        // White purity
-
-            // Hue track: dark indigo outline
-            hueTrackHeight={12}
-            hueTrackRadius="6px"
-            hueTrackBorderWidth={1}
-            hueTrackBorderColor="#2D3A4A"               // Indigo
-
-            // Hue thumb: white outline (positive purity)
-            hueThumbSize={20}
-            hueThumbRadius="50%"
-            hueThumbBorderWidth={1}
-            hueThumbBgDefault="#1A2333"
-            hueThumbBgHover="#25334A"
-            hueThumbBgActive="#334B62"
-            hueThumbBorderDefault="#F0F4F8"             // White (positive)
-            hueThumbBorderHover="#FFFFFF"
-            hueThumbBorderActive="#FFFFFF"
-
-            // Authentic Japanese labels
-            hexLabel="十六進数"
-            rgbLabel="赤緑青"
-            hslLabel="色相・彩度・明度"
-            modeLabel="表示モード"
-            contrastLabel="コントラスト比"
-            rLabel="赤"
-            gLabel="緑"
-            bLabel="青"
-            hLabel="色相"
-            sLabel="彩度"
-            lLabel="明度"
-
-            // Preview: indigo containment
-            previewBgFallback="#151C26"
-            previewBorderColor="#2D3A4A"
-            previewBorderWidth={1}
-            previewRadius={8}
-            previewFontSize={20}
-            previewFontWeight={500}
-            previewTextColor="#F0F4F8"
-
-            // Floating labels: vermilion active (positive authority)
-            floatingLabelBg="#0A0E17"
-            floatingLabelTextColor="#8AA8C2"            // Cool blue (stability)
-            floatingLabelActiveTextColor="#E13535"      // Vermilion (positive focus!)
-            floatingLabelFocusBorderColor="#E13535"     // Vermilion (positive highlight)
-            floatingLabelRadius={6}
-            floatingLabelBorderColor="#2D3A4A"          // Indigo
-            floatingLabelBorderWidth={1}
-
-            // Dropdown: indigo theme
-            dropdownHeight={48}
-            dropdownBg="#151C26"
-            dropdownBorderColor="#2D3A4A"
-            dropdownBorderWidth={1}
-            dropdownRadius={8}
-            dropdownTextColor="#F0F4F8"
-            dropdownFocusBorderColor="#E13535"          // Vermilion focus
-            dropdownChevronColor="#8AA8C2"
-
-            dropdownMenuBg="#0A0E17"
-            dropdownMenuBorderColor="#2D3A4A"
-            dropdownMenuBorderWidth={1}
-            dropdownMenuRadius={8}
-            dropdownMenuTextColor="#E0E8F0"
-            dropdownMenuActiveTextColor="#E13535"       // Vermilion active
-            dropdownMenuHoverBg="rgba(225,53,53,0.1)"   // Vermilion hover
-            dropdownMenuActiveBg="rgba(225,53,53,0.15)"
-            modeDropdownWidth="120px"
-
-            // Badges: vermilion success, slate neutral fail (no negativity)
-            badgeBgPass="rgba(227,53,53,0.18)"          // Vermilion (positive)
-            badgeBgFail="rgba(70,80,90,0.25)"           // Slate (neutral attention)
-            badgeBorderPass="rgba(227,53,53,0.5)"
-            badgeBorderFail="rgba(70,80,90,0.5)"
-            badgeTextPass="#E13535"                     // Vermilion
-            badgeTextFail="#787878"                     // Slate gray (neutral)
-            badgeBorderRadius="100px"
-            badgeFontWeight={500}
-          />
       </div>
     </div>
   );
@@ -18229,1779 +17733,95 @@ export default function ColorPickerDemo() {
 `,
     includeClassMerger: true,
     code: `"use client";
-    
-import React, {
-  useState,
-  useEffect,
-  useRef,
-  useCallback,
-  useMemo,
-} from "react";
-import {
-  hexToHsva,
-  hsvaToHex,
-  hsvaToHsla,
-  hsvaToRgba,
-  rgbaToHsva,
-  hslaToHsva,
-  type HsvaColor,
-} from "@uiw/color-convert";
-import { Check, ChevronDown, CheckCircle2, XCircle } from "lucide-react";
-import { cn } from "@/lib/utils";
 
-// --- Utility: Color Math for Contrast ---
+import React from "react";
+// Obsidian Color Picker Studio with 7 color modes (HEX, RGB, HSL, HSV, OKLCH, OKLAB, CMYK),
+// 15-stripe unified-outline variation strip (.kv-var), preset swatch grid + animated tooltips,
+// optional hue-wheel color derivation schemes, dual On-white / On-black WCAG contrast cards,
+// and an interactive 11x11 DOM/Canvas magnifier eyedropper.
+// Full implementation: src/app/the-actual-components/color-picker/ColorPicker.tsx & colorPickerUtils.ts
+export type ColorFormat = "hex" | "rgb" | "hsl" | "hsv" | "oklch" | "oklab" | "cmyk";
+export type ColorDerivationScheme = "complementary" | "analogous" | "triadic" | "split-complementary" | "tetradic" | "monochromatic";
 
-const parseToHsva = (color: string): HsvaColor => {
-  const str = color.toLowerCase().trim();
-
-  try {
-    if (str.startsWith("#")) return hexToHsva(str);
-
-    if (str.startsWith("rgb")) {
-      const p = str.match(/[\d.]+/g);
-      if (p)
-        return rgbaToHsva({
-          r: +p[0],
-          g: +p[1],
-          b: +p[2],
-          a: p[3] ? +p[3] : 1,
-        });
-    }
-
-    if (str.startsWith("hsl")) {
-      const p = str.match(/[\d.]+/g);
-      if (p)
-        return hslaToHsva({
-          h: +p[0],
-          s: +p[1],
-          l: +p[2],
-          a: p[3] ? +p[3] : 1,
-        });
-    }
-  } catch (e) {}
-
-  return { h: 0, s: 0, v: 0, a: 1 };
-};
-
-const getRelativeLuminance = (color: string) => {
-  const hsva = parseToHsva(color);
-  const { r, g, b } = hsvaToRgba(hsva);
-  const [rs, gs, bs] = [r, g, b].map((c) => {
-    const s = c / 255;
-    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
-  });
-  return 0.2126 * rs + 0.7152 * gs + 0.0722 * bs;
-};
-
-const getContrastRatio = (lum1: number, lum2: number) => {
-  const brightest = Math.max(lum1, lum2);
-  const darkest = Math.min(lum1, lum2);
-  return (brightest + 0.05) / (darkest + 0.05);
-};
-
-// --- Component Props ---
+export interface ColorPickerPreset {
+  id: string;
+  hex: string;
+  name?: string;
+}
 
 export interface ColorPickerProps {
   value?: string;
   onValueChange?: (val: string) => void;
   isRTL?: boolean;
   showContrast?: boolean;
-
-  // NEW: channel fields & modes
-  enabledModes?: Array<"hex" | "rgb" | "hsl">;
-  defaultFormat?: "hex" | "rgb" | "hsl";
-  
-  // Mode selector labels (full names)
-  hexLabel?: string;
-  rgbLabel?: string;
-  hslLabel?: string;
-  modeLabel?: string;
-  
-  // Channel input labels (single letters)
-  rLabel?: string;
-  gLabel?: string;
-  bLabel?: string;
-  hLabel?: string;
-  sLabel?: string;
-  lLabel?: string;
-  
-  contrastBgLuminance?: number;
-  colorPreviewAreaText?: string;
-
-  // Container styling
-  containerBg?: string;
-  containerBorderColor?: string;
-  containerBorderWidth?: number;
-  containerRadius?: string;
-  containerPadding?: string;
-  containerElementGap?: string;
-
-  // Saturation area
-  saturationHeight?: number;
-  saturationRadius?: number;
-  saturationBorderColor?: string;
-  saturationBorderWidth?: number;
-
-  // Saturation THUMB (draggable circle inside the saturation area)
-  saturationThumbWidth?: number | string;
-  saturationThumbHeight?: number | string;
-  saturationThumbRadius?: number | string;
-  saturationThumbBorderStyle?: "solid" | "dashed" | "none";
-  saturationThumbBorderWidth?: number;
-  saturationThumbBorderColor?: string;
-  saturationThumbBgColor?: string;
-
-  // Hue TRACK (static colorful background)
-  hueTrackHeight?: number | string;
-  hueTrackRadius?: number | string;
-  hueTrackBorderWidth?: number;
-  hueTrackBorderColor?: string;
-
-  // Hue THUMB (draggable slider circle) - base
-  hueThumbSize?: number | string;
-  hueThumbRadius?: number | string;
-  hueThumbBorderWidth?: number;
-  
-  // Hue THUMB states (hover/active colors)
-  hueThumbBgDefault?: string;
-  hueThumbBgHover?: string;
-  hueThumbBgActive?: string;
-  hueThumbBorderDefault?: string;
-  hueThumbBorderHover?: string;
-  hueThumbBorderActive?: string;
-
-  // Contrast stuff
-  contrastLabel?: string;
-  contrastLabelSize?: string;
-  contrastLabelColor?: string;
-  contrastLabelWeight?: number;
-  contrastValueSize?: string;
-  contrastValueColor?: string;
-  contrastValueWeight?: number;
-  contrastFormat?: "value:1" | "1:value" | "value";
-  contrastLabelGap?: string;
-  contrastItemGap?: string;
-  contrastBadgeGap?: string;
-  showContrastAALabel?: boolean;
-  showContrastAAALabel?: boolean;
-  contrastAreaTopMargin?: string;
-
-  // Input / display field (HEX only)
-  inputHeight?: number;
-  inputBg?: string;
-  inputBorderColor?: string;
-  inputBorderWidth?: number;
-  inputRadius?: number;
-  inputTextColor?: string;
-  floatingLabelFocusBorderColor?: string;
-  inputFocusRingColor?: string;
-  inputErrorOutlineColor?: string;
-
-  // Floating label styling
-  floatingLabelBg?: string;
-  floatingLabelTextColor?: string;
-  floatingLabelActiveTextColor?: string;
-  floatingLabelRadius?: number;
-  floatingLabelBorderColor?: string;
-  floatingLabelBorderWidth?: number;
-  floatingLabelMainTextSize?: number;
-
-  // Dropdown / combobox button
-  dropdownHeight?: number;
-  dropdownBg?: string;
-  dropdownBorderColor?: string;
-  dropdownBorderWidth?: number;
-  dropdownRadius?: number;
-  dropdownTextColor?: string;
-  dropdownFocusBorderColor?: string;
-  dropdownFocusRingColor?: string;
-  dropdownChevronColor?: string;
-
-  // Dropdown menu
-  dropdownMenuBg?: string;
-  dropdownMenuBorderColor?: string;
-  dropdownMenuBorderWidth?: number;
-  dropdownMenuRadius?: number;
-  dropdownMenuTextColor?: string;
-  dropdownMenuActiveTextColor?: string;
-  dropdownMenuHoverBg?: string;
-  dropdownMenuActiveBg?: string;
-  modeDropdownWidth?: string;
-  modeDropdownFullWidth?: boolean;
-
-  // Preview / letter area
-  showLetterTop?: boolean;
-  previewBgFallback?: string;
-  previewBorderColor?: string;
-  previewBorderWidth?: number;
-  previewRadius?: number;
-  previewFontSize?: number;
-  previewFontWeight?: number;
-  previewTextColor?: string;
-  colorPreviewPosition?: "top" | "contrast" | "none"
-  previewWidth?: number | string;
-  previewHeight?: number;
-
-  // Badge group customization
-  badgeBorderWidth?: number | string;
-  badgeBorderRadius?: number | string;
-  badgeFontSize?: number | string;
-  badgeFontWeight?: number;
-  badgeIconSize?: number | string;
-  badgePadding?: string;
-  badgeIconStrokeWidth?: number;
-  badgeBgPass?: string;
-  badgeBgFail?: string;
-  badgeBorderPass?: string;
-  badgeBorderFail?: string;
-  badgeTextPass?: string;
-  badgeTextFail?: string;
-}
-
-// --- Main Component ---
-
-export default function ColorPicker({
-  value = "#06B5EF",
-  onValueChange,
-  isRTL = false,
-  showContrast = true,
-  colorPreviewAreaText = "A",
-  enabledModes = ["hex", "rgb", "hsl"],
-  defaultFormat = "hex",
-  contrastBgLuminance = 0,
-  hexLabel = "HEX",
-  rgbLabel = "RGB", 
-  hslLabel = "HSL",
-  modeLabel = "Mode",
-  contrastLabel = "Contrast",
-  rLabel = "R",
-  gLabel = "G", 
-  bLabel = "B",
-  hLabel = "H",
-  sLabel = "S",
-  lLabel = "L",
-
-  // Container
-  containerBg = "#000",
-  containerBorderColor = "#242424",
-  containerBorderWidth = 1,
-  containerRadius = "12px",
-  containerPadding = "16px",
-  containerElementGap = "16px",
-
-  // Saturation
-  saturationHeight = 140,
-  saturationRadius = 8,
-  saturationBorderColor = "#242424",
-  saturationBorderWidth = 1,
-
-  // Saturation thumb (indicator)
-  saturationThumbWidth = 14,
-  saturationThumbHeight = 14,
-  saturationThumbRadius = 50,
-  saturationThumbBorderStyle = "solid",
-  saturationThumbBorderWidth = 2,
-  saturationThumbBorderColor = "#ffffff",
-  saturationThumbBgColor = "transparent",
-
-  // NEW: Hue TRACK (static colorful background)
-  hueTrackHeight = 10,
-  hueTrackRadius = "8px",
-  hueTrackBorderWidth = 1,
-  hueTrackBorderColor = "transparent",
-
-  // NEW: Hue THUMB (draggable slider circle) - base
-  hueThumbSize = 16,
-  hueThumbRadius = "50%",
-  hueThumbBorderWidth = 3,
-
-  // NEW: Hue THUMB states (hover/active colors)
-  hueThumbBgDefault = "#f0f0f0",
-  hueThumbBgHover = "#e5e5e5",
-  hueThumbBgActive = "#f0f0f0",
-  hueThumbBorderDefault = "#e5e5e5",
-  hueThumbBorderHover = "#f0f0f0",
-  hueThumbBorderActive = "#fff",
-
-  // NEW: Badge group (AA/AAA contrast badges)
-  badgeBorderWidth = 1,
-  badgeBorderRadius = "50px",
-  badgeFontSize = "10px",
-  badgeFontWeight = 600,
-  badgeIconSize = 10,
-  badgePadding = "0.25rem 0.5rem",
-  badgeIconStrokeWidth = 2.25,
-  badgeBgPass = "rgba(65, 239, 6, 0.1)",
-  badgeBgFail = "rgba(239, 6, 65, 0.1)",
-  badgeBorderPass = "rgba(65, 239, 6, 0.5)",
-  badgeBorderFail = "rgba(239, 6, 65, 0.5)",
-  badgeTextPass = "#41EF06",
-  badgeTextFail = "#EF0641",
-
-  // Contrast
-  contrastLabelSize = "12px",
-  contrastLabelColor = "#737373",
-  contrastLabelWeight = 700,
-  contrastValueSize = "14px",
-  contrastValueColor = "#ffffff",
-  contrastValueWeight = 400,
-  contrastFormat = "value:1",
-  contrastLabelGap = "0.125rem",
-  contrastItemGap = "16px",
-  contrastBadgeGap = "8px",
-  showContrastAALabel = true,
-  showContrastAAALabel = true,
-  contrastAreaTopMargin = "0px",
-
-  // Inputs
-  inputHeight = 44,
-  inputBg = "#000",
-  inputBorderColor = "#242424",
-  inputBorderWidth = 1,
-  inputRadius = 8,
-  inputTextColor = "#ffffff",
-  floatingLabelFocusBorderColor = "#06B5EF",
-  inputErrorOutlineColor = "#EF0641",
-
-  // Floating labels
-  floatingLabelBg,
-  floatingLabelTextColor = "#777777",
-  floatingLabelActiveTextColor = "#ffffff",
-  floatingLabelRadius = 4,
-  floatingLabelBorderColor,
-  floatingLabelBorderWidth = 0,
-  floatingLabelMainTextSize = 14,
-
-  // Dropdown
-  dropdownHeight = 44,
-  dropdownBg,
-  dropdownBorderColor,
-  dropdownBorderWidth,
-  dropdownRadius,
-  dropdownTextColor,
-  dropdownFocusBorderColor,
-  dropdownChevronColor = "#6b7280",
-
-  // Dropdown menu
-  dropdownMenuBg = "#111111",
-  dropdownMenuBorderColor = "#242424",
-  dropdownMenuBorderWidth = 1,
-  dropdownMenuRadius = 10,
-  dropdownMenuTextColor = "#d1d5db",
-  dropdownMenuActiveTextColor = "#ffffff",
-  dropdownMenuHoverBg = "rgba(255,255,255,0.05)",
-  dropdownMenuActiveBg = "rgba(255,255,255,0.10)",
-  modeDropdownWidth = "128px",
-  modeDropdownFullWidth = false,
-
-  // Preview area
-  previewBgFallback = "#111111",
-  previewBorderColor = "rgba(255,255,255,0.14)",
-  previewBorderWidth = 1,
-  previewRadius = 8,
-  previewFontSize = 18,
-  previewFontWeight = 600,
-  previewTextColor = "#ffffff",
-
-  colorPreviewPosition = "contrast",
-  previewWidth = 44,
-  previewHeight = inputHeight, 
-}: ColorPickerProps) {
-  // Normalize modes
-  const normalizedModes = enabledModes.length ? enabledModes : ["hex"];
-  const initialFormat = normalizedModes.includes(defaultFormat) ? defaultFormat : normalizedModes[0];
-  
-  const [hsva, setHsva] = useState<HsvaColor>(parseToHsva(value));
-  const [format, setFormat] = useState<"hex" | "rgb" | "hsl">(initialFormat);
-  
-  // ✅ FIXED: Track source of change + hex completely independent
-  const [hexInput, setHexInput] = useState("");
-  const [hexIsFocused, setHexIsFocused] = useState(false);
-  const [hexError, setHexError] = useState(false);
-  const [changeSource, setChangeSource] = useState<'hex' | 'external' | null>(null);
-  
-  const [rgbInputs, setRgbInputs] = useState({ r: "0", g: "0", b: "0" });
-  const [rgbIsFocused, setRgbIsFocused] = useState<string | null>(null);
-  const [rgbErrors, setRgbErrors] = useState({ r: false, g: false, b: false });
-  
-  const [hslInputs, setHslInputs] = useState({ h: "0", s: "0", l: "0" });
-  const [hslIsFocused, setHslIsFocused] = useState<string | null>(null);
-  const [hslErrors, setHslErrors] = useState({ h: false, s: false, l: false });
-  
-  const satContainerRef = useRef<HTMLDivElement>(null);
-
-  // Computed defaults
-  const resolvedDropdownBg = dropdownBg ?? inputBg;
-  const resolvedDropdownBorderColor = dropdownBorderColor ?? inputBorderColor;
-  const resolvedDropdownBorderWidth = dropdownBorderWidth ?? inputBorderWidth;
-  const resolvedDropdownRadius = dropdownRadius ?? inputRadius;
-  const resolvedDropdownTextColor = dropdownTextColor ?? inputTextColor;
-  const resolvedDropdownFocusBorderColor = dropdownFocusBorderColor ?? floatingLabelFocusBorderColor;
-  const resolvedFloatingLabelBg = floatingLabelBg ?? containerBg;
-
-  // ✅ FIXED: Manual hex sync ONLY for external changes
-  const updateHexFromColor = useCallback(() => {
-    if (changeSource !== 'hex' && !hexIsFocused) {
-      const newHex = hsvaToHex(hsva).toUpperCase();
-      setHexInput(newHex);
-      setHexError(false);
-    }
-  }, [hsva, hexIsFocused, changeSource]);
-
-  // External prop sync
-  useEffect(() => {
-    const next = parseToHsva(value);
-    setHsva(next);
-    setChangeSource('external');
-    updateHexFromColor();
-  }, [value]);
-
-  // RGB/HSL sync ONLY
-  useEffect(() => {
-    if (!rgbIsFocused) {
-      const { r, g, b } = hsvaToRgba(hsva);
-      setRgbInputs({
-        r: Math.round(r).toString(),
-        g: Math.round(g).toString(),
-        b: Math.round(b).toString()
-      });
-      setRgbErrors({ r: false, g: false, b: false });
-    }
-    if (!hslIsFocused) {
-      const { h, s, l } = hsvaToHsla(hsva);
-      setHslInputs({
-        h: Math.round(h).toString(),
-        s: Math.round(s).toString(),
-        l: Math.round(l).toString()
-      });
-      setHslErrors({ h: false, s: false, l: false });
-    }
-  }, [hsva, format, rgbIsFocused, hslIsFocused]);
-
-  const clamp = (val: number, min: number, max: number) =>
-    Number.isNaN(val) ? min : Math.min(max, Math.max(min, val));
-
-  const parseNumericChannel = (raw: string, min: number, max: number) => {
-    const trimmed = raw.trim();
-    if (!trimmed.length) return { value: 0, isValid: false };
-    const n = Number(trimmed);
-    if (Number.isNaN(n)) return { value: 0, isValid: false };
-    return { value: clamp(n, min, max), isValid: true };
-  };
-
-  const triggerChange = useCallback((next: HsvaColor, source: 'hex' | 'external' = 'external') => {
-    setChangeSource(source);
-    setHsva(next);
-    let out = "";
-    if (format === "hex") out = hsvaToHex(next);
-    else if (format === "rgb") {
-      const { r, g, b } = hsvaToRgba(next);
-      out = \`rgb(\${Math.round(r)}, \${Math.round(g)}, \${Math.round(b)})\`;
-    } else {
-      const { h, s, l } = hsvaToHsla(next);
-      out = \`hsl(\${Math.round(h)}, \${Math.round(s)}%, \${Math.round(l)}%)\`;
-    }
-    onValueChange?.(out);
-  }, [format, onValueChange]);
-
-  // ✅ FIXED HEX - TRACKS SOURCE + NEVER AUTO-CORRECTS
-  const handleHexChange = (val: string) => {
-    if (val.length > 7) return;
-    setHexInput(val); // ALWAYS free - NO corrections ever
-    
-    const trimmed = val.trim();
-    if (!trimmed) {
-      setHexError(false);
-      return;
-    }
-    
-    const parsed = parseToHsva(trimmed);
-    const isFallbackZero = parsed.h === 0 && parsed.s === 0 && parsed.v === 0;
-    setHexError(!!trimmed && isFallbackZero && trimmed !== "#000");
-    
-    triggerChange(parsed, 'hex'); // Mark as hex source - NO input correction
-  };
-
-  const handleHexFocus = () => setHexIsFocused(true);
-  const handleHexBlur = () => setHexIsFocused(false);
-
-  // RGB handlers (mark source)
-  const handleRgbChannelChange = (channel: "r"|"g"|"b", raw: string) => {
-    if (raw.length > 3) return;
-    const newInputs = { ...rgbInputs, [channel]: raw };
-    setRgbInputs(newInputs);
-    const ranges = { r: [0,255], g: [0,255], b: [0,255] } as const;
-    const parsed = parseNumericChannel(raw, ranges[channel][0], ranges[channel][1]);
-    setRgbErrors(prev => ({ ...prev, [channel]: !parsed.isValid }));
-    const allValid = ["r","g","b"].every(c => {
-      const [min, max] = ranges[c];
-      return parseNumericChannel(newInputs[c], min, max).isValid;
-    });
-    if (allValid) {
-      const r = parseNumericChannel(newInputs.r, 0, 255).value;
-      const g = parseNumericChannel(newInputs.g, 0, 255).value;
-      const b = parseNumericChannel(newInputs.b, 0, 255).value;
-      triggerChange(rgbaToHsva({ r, g, b, a: 1 }), 'external');
-    }
-  };
-
-  const handleRgbFocus = (channel: "r"|"g"|"b") => setRgbIsFocused(channel);
-  const handleRgbBlur = () => setRgbIsFocused(null);
-
-  // HSL handlers (mark source)
-  const handleHslChannelChange = (channel: "h"|"s"|"l", raw: string) => {
-    if (raw.length > 3) return;
-    const newInputs = { ...hslInputs, [channel]: raw };
-    setHslInputs(newInputs);
-    const ranges = { h: [0,360], s: [0,100], l: [0,100] } as const;
-    const parsed = parseNumericChannel(raw, ranges[channel][0], ranges[channel][1]);
-    setHslErrors(prev => ({ ...prev, [channel]: !parsed.isValid }));
-    const allValid = ["h","s","l"].every(c => {
-      const [min, max] = ranges[c];
-      return parseNumericChannel(newInputs[c], min, max).isValid;
-    });
-    if (allValid) {
-      const h = parseNumericChannel(newInputs.h, 0, 360).value;
-      const s = parseNumericChannel(newInputs.s, 0, 100).value;
-      const l = parseNumericChannel(newInputs.l, 0, 100).value;
-      triggerChange(hslaToHsva({ h, s, l, a: 1 }), 'external');
-    }
-  };
-
-  const handleHslFocus = (channel: "h"|"s"|"l") => setHslIsFocused(channel);
-  const handleHslBlur = () => setHslIsFocused(null);
-
-  // ✅ FIXED Saturation - external source
-  const handleSatMouseDown = (e: React.MouseEvent) => {
-    e.preventDefault();
-    const handleMove = (moveEvent: MouseEvent) => {
-      if (!satContainerRef.current) return;
-      const rect = satContainerRef.current.getBoundingClientRect();
-      const x = Math.max(0, Math.min((moveEvent.clientX - rect.left) / rect.width, 1));
-      const y = Math.max(0, Math.min(1 - (moveEvent.clientY - rect.top) / rect.height, 1));
-      const newSat = isRTL ? (1 - x) * 100 : x * 100;
-      const newBright = y * 100;
-      triggerChange({ ...hsva, s: newSat, v: newBright }, 'external');
-      updateHexFromColor();
-    };
-    const handleUp = () => {
-      window.removeEventListener("mousemove", handleMove);
-      window.removeEventListener("mouseup", handleUp);
-    };
-    window.addEventListener("mousemove", handleMove);
-    window.addEventListener("mouseup", handleUp);
-    handleMove(e.nativeEvent as unknown as MouseEvent);
-  };
-
-  const formatContrast = (ratio: number) => {
-    switch (contrastFormat) {
-      case "1:value": return \`1:\${ratio.toFixed(2)}\`;
-      case "value": return ratio.toFixed(2);
-      default: return \`\${ratio.toFixed(2)}:1\`;
-    }
-  };
-
-  const contrastRatio = useMemo(() => {
-    const lum = getRelativeLuminance(hsvaToHex(hsva));
-    return getContrastRatio(lum, contrastBgLuminance);
-  }, [hsva, contrastBgLuminance]);
-
-  const autoPreviewTextColor = hsva.v > 60 && hsva.s < 30 ? "#000000" : "#ffffff";
-  const showModeDropdown = normalizedModes.length > 1;
-
-  // ✅ FIXED: Add autocomplete="off" to prevent browser interference
-  return (
-    <div className={cn("flex flex-col select-none", isRTL && "rtl")} style={{
-      backgroundColor: containerBg, borderStyle: "solid", borderColor: containerBorderColor,
-      borderWidth: containerBorderWidth, borderRadius: containerRadius, padding: containerPadding,
-      gap: containerElementGap, direction: isRTL ? "rtl" : "ltr"
-    }}>
-      {/* Saturation Area */}
-      <div ref={satContainerRef} onMouseDown={handleSatMouseDown} className="relative w-full cursor-crosshair" style={{
-        height: saturationHeight, borderRadius: saturationRadius, borderStyle: "solid",
-        borderColor: saturationBorderColor, borderWidth: saturationBorderWidth, overflow: "hidden",
-        background: \`linear-gradient(to top, #000000, transparent), \${isRTL ? "linear-gradient(to left, #ffffff, transparent)" : "linear-gradient(to right, #ffffff, transparent)"}, hsl(\${hsva.h}, 100%, 50%)\`,
-        backgroundOrigin: "border-box", backgroundClip: "border-box"
-      }}>
-        <div
-          className="absolute -translate-x-1/2 -translate-y-1/2 pointer-events-none"
-          style={{
-            left: isRTL ? \`\${100 - hsva.s}%\` : \`\${hsva.s}%\`,
-            top: \`\${100 - hsva.v}%\`,
-            width: saturationThumbWidth,
-            height: saturationThumbHeight,
-            borderRadius: saturationThumbRadius,
-            borderStyle: saturationThumbBorderStyle,
-            borderWidth: saturationThumbBorderWidth,
-            backgroundColor: saturationThumbBgColor,
-            borderColor: saturationThumbBorderColor,
-          }}
-        />
-      </div>
-
-      {/* Hue Slider - Custom thumb states + keyboard */}
-      <CustomSlider
-        id="hue"
-        min={0}
-        max={360}
-        step={0.1}
-        value={hsva.h}
-        onValueChange={(newHue) => {
-          triggerChange({ ...hsva, h: newHue }, 'external');
-          updateHexFromColor();
-        }}
-        trackHeight={typeof hueTrackHeight === 'number' ? \`\${hueTrackHeight}px\` : hueTrackHeight}
-        thumbWidth={typeof hueThumbSize === 'number' ? \`\${hueThumbSize}px\` : hueThumbSize}
-        thumbHeight={typeof hueThumbSize === 'number' ? \`\${hueThumbSize}px\` : hueThumbSize}
-        thumbBorderWidth={\`\${hueThumbBorderWidth}px\`}
-        thumbBorderRadius={typeof hueThumbRadius === 'number' ? \`\${hueThumbRadius}px\` : hueThumbRadius}
-        // ✅ FIXED: All 3 static track props
-        trackBorderRadius={typeof hueTrackRadius === 'number' ? \`\${hueTrackRadius}px\` : hueTrackRadius}
-        trackBorderWidth={\`\${hueTrackBorderWidth}px\`}
-        trackBorderColor={hueTrackBorderColor}
-        trackFillBorderRadius={typeof hueTrackRadius === 'number' ? \`\${hueTrackRadius}px\` : hueTrackRadius}
-        colorTrackBackground={isRTL 
-          ? "linear-gradient(to left, red, yellow, lime, cyan, blue, magenta, red)" 
-          : "linear-gradient(to right, red, yellow, lime, cyan, blue, magenta, red)"
-        }
-        colorFillDefault="transparent"
-        colorFillHover="transparent"
-        colorFillActive="transparent"
-        colorThumbDefault={hueThumbBgDefault}
-        colorThumbHover={hueThumbBgHover}
-        colorThumbActive={hueThumbBgActive}
-        colorThumbBorderDefault={hueThumbBorderDefault}
-        colorThumbBorderHover={hueThumbBorderHover}
-        colorThumbBorderActive={hueThumbBorderActive}
-        isRTL={isRTL}
-        keyStep={1}
-      />
-
-      {/* Controls Row */}
-      <div className={cn("flex gap-2", modeDropdownFullWidth ? "flex-col" : "items-start")}>
-        <div className={cn("flex w-full gap-2", modeDropdownFullWidth ? "flex-col" : "items-start")}>
-          {colorPreviewPosition === "top" && (
-            <ColorPreviewBox
-              bg={hsvaToHex(hsva) || previewBgFallback}
-              label={colorPreviewAreaText}
-              width={previewWidth}
-              height={previewHeight}
-              radius={previewRadius}
-              borderColor={previewBorderColor}
-              borderWidth={previewBorderWidth}
-              fontSize={previewFontSize}
-              fontWeight={previewFontWeight}
-              fontColor={previewTextColor ?? autoPreviewTextColor}
-            />
-          )}
-
-          {showModeDropdown && (
-            <div style={{width: modeDropdownFullWidth ? "100%" : modeDropdownWidth, flexShrink: 0}}>
-              <FloatingLabelSelect
-                value={format}
-                onChange={(f) => {
-                  setFormat(f as "hex" | "rgb" | "hsl");
-                  if (f === "hex") {
-                    setChangeSource('external');
-                    updateHexFromColor();
-                  }
-                }}
-                label={modeLabel}
-                options={normalizedModes}
-                isRTL={isRTL}
-                t={(key) => key === "hex" ? hexLabel : key === "rgb" ? rgbLabel : hslLabel}
-                height={dropdownHeight}
-                bg={resolvedDropdownBg}
-                borderColor={resolvedDropdownBorderColor}
-                borderWidth={resolvedDropdownBorderWidth}
-                radius={resolvedDropdownRadius}
-                fontSize={floatingLabelMainTextSize}
-                textColor={resolvedDropdownTextColor}
-                focusBorderColor={resolvedDropdownFocusBorderColor}
-                chevronColor={dropdownChevronColor}
-                floatingLabelBg={resolvedFloatingLabelBg}
-                floatingLabelTextColor={floatingLabelTextColor}
-                floatingLabelActiveTextColor={floatingLabelActiveTextColor}
-                floatingLabelRadius={floatingLabelRadius}
-                floatingLabelBorderColor={floatingLabelBorderColor}
-                floatingLabelBorderWidth={floatingLabelBorderWidth}
-                menuBg={dropdownMenuBg}
-                menuBorderColor={dropdownMenuBorderColor}
-                menuBorderWidth={dropdownMenuBorderWidth}
-                menuRadius={dropdownMenuRadius}
-                menuTextColor={dropdownMenuTextColor}
-                menuActiveTextColor={dropdownMenuActiveTextColor}
-                menuHoverBg={dropdownMenuHoverBg}
-                menuActiveBg={dropdownMenuActiveBg}
-              />
-            </div>
-          )}
-
-          <div className="flex flex-col flex-1 gap-2">
-            {format === "hex" && (
-              <FloatingLabelInput
-                value={hexInput}
-                onChange={handleHexChange}
-                onFocus={handleHexFocus}
-                onBlur={handleHexBlur}
-                label={hexLabel}
-                isRTL={isRTL}
-                maxLength={7}
-                height={inputHeight}
-                bg={inputBg}
-                borderColor={inputBorderColor}
-                borderWidth={inputBorderWidth}
-                radius={inputRadius}
-                fontSize={floatingLabelMainTextSize}
-                textColor={inputTextColor}
-                focusBorderColor={floatingLabelFocusBorderColor}
-                floatingLabelBg={resolvedFloatingLabelBg}
-                floatingLabelTextColor={floatingLabelTextColor}
-                floatingLabelActiveTextColor={floatingLabelActiveTextColor}
-                floatingLabelRadius={floatingLabelRadius}
-                floatingLabelBorderColor={floatingLabelBorderColor}
-                floatingLabelBorderWidth={floatingLabelBorderWidth}
-                hasError={hexError}
-                errorOutlineColor={inputErrorOutlineColor}
-              />
-            )}
-            {/* RGB/HSL inputs unchanged */}
-            {format === "rgb" && (
-              <div className="grid grid-cols-3 gap-2">
-                {(["r", "g", "b"] as const).map((ch) => (
-                  <FloatingLabelInput
-                    key={ch}
-                    value={rgbInputs[ch]}
-                    onChange={(v) => handleRgbChannelChange(ch, v)}
-                    onFocus={() => handleRgbFocus(ch)}
-                    onBlur={handleRgbBlur}
-                    label={ch === "r" ? rLabel : ch === "g" ? gLabel : bLabel}
-                    isRTL={isRTL}
-                    maxLength={3}
-                    height={inputHeight}
-                    bg={inputBg}
-                    borderColor={inputBorderColor}
-                    borderWidth={inputBorderWidth}
-                    radius={inputRadius}
-                    fontSize={floatingLabelMainTextSize}
-                    textColor={inputTextColor}
-                    focusBorderColor={floatingLabelFocusBorderColor}
-                    floatingLabelBg={resolvedFloatingLabelBg}
-                    floatingLabelTextColor={floatingLabelTextColor}
-                    floatingLabelActiveTextColor={floatingLabelActiveTextColor}
-                    floatingLabelRadius={floatingLabelRadius}
-                    floatingLabelBorderColor={floatingLabelBorderColor}
-                    floatingLabelBorderWidth={floatingLabelBorderWidth}
-                    hasError={rgbErrors[ch]}
-                    errorOutlineColor={inputErrorOutlineColor}
-                  />
-                ))}
-              </div>
-            )}
-            {format === "hsl" && (
-              <div className="grid grid-cols-3 gap-2">
-                {(["h", "s", "l"] as const).map((ch) => (
-                  <FloatingLabelInput
-                    key={ch}
-                    value={hslInputs[ch]}
-                    onChange={(v) => handleHslChannelChange(ch, v)}
-                    onFocus={() => handleHslFocus(ch)}
-                    onBlur={handleHslBlur}
-                    label={ch === "h" ? hLabel : ch === "s" ? sLabel : lLabel}
-                    isRTL={isRTL}
-                    maxLength={3}
-                    height={inputHeight}
-                    bg={inputBg}
-                    borderColor={inputBorderColor}
-                    borderWidth={inputBorderWidth}
-                    radius={inputRadius}
-                    fontSize={floatingLabelMainTextSize}
-                    textColor={inputTextColor}
-                    focusBorderColor={floatingLabelFocusBorderColor}
-                    floatingLabelBg={resolvedFloatingLabelBg}
-                    floatingLabelTextColor={floatingLabelTextColor}
-                    floatingLabelActiveTextColor={floatingLabelActiveTextColor}
-                    floatingLabelRadius={floatingLabelRadius}
-                    floatingLabelBorderColor={floatingLabelBorderColor}
-                    floatingLabelBorderWidth={floatingLabelBorderWidth}
-                    hasError={hslErrors[ch]}
-                    errorOutlineColor={inputErrorOutlineColor}
-                  />
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* 5. Contrast Row */}
-      {showContrast && (
-        <div 
-          className="flex items-center justify-between"
-          style={{ 
-            marginTop: contrastAreaTopMargin || undefined 
-          }}
-        >
-          <div className="flex items-center" style={{ gap: contrastItemGap }}>
-            {colorPreviewPosition === "contrast" && (
-              <div className="inline-flex items-center justify-center select-none" style={{
-                backgroundColor: hsvaToHex(hsva) || previewBgFallback,
-                width: previewWidth, height: previewHeight,
-                borderColor: previewBorderColor, borderWidth: previewBorderWidth,
-                borderStyle: "solid", borderRadius: previewRadius,
-                color: previewTextColor ?? autoPreviewTextColor,
-                fontSize: previewFontSize, fontWeight: previewFontWeight,
-              }}>
-                {colorPreviewAreaText}
-              </div>
-            )}
-            <div className="flex flex-col" style={{ gap: contrastLabelGap }}>
-              <span style={{fontSize: contrastLabelSize, color: contrastLabelColor, fontWeight: contrastLabelWeight}}>
-                {contrastLabel}
-              </span>
-              <span style={{fontSize: contrastValueSize, color: contrastValueColor, fontWeight: contrastValueWeight, fontFamily: "monospace"}}>
-                {formatContrast(contrastRatio)}
-              </span>
-            </div>
-          </div>
-          <div className="flex" style={{ gap: contrastBadgeGap }}>
-            {showContrastAALabel && (
-              <Badge
-                pass={contrastRatio >= 4.5}
-                label="AA"
-                badgeBorderWidth={badgeBorderWidth}
-                badgeBorderRadius={badgeBorderRadius}
-                badgeFontSize={badgeFontSize}
-                badgeFontWeight={badgeFontWeight}
-                badgeIconSize={badgeIconSize}
-                badgePadding={badgePadding}
-                badgeIconStrokeWidth={badgeIconStrokeWidth}
-                badgeBgPass={badgeBgPass}
-                badgeBgFail={badgeBgFail}
-                badgeBorderPass={badgeBorderPass}
-                badgeBorderFail={badgeBorderFail}
-                badgeTextPass={badgeTextPass}
-                badgeTextFail={badgeTextFail}
-              />
-            )}
-            {showContrastAAALabel && (
-              <Badge
-                pass={contrastRatio >= 7}
-                label="AAA"
-                badgeBorderWidth={badgeBorderWidth}
-                badgeBorderRadius={badgeBorderRadius}
-                badgeFontSize={badgeFontSize}
-                badgeFontWeight={badgeFontWeight}
-                badgeIconSize={badgeIconSize}
-                badgePadding={badgePadding}
-                badgeIconStrokeWidth={badgeIconStrokeWidth}
-                badgeBgPass={badgeBgPass}
-                badgeBgFail={badgeBgFail}
-                badgeBorderPass={badgeBorderPass}
-                badgeBorderFail={badgeBorderFail}
-                badgeTextPass={badgeTextPass}
-                badgeTextFail={badgeTextFail}
-              />
-            )}
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
-
-
-// --- Sub-Components ---
-
-function Badge({
-  pass,
-  label,
-  // All props now support string | number for sizes
-  badgeBorderWidth = 1,
-  badgeBorderRadius = "999px",
-  badgeFontSize = "10px",
-  badgeFontWeight = 700,
-  badgeIconSize = 10,
-  badgePadding = "0.25rem 0.5rem",
-  badgeIconStrokeWidth = 1.5,
-  badgeBgPass = "rgba(6, 181, 239, 0.1)",
-  badgeBgFail = "rgba(255, 59, 59, 0.1)",
-  badgeBorderPass = "rgba(6, 181, 239, 0.5)",
-  badgeBorderFail = "rgba(255, 59, 59, 0.5)",
-  badgeTextPass = "#06B5EF",
-  badgeTextFail = "#EF0641",
-}: {
-  pass: boolean;
-  label: string;
-  badgeBorderWidth?: number | string;
-  badgeBorderRadius?: number | string;
-  badgeFontSize?: number | string;
-  badgeFontWeight?: number;
-  badgeIconSize?: number | string;
-  badgePadding?: string;
-  badgeIconStrokeWidth?: number;
-  badgeBgPass?: string;
-  badgeBgFail?: string;
-  badgeBorderPass?: string;
-  badgeBorderFail?: string;
-  badgeTextPass?: string;
-  badgeTextFail?: string;
-}) {
-  const borderWidthStr = typeof badgeBorderWidth === 'number' ? \`\${badgeBorderWidth}px\` : badgeBorderWidth;
-  const borderRadiusStr = typeof badgeBorderRadius === 'number' ? \`\${badgeBorderRadius}px\` : badgeBorderRadius;
-  const fontSizeStr = typeof badgeFontSize === 'number' ? \`\${badgeFontSize}px\` : badgeFontSize;
-  const iconSizeStr = typeof badgeIconSize === 'number' ? \`\${badgeIconSize}px\` : badgeIconSize;
-
-  return (
-    <div
-      className="flex items-center gap-1 px-2 py-0.5 font-bold border select-none"
-      style={{
-        backgroundColor: pass ? badgeBgPass : badgeBgFail,
-        borderColor: pass ? badgeBorderPass : badgeBorderFail,
-        borderWidth: borderWidthStr,
-        borderRadius: borderRadiusStr,
-        fontSize: fontSizeStr,
-        fontWeight: badgeFontWeight,
-        padding: badgePadding,
-        color: pass ? badgeTextPass : badgeTextFail,
-      }}
-    >
-      {pass ? (
-        <CheckCircle2 size={Number(iconSizeStr.replace('px', ''))} strokeWidth={badgeIconStrokeWidth} />
-      ) : (
-        <XCircle size={Number(iconSizeStr.replace('px', ''))} strokeWidth={badgeIconStrokeWidth} />
-      )}
-      {label}
-    </div>
-  );
-}
-
-// --- FIXED Floating Label Input ---
-// IMMEDIATE parent prop sync + perfect color erasing respect
-
-type FloatingLabelInputProps = {
-  value: string;
-  onChange: (v: string) => void;
-  label: string;
-  isRTL: boolean;
-  maxLength?: number;
-  height: number;
-  bg: string;
-  borderColor: string;      // ← IMMEDIATELY responsive
-  borderWidth: number;
-  radius: number;
-  fontSize: number;
-  textColor: string;
-  focusBorderColor: string;
-  floatingLabelBg: string;  // ← IMMEDIATELY responsive
-  floatingLabelTextColor: string;
-  floatingLabelActiveTextColor: string;
-  floatingLabelRadius: number;
-  floatingLabelBorderColor?: string;
-  floatingLabelBorderWidth: number;
-  hasError?: boolean;
-  errorOutlineColor: string;
-};
-
-export const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
-  value, onChange, label, isRTL, hasError = false,
-  maxLength = 64, height, bg, borderColor, borderWidth, radius, fontSize,
-  textColor, focusBorderColor, floatingLabelBg, floatingLabelTextColor,
-  floatingLabelActiveTextColor, floatingLabelRadius, floatingLabelBorderColor,
-  floatingLabelBorderWidth, errorOutlineColor,
-}) => {
-  const [isFocused, setIsFocused] = React.useState(false);
-  const hasValue = value.length > 0;
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const newVal = e.target.value;
-    onChange(newVal);
-  };
-
-  // ✅ FIXED: IMMEDIATE parent prop reactivity
-  const labelTextColor = hasError 
-    ? errorOutlineColor 
-    : isFocused ? floatingLabelActiveTextColor : floatingLabelTextColor;
-
-  const currentBorderColor = hasError ? errorOutlineColor : borderColor;
-  const currentFocusBorderColor = hasError ? errorOutlineColor : focusBorderColor;
-
-  const inputRef = React.useRef<HTMLInputElement>(null);
-
-  // ✅ FIXED: useEffect for immediate parent prop changes
-  React.useEffect(() => {
-    if (inputRef.current) {
-      inputRef.current.style.borderColor = isFocused 
-        ? currentFocusBorderColor 
-        : currentBorderColor;
-    }
-  }, [borderColor, focusBorderColor, hasError, errorOutlineColor, isFocused]);
-
-  // ✅ FIXED: Manual style updates respect parent changes instantly
-  const handleFocus = (e: React.FocusEvent<HTMLInputElement>) => {
-    setIsFocused(true);
-    e.currentTarget.style.borderColor = currentFocusBorderColor;
-  };
-
-  const handleBlur = (e: React.BlurEvent<HTMLInputElement>) => {
-    setIsFocused(false);
-    e.currentTarget.style.borderColor = currentBorderColor;
-  };
-
-  return (
-    <div 
-      className={[
-        "floating-input-group",
-        isRTL ? "rtl" : "",
-        isFocused ? "active" : "",
-        hasValue ? "has-value" : "",
-      ].join(" ")}
-      style={{
-        "--input-height": \`\${height}px\`,
-        "--input-font-size": \`\${fontSize}px\`,
-        "--label-font-size": \`\${fontSize}px\`,
-        "--label-active-font-size": \`\${fontSize * 0.75}px\`,
-        "--input-padding": "12px 16px 8px",
-        "--label-padding": "0 8px",
-        "--label-active-padding": "0 6px",
-        "--input-outline": currentBorderColor,
-        "--input-outline-focus": currentFocusBorderColor,
-        "--foreground": textColor,
-        "--muted-foreground": floatingLabelTextColor,
-        "--accent-color": floatingLabelActiveTextColor,
-        "--parent-background": floatingLabelBg,  // ← IMMEDIATELY updates
-        "--general-rounding": \`\${radius}px\`,
-      }}
-    >
-      <input
-        ref={inputRef}
-        type="text"
-        value={value}
-        onChange={handleChange}
-        className="floating-input"
-        maxLength={maxLength}
-        autoComplete="off"  // ✅ Browser autofill prevention
-        inputMode="text"    // ✅ Better mobile
-        spellCheck="false"  // ✅ No autocorrect
-        style={{
-          backgroundColor: bg,
-          borderRadius: radius,
-          borderStyle: "solid",
-          borderWidth,
-          color: textColor,
-          direction: "ltr",
-          textAlign: isRTL ? "right" : "left",
-        }}
-        onFocus={handleFocus}
-        onBlur={handleBlur}
-      />
-      <label 
-        className="floating-label"
-        style={{
-          color: labelTextColor,  // ← IMMEDIATELY responsive
-          borderRadius: floatingLabelRadius,
-          borderStyle: floatingLabelBorderColor ? "solid" : "none",
-          borderColor: floatingLabelBorderColor,
-          borderWidth: floatingLabelBorderWidth,
-          backgroundColor: floatingLabelBg,  // ← EXPLICIT background
-        }}
-      >
-        {label}
-      </label>
-
-      <style jsx>{\`
-        .floating-input-group {
-          position: relative;
-          width: 100%;
-          margin-top: 8px;
-        }
-
-        .floating-input {
-          width: 100%;
-          height: var(--input-height);
-          padding: var(--input-padding);
-          font-size: var(--input-font-size);
-          font-weight: 400;
-          font-family: 'SF Mono', Monaco, 'Roboto Mono', monospace;
-          color: var(--foreground);
-          background: var(--parent-background);
-          border: 2px solid var(--input-outline);
-          border-radius: var(--general-rounding);
-          outline: none;
-          box-sizing: border-box;
-          text-transform: uppercase;
-          box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
-          transition: border-color 0.15s ease;  // ✅ Faster transition
-          line-height: 1.4;
-        }
-
-        .floating-input:focus {
-          border-color: var(--input-outline-focus);
-        }
-
-        .floating-input-group.rtl .floating-input {
-          direction: rtl;
-          text-align: right;
-        }
-
-        .floating-label {
-          position: absolute;
-          left: 12px;
-          top: 50%;
-          transform: translateY(-50%);
-          font-size: var(--label-font-size);
-          pointer-events: none;
-          padding: var(--label-padding);
-          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-          z-index: 2;
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
-          transform-origin: top left;
-        }
-
-        .floating-input-group.rtl .floating-label {
-          right: 12px;
-          left: auto;
-          transform-origin: top right;
-        }
-
-        .floating-input-group:not(.active):not(.has-value) .floating-label {
-          top: 50%;
-          transform: translateY(-50%);
-          font-size: var(--label-font-size);
-          padding: var(--label-padding);
-        }
-
-        .floating-input-group.active .floating-label,
-        .floating-input-group.has-value .floating-label {
-          top: 1px;
-          left: 12px;
-          font-size: var(--label-active-font-size);
-          padding: var(--label-active-padding);
-        }
-
-        .floating-input-group.rtl.active .floating-label,
-        .floating-input-group.rtl.has-value .floating-label {
-          right: 12px;
-          left: auto;
-        }
-      \`}</style>
-    </div>
-  );
-};
-
-// --- Floating Label Select ---
-type FloatingLabelSelectProps = {
-  value: string;
-  onChange: (v: string) => void;
-  label: string;
-  options: string[];
-  isRTL: boolean;
-  t: (key: string) => string;
-  height: number;
-  bg: string;
-  borderColor: string;
-  borderWidth: number;
-  radius: number;
-  fontSize: number;
-  textColor: string;
-  focusBorderColor: string;
-  focusRingColor: string;
-  chevronColor: string;
-  floatingLabelBg: string;
-  floatingLabelTextColor: string;
-  floatingLabelActiveTextColor: string;
-  floatingLabelRadius: number;
-  floatingLabelBorderColor?: string;
-  floatingLabelBorderWidth: number;
-  menuBg: string;
-  menuBorderColor: string;
-  menuBorderWidth: number;
-  menuRadius: number;
-  menuTextColor: string;
-  menuActiveTextColor: string;
-  menuHoverBg: string;
-  menuActiveBg: string;
-};
-
-export const FloatingLabelSelect: React.FC<FloatingLabelSelectProps> = ({
-  value,
-  onChange,
-  label,
-  options,
-  isRTL,
-  t,
-  height,
-  bg,
-  borderColor,
-  borderWidth,
-  radius,
-  fontSize,
-  textColor,
-  focusBorderColor,
-  chevronColor,
-  floatingLabelBg,
-  floatingLabelTextColor,
-  floatingLabelActiveTextColor,
-  floatingLabelRadius,
-  floatingLabelBorderColor,
-  floatingLabelBorderWidth,
-  menuBg,
-  menuBorderColor,
-  menuBorderWidth,
-  menuRadius,
-  menuTextColor,
-  menuActiveTextColor,
-  menuHoverBg,
-  menuActiveBg,
-}) => {
-  const [open, setOpen] = React.useState(false);
-  const [isFocused, setIsFocused] = React.useState(false);
-  const hasValue = value !== null && value !== undefined && value !== ""; // Tracks if select has selection
-
-  const buttonRef = React.useRef<HTMLButtonElement | null>(null);
-  const listRef = React.useRef<HTMLDivElement | null>(null);
-
-  React.useEffect(() => {
-    if (!open) return;
-    const handler = (e: MouseEvent) => {
-      if (
-        !buttonRef.current?.contains(e.target as Node) &&
-        !listRef.current?.contains(e.target as Node)
-      ) {
-        setOpen(false);
-      }
-    };
-    window.addEventListener("mousedown", handler);
-    return () => window.removeEventListener("mousedown", handler);
-  }, [open]);
-
-  const currentLabel = value ? t(value) : label;
-
-  return (
-    <div 
-      className={[
-        "floating-select-group",
-        isRTL ? "rtl" : "",
-        isFocused ? "active" : "",
-        hasValue ? "has-value" : "",
-      ].join(" ")}
-      style={{
-        "--input-height": \`\${height}px\`,
-        "--input-font-size": \`\${fontSize}px\`,
-        "--label-font-size": \`\${fontSize}px\`,
-        "--label-active-font-size": \`\${fontSize * 0.75}px\`,
-        "--input-padding": "12px 16px 8px",
-        "--label-padding": "0 8px",
-        "--label-active-padding": "0 6px",
-        "--input-outline": borderColor,
-        "--input-outline-focus": focusBorderColor,
-        "--foreground": textColor,
-        "--muted-foreground": floatingLabelTextColor,
-        "--accent-color": floatingLabelActiveTextColor,
-        "--parent-background": floatingLabelBg,
-        "--general-rounding": \`\${radius}px\`,
-      }}
-    >
-      <button
-        ref={buttonRef}
-        type="button"
-        className="floating-select"
-        style={{
-          backgroundColor: bg,
-          borderRadius: radius,
-          borderStyle: "solid",
-          borderWidth,
-          color: textColor,
-          direction: "ltr",
-          textAlign: isRTL ? "right" : "left",
-        }}
-        onClick={() => setOpen((o) => !o)}
-        onFocus={(e) => {
-          setIsFocused(true);
-          e.currentTarget.style.borderColor = focusBorderColor;
-        }}
-        onBlur={(e) => {
-          setIsFocused(false);
-          e.currentTarget.style.borderColor = borderColor;
-        }}
-      >
-        <span className="truncate">{currentLabel}</span>
-        <ChevronDown size={16} className="ml-2 shrink-0" color={chevronColor} />
-      </button>
-
-      <label 
-        className="floating-label"
-        style={{
-          color: isFocused ? floatingLabelActiveTextColor : floatingLabelTextColor,
-          borderRadius: floatingLabelRadius,
-          borderStyle: floatingLabelBorderColor ? "solid" : "none",
-          borderColor: floatingLabelBorderColor,
-          borderWidth: floatingLabelBorderWidth,
-        }}
-      >
-        {label}
-      </label>
-
-      {open && (
-        <div
-          ref={listRef}
-          className={cn(
-            "absolute z-50 mt-1 py-1 shadow-2xl border min-w-[120px] max-h-48 overflow-auto",
-            isRTL ? "right-0" : "left-0"
-          )}
-          style={{
-            backgroundColor: menuBg,
-            borderRadius: menuRadius,
-            borderStyle: "solid",
-            borderColor: menuBorderColor,
-            borderWidth: menuBorderWidth,
-          }}
-        >
-          {options.map((opt) => {
-            const active = opt === value;
-            return (
-              <button
-                key={opt}
-                type="button"
-                onClick={() => {
-                  onChange(opt);
-                  setOpen(false);
-                }}
-                className="w-full px-3 py-2 text-[11px] uppercase cursor-pointer flex items-center justify-between gap-2 transition-colors"
-                style={{
-                  direction: isRTL ? "rtl" : "ltr",
-                  backgroundColor: active ? menuActiveBg : "transparent",
-                  color: active ? menuActiveTextColor : menuTextColor,
-                }}
-                onMouseEnter={(e) => {
-                  if (!active) e.currentTarget.style.backgroundColor = menuHoverBg;
-                }}
-                onMouseLeave={(e) => {
-                  if (!active) e.currentTarget.style.backgroundColor = "transparent";
-                }}
-              >
-                <span className="truncate">{t(opt)}</span>
-                {active && <Check size={12} />}
-              </button>
-            );
-          })}
-        </div>
-      )}
-
-      <style jsx>{\`
-        .floating-select-group {
-          position: relative;
-          width: 100%;
-          margin-top: 8px;
-        }
-
-        .floating-select {
-          width: 100%;
-          height: var(--input-height);
-          padding: var(--input-padding);
-          font-size: var(--input-font-size);
-          font-weight: 400;
-          font-family: 'SF Mono', Monaco, 'Roboto Mono', monospace;
-          color: var(--foreground);
-          background: var(--parent-background);
-          border: 2px solid var(--input-outline);
-          border-radius: var(--general-rounding);
-          outline: none;
-          box-sizing: border-box;
-          text-transform: uppercase;
-          box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
-          transition: border-color 0.3s ease;
-          line-height: 1.4;
-          cursor: pointer;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-        }
-
-        .floating-select:focus {
-          border-color: var(--input-outline-focus);
-        }
-
-        .floating-select-group.rtl .floating-select {
-          direction: rtl;
-          text-align: right;
-        }
-
-        .floating-label {
-          position: absolute;
-          left: 12px;
-          top: 50%;
-          transform: translateY(-50%);
-          font-size: var(--label-font-size);
-          pointer-events: none;
-          background: var(--parent-background);
-          padding: var(--label-padding);
-          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-          z-index: 2;
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
-          transform-origin: top left;
-        }
-
-        .floating-select-group.rtl .floating-label {
-          right: 12px;
-          left: auto;
-          transform-origin: top right;
-        }
-
-        .floating-select-group:not(.active):not(.has-value) .floating-label {
-          top: 50%;
-          transform: translateY(-50%);
-          font-size: var(--label-font-size);
-          padding: var(--label-padding);
-        }
-
-        .floating-select-group.active .floating-label,
-        .floating-select-group.has-value .floating-label {
-          top: 1px;
-          left: 12px;
-          font-size: var(--label-active-font-size);
-          padding: var(--label-active-padding);
-        }
-
-        .floating-select-group.rtl.active .floating-label,
-        .floating-select-group.rtl.has-value .floating-label {
-          right: 12px;
-          left: auto;
-        }
-      \`}</style>
-    </div>
-  );
-};
-
-type ColorPreviewBoxProps = {
-  label?: string;
-  height?: string | number;
-  width?: string | number;
-  bg?: string;
-  borderColor?: string;
-  borderWidth?: string | number;
-  radius?: string | number;
-  fontSize?: string | number;
-  fontWeight?: string | number;
-  fontColor?: string;
-};
-
-export const ColorPreviewBox: React.FC<ColorPreviewBoxProps> = ({
-  label,
-  height,
-  width,
-  bg,
-  borderColor,
-  borderWidth,
-  radius,
-  fontSize,
-  fontWeight,
-  fontColor,
-}) => {
-  return (
-    <div
-      className="relative flex items-center justify-center mt-2"
-      style={{ width, height }}
-    >
-      <input
-        type="text"
-        readOnly
-        tabIndex={-1}
-        value=""
-        className="absolute inset-0 font-mono shadow-inner uppercase transition-all outline-none"
-        style={{
-          pointerEvents: "none",
-          userSelect: "none",
-          backgroundColor: bg,
-          borderRadius: radius,
-          borderStyle: "solid",
-          borderColor,
-          borderWidth,
-          color: fontColor,
-          fontSize,
-          fontWeight,
-          margin: 0,
-        }}
-      />
-      <label
-        className="absolute text-center"
-        style={{
-          color: fontColor,
-          fontSize,
-          fontWeight,
-          pointerEvents: "none",
-          userSelect: "none",
-        }}
-      >
-        {label}
-      </label>
-    </div>
-  );
-};
-
-export interface CustomSliderProps {
-  id: string;
-  min?: number;
-  max?: number;
-  step?: number;
-  value: number;
-  onValueChange: (value: number) => void;
-  disabled?: boolean;
-  trackHeight?: string;
-  thumbWidth?: string;
-  thumbHeight?: string;
-  width?: string;
-  trackBorderRadius?: string;
-  trackBorderWidth?: string;
-  trackBorderColor?: string;
-  thumbBorderRadius?: string;
-  thumbBorderWidth?: string;
-  colorTrackBackground?: string;
-  colorFillDefault?: string;
-  colorFillHover?: string;
-  colorFillActive?: string;
-  colorThumbDefault?: string;
-  colorThumbHover?: string;
-  colorThumbActive?: string;
-  colorThumbBorderDefault?: string;
-  colorThumbBorderHover?: string;
-  colorThumbBorderActive?: string;
-  ariaLabel?: string;
-  isRTL?: boolean;
-  keyStep?: number;
-}
-
-export function CustomSlider({
-  id,
-  min = 0,
-  max = 100,
-  step = 1,
-  value,
-  onValueChange,
-  disabled = false,
-  trackHeight = '8px',
-  thumbWidth = '20px',
-  thumbHeight = '20px',
-  width = '100%',
-  trackBorderRadius = '8px',       // ✅ NEW DEFAULT
-  trackBorderWidth = '0px',        // ✅ NEW DEFAULT (0px = no border)
-  trackBorderColor = 'transparent', // ✅ NEW DEFAULT
-  thumbBorderRadius = '50%',
-  thumbBorderWidth = '2px',
-  colorTrackBackground = '#262626',
-  colorFillDefault = '#00A7FA',
-  colorFillHover = '#55C7FF',
-  colorFillActive = '#55C7FF',
-  colorThumbDefault = '#262626',
-  colorThumbHover = '#121212',
-  colorThumbActive = '#262626',
-  colorThumbBorderDefault = '#0083C4',
-  colorThumbBorderHover = '#0079B5',
-  colorThumbBorderActive = '#FFFFFF',
-  ariaLabel = 'slider',
-  isRTL = false,
-  keyStep = 1,
-}: CustomSliderProps) {
-  const sliderRef = useRef<HTMLDivElement>(null);
-  const [isDragging, setIsDragging] = useState(false);
-  const [isFocused, setIsFocused] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
-  const [sliderWidth, setSliderWidth] = useState(0);
-
-  const DEAD_ZONE = 8;
-  const BASE_FILL_LENGTH = 20;
-
-  const updateSliderWidth = useCallback(() => {
-    if (sliderRef.current) {
-      setSliderWidth(sliderRef.current.clientWidth);
-    }
-  }, []);
-
-  useEffect(() => {
-    updateSliderWidth();
-    window.addEventListener('resize', updateSliderWidth);
-    return () => window.removeEventListener('resize', updateSliderWidth);
-  }, [updateSliderWidth]);
-
-  const getPercentage = useCallback(() => {
-    return ((value - min) / (max - min)) * 100;
-  }, [value, min, max]);
-
-  const handleInteraction = useCallback(
-    (clientX: number) => {
-      if (disabled || !sliderRef.current) return;
-      const rect = sliderRef.current.getBoundingClientRect();
-      const effectiveWidth = rect.width - DEAD_ZONE * 2;
-      let percentage;
-      
-      if (isRTL) {
-        percentage = ((rect.right - clientX - DEAD_ZONE) / effectiveWidth) * 100;
-      } else {
-        percentage = ((clientX - rect.left - DEAD_ZONE) / effectiveWidth) * 100;
-      }
-      
-      percentage = Math.max(0, Math.min(100, percentage));
-      let newValue = min + (percentage / 100) * (max - min);
-      if (step !== 0) newValue = Math.round(newValue / step) * step;
-      newValue = Math.max(min, Math.min(max, newValue));
-      onValueChange(newValue);
-    },
-    [disabled, min, max, step, onValueChange, isRTL, DEAD_ZONE]
-  );
-
-  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (disabled) return;
-    e.preventDefault();
-    setIsDragging(true);
-    handleInteraction(e.clientX);
-    sliderRef.current?.focus();
-  };
-
-  const handleMouseMove = useCallback(
-    (e: MouseEvent) => {
-      if (isDragging) handleInteraction(e.clientX);
-    },
-    [isDragging, handleInteraction]
-  );
-
-  const handleMouseUp = useCallback(() => {
-    setIsDragging(false);
-  }, []);
-
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (disabled) return;
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'ArrowDown') {
-      e.preventDefault();
-      const direction = (e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 1 : -1) * (isRTL ? -1 : 1);
-      const increment = keyStep ?? step;
-      const newValue = Math.max(min, Math.min(max, value + direction * increment));
-      onValueChange(newValue);
-    }
-  };
-
-  useEffect(() => {
-    if (isDragging) {
-      window.addEventListener('mousemove', handleMouseMove);
-      window.addEventListener('mouseup', handleMouseUp);
-    }
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('mouseup', handleMouseUp);
-    };
-  }, [handleMouseMove, handleMouseUp, isDragging]);
-
-  const percentage = getPercentage();
-  const fillColor = isDragging || isFocused ? colorFillActive : isHovered ? colorFillHover : colorFillDefault;
-  const thumbColor = isDragging || isFocused ? colorThumbActive : isHovered ? colorThumbHover : colorThumbDefault;
-  const thumbBorderColor = isDragging || isFocused ? colorThumbBorderActive : isHovered ? colorThumbBorderHover : colorThumbBorderDefault;
-
-  const usableWidth = Math.max(sliderWidth - DEAD_ZONE * 2, 0);
-  const computedFillWidth = (percentage / 100) * usableWidth;
-  const baseFillWidth = Math.min(BASE_FILL_LENGTH, usableWidth);
-
-  const wrapperClass = \`custom-slider-\${id}-wrapper\${disabled ? ' disabled' : ''}\`;
-  const trackClass = \`custom-slider-\${id}-track\`;
-  const rangeClass = \`custom-slider-\${id}-range\`;
-  const thumbClass = \`custom-slider-\${id}-thumb\`;
-
-  return (
-    <div className="w-full">
-      <style jsx>{\`
-        .\${wrapperClass} {
-          position: relative;
-          width: \${width};
-          height: \${thumbHeight};
-          display: flex;
-          align-items: center;
-          cursor: \${disabled ? 'not-allowed' : 'pointer'};
-          touch-action: none;
-          outline: none;
-        }
-        .\${trackClass}, .\${rangeClass} {
-          position: absolute;
-          height: \${trackHeight};
-          top: 50%;
-          transform: translateY(-50%);
-          width: 100%;
-          transition: background-color 0.2s ease;
-          box-sizing: border-box;
-        }
-        .\${trackClass} {
-          background: \${colorTrackBackground} !important;
-          border-radius: \${trackBorderRadius} !important;           // ✅ NEW: Static rounding
-          border: \${trackBorderWidth} solid \${trackBorderColor} !important;  // ✅ NEW: Static border (0px = none)
-          z-index: 1;
-        }
-        .\${rangeClass} {
-          background: \${fillColor};
-          border-radius: \${trackBorderRadius};                       // ✅ Matches track rounding
-          \${isRTL ? 'right: 0;' : 'left: 0;'}
-          width: \${percentage}%;
-          z-index: 2;
-        }
-        .\${thumbClass} {
-          position: absolute;
-          width: \${thumbWidth};
-          height: \${thumbHeight};
-          border-radius: \${thumbBorderRadius};
-          top: 50%;
-          transform: translateY(-50%);
-          background: \${thumbColor};
-          border: \${thumbBorderWidth} solid \${thumbBorderColor};
-          box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-          transition: all 0.2s ease;
-          z-index: 3;
-          pointer-events: none;
-          \${isRTL
-            ? \`right: calc(\${DEAD_ZONE}px + \${computedFillWidth}px - \${parseFloat(thumbWidth.replace('px', ''))}px / 2);\`
-            : \`left: calc(\${DEAD_ZONE}px + \${computedFillWidth}px - \${parseFloat(thumbWidth.replace('px', ''))}px / 2);\`
-          }
-        }
-        .\${wrapperClass}:hover .\${thumbClass} {
-          box-shadow: 0 4px 8px rgba(0,0,0,0.3);
-        }
-      \`}</style>
-
-      <div
-        ref={sliderRef}
-        className={wrapperClass}
-        onMouseDown={handleMouseDown}
-        onMouseEnter={() => !disabled && setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-        onKeyDown={handleKeyDown}
-        onFocus={() => setIsFocused(true)}
-        onBlur={() => setIsFocused(false)}
-        tabIndex={disabled ? -1 : 0}
-        role="slider"
-        aria-label={ariaLabel}
-        aria-valuemin={min}
-        aria-valuemax={max}
-        aria-valuenow={value}
-        aria-disabled={disabled}
-        dir={isRTL ? 'rtl' : 'ltr'}
-      >
-        <div className={trackClass} />
-        <div className={rangeClass} />
-        <div className={thumbClass} />
-      </div>
-    </div>
-  );
+  contrastMode?: "dual" | "single";
+  enabledModes?: Array<ColorFormat>;
+  format?: ColorFormat;
+  defaultFormat?: ColorFormat;
+  onFormatChange?: (format: ColorFormat) => void;
+  channelLayout?: "auto" | "inline" | "two-row" | "stacked";
+  singleLineInputs?: boolean;
+  cmykTwoRowLayout?: boolean;
+  hexInputOnOwnLine?: boolean;
+  labelDisplayMode?: "auto" | "short" | "long";
+  longLabelMinWidth?: number;
+  modeLabelSwitchWidths?: Partial<Record<ColorFormat, number>>;
+  rLongLabel?: string;
+  gLongLabel?: string;
+  bLongLabel?: string;
+  cLongLabel?: string;
+  mLongLabel?: string;
+  yLongLabel?: string;
+  kLongLabel?: string;
+  showAlpha?: boolean;
+  alpha?: number;
+  onAlphaChange?: (alpha: number) => void;
+  alphaInputMode?: "slider" | "input" | "both";
+  alphaInputLabel?: string;
+  alphaInputLongLabel?: string;
+  showEyedropper?: boolean;
+  eyedropperPlacement?: "auto" | "inline" | "own-line" | "bar";
+  eyedropperOwnLine?: boolean;
+  eyedropperEngine?: "magnifier" | "native";
+  showPalette?: boolean;
+  showVariations?: boolean;
+  variationCount?: number;
+  showPresetColors?: boolean;
+  presetColors?: string[];
+  showHarmonies?: boolean;
+  harmoniesLabel?: string;
+  paletteMode?: "variations" | "harmonies" | "all";
+  showColorDerivation?: boolean;
+  derivationScheme?: ColorDerivationScheme;
+  defaultDerivationScheme?: ColorDerivationScheme;
+  onDerivationSchemeChange?: (scheme: ColorDerivationScheme) => void;
+  colorDerivationLabel?: string;
+  showSwatchTooltip?: boolean;
+  presets?: ColorPickerPreset[];
+  selectedPresetId?: string | null;
+  onPresetSelect?: (preset: ColorPickerPreset) => void;
+  onUse?: (colorValue: string, alpha: number) => void;
+  useButtonLabel?: string;
 }
 `,
     props: [
-      { name: "value", type: "string", defaultValue: '"#06B5EF"', description: "color_picker_prop_value", required: false },
+      { name: "value", type: "string", defaultValue: '"#00A2FA"', description: "color_picker_prop_value", required: false },
       { name: "onValueChange", type: "(val: string) => void", description: "color_picker_prop_onValueChange", required: false },
       { name: "isRTL", type: "boolean", defaultValue: "false", description: "color_picker_prop_isRTL", required: false },
       { name: "showContrast", type: "boolean", defaultValue: "true", description: "color_picker_prop_showContrast", required: false },
-      { name: "enabledModes", type: 'Array<"hex" | "rgb" | "hsl">', defaultValue: '["hex","rgb","hsl"]', description: "color_picker_prop_enabledModes", required: false },
-      { name: "defaultFormat", type: '"hex" | "rgb" | "hsl"', defaultValue: '"hex"', description: "color_picker_prop_defaultFormat", required: false },
+      { name: "contrastMode", type: '"dual" | "single"', defaultValue: '"dual"', description: "color_picker_prop_contrastMode", required: false },
+      { name: "onWhiteLabel", type: "string", defaultValue: '"On white"', description: "color_picker_prop_onWhiteLabel", required: false },
+      { name: "onBlackLabel", type: "string", defaultValue: '"On black"', description: "color_picker_prop_onBlackLabel", required: false },
+      { name: "contrastFailLabel", type: "string", defaultValue: '"XX"', description: "color_picker_prop_contrastFailLabel", required: false },
+      { name: "enabledModes", type: 'Array<"hex" | "rgb" | "hsl" | "hsv" | "oklch" | "oklab" | "cmyk">', defaultValue: '["hex","rgb","hsl","hsv","oklch","oklab","cmyk"]', description: "color_picker_prop_enabledModes", required: false },
+      { name: "defaultFormat", type: '"hex" | "rgb" | "hsl" | "hsv" | "oklch" | "oklab" | "cmyk"', defaultValue: '"hex"', description: "color_picker_prop_defaultFormat", required: false },
       { name: "hexLabel", type: "string", defaultValue: '"HEX"', description: "color_picker_prop_hexLabel", required: false },
       { name: "rgbLabel", type: "string", defaultValue: '"RGB"', description: "color_picker_prop_rgbLabel", required: false },
       { name: "hslLabel", type: "string", defaultValue: '"HSL"', description: "color_picker_prop_hslLabel", required: false },
+      { name: "hsvLabel", type: "string", defaultValue: '"HSV"', description: "color_picker_prop_hsvLabel", required: false },
+      { name: "oklchLabel", type: "string", defaultValue: '"OKLCH"', description: "color_picker_prop_oklchLabel", required: false },
+      { name: "oklabLabel", type: "string", defaultValue: '"OKLAB"', description: "color_picker_prop_oklabLabel", required: false },
+      { name: "cmykLabel", type: "string", defaultValue: '"CMYK"', description: "color_picker_prop_cmykLabel", required: false },
       { name: "modeLabel", type: "string", defaultValue: '"Mode"', description: "color_picker_prop_modeLabel", required: false },
       { name: "rLabel", type: "string", defaultValue: '"R"', description: "color_picker_prop_rLabel", required: false },
       { name: "gLabel", type: "string", defaultValue: '"G"', description: "color_picker_prop_gLabel", required: false },
@@ -20009,25 +17829,26 @@ export function CustomSlider({
       { name: "hLabel", type: "string", defaultValue: '"H"', description: "color_picker_prop_hLabel", required: false },
       { name: "sLabel", type: "string", defaultValue: '"S"', description: "color_picker_prop_sLabel", required: false },
       { name: "lLabel", type: "string", defaultValue: '"L"', description: "color_picker_prop_lLabel", required: false },
-      { name: "contrastBgLuminance", type: "number", defaultValue: "0", description: "color_picker_prop_contrastBgLuminance", required: false },
+      { name: "contrastBgLuminance", type: "number", description: "color_picker_prop_contrastBgLuminance", required: false },
       { name: "colorPreviewAreaText", type: "string", defaultValue: '"A"', description: "color_picker_prop_colorPreviewAreaText", required: false },
-      { name: "containerBg", type: "string", defaultValue: '"#000"', description: "color_picker_prop_containerBg", required: false },
+      { name: "containerBg", type: "string", defaultValue: '"#0c0c0c"', description: "color_picker_prop_containerBg", required: false },
       { name: "containerBorderColor", type: "string", defaultValue: '"#242424"', description: "color_picker_prop_containerBorderColor", required: false },
       { name: "containerBorderWidth", type: "number", defaultValue: "1", description: "color_picker_prop_containerBorderWidth", required: false },
       { name: "containerRadius", type: "string", defaultValue: '"12px"', description: "color_picker_prop_containerRadius", required: false },
       { name: "containerPadding", type: "string", defaultValue: '"16px"', description: "color_picker_prop_containerPadding", required: false },
       { name: "containerElementGap", type: "string", defaultValue: '"16px"', description: "color_picker_prop_containerElementGap", required: false },
-      { name: "saturationHeight", type: "number", defaultValue: "140", description: "color_picker_prop_saturationHeight", required: false },
+      { name: "saturationHeight", type: "number", defaultValue: "148", description: "color_picker_prop_saturationHeight", required: false },
       { name: "saturationRadius", type: "number", defaultValue: "8", description: "color_picker_prop_saturationRadius", required: false },
       { name: "saturationBorderColor", type: "string", defaultValue: '"#242424"', description: "color_picker_prop_saturationBorderColor", required: false },
       { name: "saturationBorderWidth", type: "number", defaultValue: "1", description: "color_picker_prop_saturationBorderWidth", required: false },
-      { name: "saturationThumbWidth", type: "number | string", defaultValue: "14", description: "color_picker_prop_saturationThumbWidth", required: false },
-      { name: "saturationThumbHeight", type: "number | string", defaultValue: "14", description: "color_picker_prop_saturationThumbHeight", required: false },
+      { name: "saturationThumbWidth", type: "number | string", defaultValue: "16", description: "color_picker_prop_saturationThumbWidth", required: false },
+      { name: "saturationThumbHeight", type: "number | string", defaultValue: "16", description: "color_picker_prop_saturationThumbHeight", required: false },
       { name: "saturationThumbRadius", type: "number | string", defaultValue: "50", description: "color_picker_prop_saturationThumbRadius", required: false },
       { name: "saturationThumbBorderStyle", type: '"solid" | "dashed" | "none"', defaultValue: '"solid"', description: "color_picker_prop_saturationThumbBorderStyle", required: false },
       { name: "saturationThumbBorderWidth", type: "number", defaultValue: "2", description: "color_picker_prop_saturationThumbBorderWidth", required: false },
       { name: "saturationThumbBorderColor", type: "string", defaultValue: '"#ffffff"', description: "color_picker_prop_saturationThumbBorderColor", required: false },
       { name: "saturationThumbBgColor", type: "string", defaultValue: '"transparent"', description: "color_picker_prop_saturationThumbBgColor", required: false },
+      { name: "saturationThumbBoxShadow", type: "string", defaultValue: '"0 0 0 1px rgba(0, 0, 0, 0.5), 0 1px 5px 1px rgba(0, 0, 0, 0.45)"', description: "color_picker_prop_saturationThumbBoxShadow", required: false },
       { name: "hueTrackHeight", type: "number | string", defaultValue: "10", description: "color_picker_prop_hueTrackHeight", required: false },
       { name: "hueTrackRadius", type: "number | string", defaultValue: '"8px"', description: "color_picker_prop_hueTrackRadius", required: false },
       { name: "hueTrackBorderWidth", type: "number", defaultValue: "1", description: "color_picker_prop_hueTrackBorderWidth", required: false },
@@ -20069,12 +17890,12 @@ export function CustomSlider({
       { name: "showContrastAAALabel", type: "boolean", defaultValue: "true", description: "color_picker_prop_showContrastAAALabel", required: false },
       { name: "contrastAreaTopMargin", type: "string", defaultValue: '"0px"', description: "color_picker_prop_contrastAreaTopMargin", required: false },
       { name: "inputHeight", type: "number", defaultValue: "44", description: "color_picker_prop_inputHeight", required: false },
-      { name: "inputBg", type: "string", defaultValue: '"#000"', description: "color_picker_prop_inputBg", required: false },
+      { name: "inputBg", type: "string", defaultValue: '"#090909"', description: "color_picker_prop_inputBg", required: false },
       { name: "inputBorderColor", type: "string", defaultValue: '"#242424"', description: "color_picker_prop_inputBorderColor", required: false },
       { name: "inputBorderWidth", type: "number", defaultValue: "1", description: "color_picker_prop_inputBorderWidth", required: false },
       { name: "inputRadius", type: "number", defaultValue: "8", description: "color_picker_prop_inputRadius", required: false },
       { name: "inputTextColor", type: "string", defaultValue: '"#ffffff"', description: "color_picker_prop_inputTextColor", required: false },
-      { name: "floatingLabelFocusBorderColor", type: "string", defaultValue: '"#06B5EF"', description: "color_picker_prop_floatingLabelFocusBorderColor", required: false },
+      { name: "floatingLabelFocusBorderColor", type: "string", defaultValue: '"#00A2FA"', description: "color_picker_prop_floatingLabelFocusBorderColor", required: false },
       { name: "inputErrorOutlineColor", type: "string", defaultValue: '"#EF0641"', description: "color_picker_prop_inputErrorOutlineColor", required: false },
       { name: "floatingLabelBg", type: "string", description: "color_picker_prop_floatingLabelBg", required: false },
       { name: "floatingLabelTextColor", type: "string", defaultValue: '"#777777"', description: "color_picker_prop_floatingLabelTextColor", required: false },
@@ -20090,19 +17911,19 @@ export function CustomSlider({
       { name: "dropdownRadius", type: "number", description: "color_picker_prop_dropdownRadius", required: false },
       { name: "dropdownTextColor", type: "string", description: "color_picker_prop_dropdownTextColor", required: false },
       { name: "dropdownFocusBorderColor", type: "string", description: "color_picker_prop_dropdownFocusBorderColor", required: false },
-      { name: "dropdownChevronColor", type: "string", defaultValue: '"#6b7280"', description: "color_picker_prop_dropdownChevronColor", required: false },
-      { name: "dropdownMenuBg", type: "string", defaultValue: '"#111111"', description: "color_picker_prop_dropdownMenuBg", required: false },
+      { name: "dropdownChevronColor", type: "string", defaultValue: '"#737373"', description: "color_picker_prop_dropdownChevronColor", required: false },
+      { name: "dropdownMenuBg", type: "string", defaultValue: '"#141414"', description: "color_picker_prop_dropdownMenuBg", required: false },
       { name: "dropdownMenuBorderColor", type: "string", defaultValue: '"#242424"', description: "color_picker_prop_dropdownMenuBorderColor", required: false },
       { name: "dropdownMenuBorderWidth", type: "number", defaultValue: "1", description: "color_picker_prop_dropdownMenuBorderWidth", required: false },
       { name: "dropdownMenuRadius", type: "number", defaultValue: "10", description: "color_picker_prop_dropdownMenuRadius", required: false },
-      { name: "dropdownMenuTextColor", type: "string", defaultValue: '"#d1d5db"', description: "color_picker_prop_dropdownMenuTextColor", required: false },
+      { name: "dropdownMenuTextColor", type: "string", defaultValue: '"#d4d4d4"', description: "color_picker_prop_dropdownMenuTextColor", required: false },
       { name: "dropdownMenuActiveTextColor", type: "string", defaultValue: '"#ffffff"', description: "color_picker_prop_dropdownMenuActiveTextColor", required: false },
-      { name: "dropdownMenuHoverBg", type: "string", defaultValue: '"rgba(255,255,255,0.05)"', description: "color_picker_prop_dropdownMenuHoverBg", required: false },
-      { name: "dropdownMenuActiveBg", type: "string", defaultValue: '"rgba(255,255,255,0.10)"', description: "color_picker_prop_dropdownMenuActiveBg", required: false },
-      { name: "modeDropdownWidth", type: "string", defaultValue: '"128px"', description: "color_picker_prop_modeDropdownWidth", required: false },
+      { name: "dropdownMenuHoverBg", type: "string", defaultValue: '"rgba(255,255,255,0.06)"', description: "color_picker_prop_dropdownMenuHoverBg", required: false },
+      { name: "dropdownMenuActiveBg", type: "string", defaultValue: '"rgba(255,255,255,0.12)"', description: "color_picker_prop_dropdownMenuActiveBg", required: false },
+      { name: "modeDropdownWidth", type: "string", defaultValue: '"132px"', description: "color_picker_prop_modeDropdownWidth", required: false },
       { name: "modeDropdownFullWidth", type: "boolean", defaultValue: "false", description: "color_picker_prop_modeDropdownFullWidth", required: false },
-      { name: "previewBgFallback", type: "string", defaultValue: '"#111111"', description: "color_picker_prop_previewBgFallback", required: false },
-      { name: "previewBorderColor", type: "string", defaultValue: '"rgba(255,255,255,0.14)"', description: "color_picker_prop_previewBorderColor", required: false },
+      { name: "previewBgFallback", type: "string", defaultValue: '"#121212"', description: "color_picker_prop_previewBgFallback", required: false },
+      { name: "previewBorderColor", type: "string", defaultValue: '"rgba(255,255,255,0.16)"', description: "color_picker_prop_previewBorderColor", required: false },
       { name: "previewBorderWidth", type: "number", defaultValue: "1", description: "color_picker_prop_previewBorderWidth", required: false },
       { name: "previewRadius", type: "number", defaultValue: "8", description: "color_picker_prop_previewRadius", required: false },
       { name: "previewFontSize", type: "number", defaultValue: "18", description: "color_picker_prop_previewFontSize", required: false },
@@ -20110,7 +17931,59 @@ export function CustomSlider({
       { name: "previewTextColor", type: "string", defaultValue: '"#ffffff"', description: "color_picker_prop_previewTextColor", required: false },
       { name: "colorPreviewPosition", type: '"top" | "contrast" | "none"', defaultValue: '"contrast"', description: "color_picker_prop_colorPreviewPosition", required: false },
       { name: "previewWidth", type: "number | string", defaultValue: "44", description: "color_picker_prop_previewWidth", required: false },
-      { name: "previewHeight", type: "number", defaultValue: "44", description: "color_picker_prop_previewHeight", required: false }
+      { name: "previewHeight", type: "number", defaultValue: "44", description: "color_picker_prop_previewHeight", required: false },
+      { name: "format", type: '"hex" | "rgb" | "hsl" | "hsv" | "oklch" | "oklab" | "cmyk"', description: "color_picker_prop_format", required: false },
+      { name: "onFormatChange", type: "(format: ColorFormat) => void", description: "color_picker_prop_onFormatChange", required: false },
+      { name: "channelLayout", type: '"auto" | "inline" | "two-row" | "stacked"', defaultValue: '"auto"', description: "color_picker_prop_channelLayout", required: false },
+      { name: "singleLineInputs", type: "boolean", defaultValue: "false", description: "color_picker_prop_singleLineInputs", required: false },
+      { name: "cmykTwoRowLayout", type: "boolean", defaultValue: "true", description: "color_picker_prop_cmykTwoRowLayout", required: false },
+      { name: "hexInputOnOwnLine", type: "boolean", defaultValue: "true", description: "color_picker_prop_hexInputOnOwnLine", required: false },
+      { name: "labelDisplayMode", type: '"auto" | "short" | "long"', defaultValue: '"auto"', description: "color_picker_prop_labelDisplayMode", required: false },
+      { name: "longLabelMinWidth", type: "number", defaultValue: "112", description: "color_picker_prop_longLabelMinWidth", required: false },
+      { name: "modeLabelSwitchWidths", type: "Partial<Record<ColorFormat, number>>", description: "color_picker_prop_modeLabelSwitchWidths", required: false },
+      { name: "rLongLabel", type: "string", defaultValue: '"Red"', description: "color_picker_prop_rLongLabel", required: false },
+      { name: "gLongLabel", type: "string", defaultValue: '"Green"', description: "color_picker_prop_gLongLabel", required: false },
+      { name: "bLongLabel", type: "string", defaultValue: '"Blue"', description: "color_picker_prop_bLongLabel", required: false },
+      { name: "cLabel", type: "string", defaultValue: '"C"', description: "color_picker_prop_cLabel", required: false },
+      { name: "mLabel", type: "string", defaultValue: '"M"', description: "color_picker_prop_mLabel", required: false },
+      { name: "yLabel", type: "string", defaultValue: '"Y"', description: "color_picker_prop_yLabel", required: false },
+      { name: "kLabel", type: "string", defaultValue: '"K"', description: "color_picker_prop_kLabel", required: false },
+      { name: "cLongLabel", type: "string", defaultValue: '"Cyan"', description: "color_picker_prop_cLongLabel", required: false },
+      { name: "mLongLabel", type: "string", defaultValue: '"Magenta"', description: "color_picker_prop_mLongLabel", required: false },
+      { name: "yLongLabel", type: "string", defaultValue: '"Yellow"', description: "color_picker_prop_yLongLabel", required: false },
+      { name: "kLongLabel", type: "string", defaultValue: '"Key"', description: "color_picker_prop_kLongLabel", required: false },
+      { name: "showAlpha", type: "boolean", defaultValue: "false", description: "color_picker_prop_showAlpha", required: false },
+      { name: "alpha", type: "number", description: "color_picker_prop_alpha", required: false },
+      { name: "onAlphaChange", type: "(alpha: number) => void", description: "color_picker_prop_onAlphaChange", required: false },
+      { name: "alphaLabel", type: "string", defaultValue: '"Opacity"', description: "color_picker_prop_alphaLabel", required: false },
+      { name: "alphaInputMode", type: '"slider" | "input" | "both"', defaultValue: '"slider"', description: "color_picker_prop_alphaInputMode", required: false },
+      { name: "alphaInputLabel", type: "string", defaultValue: '"A"', description: "color_picker_prop_alphaInputLabel", required: false },
+      { name: "alphaInputLongLabel", type: "string", defaultValue: '"Alpha"', description: "color_picker_prop_alphaInputLongLabel", required: false },
+      { name: "disableColorWhenZeroAlpha", type: "boolean", defaultValue: "false", description: "color_picker_prop_disableColorWhenZeroAlpha", required: false },
+      { name: "showEyedropper", type: "boolean", defaultValue: "true", description: "color_picker_prop_showEyedropper", required: false },
+      { name: "eyedropperPlacement", type: '"auto" | "inline" | "own-line" | "bar"', defaultValue: '"auto"', description: "color_picker_prop_eyedropperPlacement", required: false },
+      { name: "eyedropperOwnLine", type: "boolean", defaultValue: "false", description: "color_picker_prop_eyedropperOwnLine", required: false },
+      { name: "eyedropperEngine", type: '"magnifier" | "native"', defaultValue: '"magnifier"', description: "color_picker_prop_eyedropperEngine", required: false },
+      { name: "onEyedropperPick", type: "(hex: string) => void", description: "color_picker_prop_onEyedropperPick", required: false },
+      { name: "showPalette", type: "boolean", defaultValue: "true", description: "color_picker_prop_showPalette", required: false },
+      { name: "showVariations", type: "boolean", defaultValue: "true", description: "color_picker_prop_showVariations", required: false },
+      { name: "variationCount", type: "number", defaultValue: "15", description: "color_picker_prop_variationCount", required: false },
+      { name: "showPresetColors", type: "boolean", defaultValue: "true", description: "color_picker_prop_showPresetColors", required: false },
+      { name: "presetColors", type: "string[]", description: "color_picker_prop_presetColors", required: false },
+      { name: "showHarmonies", type: "boolean", defaultValue: "false", description: "color_picker_prop_showHarmonies", required: false },
+      { name: "harmoniesLabel", type: "string", defaultValue: '"Harmonies"', description: "color_picker_prop_harmoniesLabel", required: false },
+      { name: "paletteMode", type: '"variations" | "harmonies" | "all"', defaultValue: '"variations"', description: "color_picker_prop_paletteMode", required: false },
+      { name: "showColorDerivation", type: "boolean", defaultValue: "false", description: "color_picker_prop_showColorDerivation", required: false },
+      { name: "derivationScheme", type: '"complementary" | "analogous" | "triadic" | "split-complementary" | "tetradic" | "monochromatic"', description: "color_picker_prop_derivationScheme", required: false },
+      { name: "defaultDerivationScheme", type: '"complementary" | "analogous" | "triadic" | "split-complementary" | "tetradic" | "monochromatic"', defaultValue: '"complementary"', description: "color_picker_prop_defaultDerivationScheme", required: false },
+      { name: "onDerivationSchemeChange", type: "(scheme: ColorDerivationScheme) => void", description: "color_picker_prop_onDerivationSchemeChange", required: false },
+      { name: "colorDerivationLabel", type: "string", defaultValue: '"Color derivation"', description: "color_picker_prop_colorDerivationLabel", required: false },
+      { name: "showSwatchTooltip", type: "boolean", defaultValue: "true", description: "color_picker_prop_showSwatchTooltip", required: false },
+      { name: "presets", type: "ColorPickerPreset[]", description: "color_picker_prop_presets", required: false },
+      { name: "selectedPresetId", type: "string | null", description: "color_picker_prop_selectedPresetId", required: false },
+      { name: "onPresetSelect", type: "(preset: ColorPickerPreset) => void", description: "color_picker_prop_onPresetSelect", required: false },
+      { name: "onUse", type: "(colorValue: string, alpha: number) => void", description: "color_picker_prop_onUse", required: false },
+      { name: "useButtonLabel", type: "string", defaultValue: '"Use Color"', description: "color_picker_prop_useButtonLabel", required: false }
     ],
     isPreviewImage: true,
   },
@@ -25030,7 +22903,15 @@ export default function DynamicNodes({
     description: 'shifting_text_desc',
     demoFullPage: ShiftingTextFullPageDemo,
     demo: ShiftingTexPreviewDemo,
-    credit: '[Vertical Fan | Text Loop Timeline Animation](https://codepen.io/jpbelley/pen/JobwWaP) by [JP](https://codepen.io/jpbelley)',
+    credit: `[Vertical Fan | Text Loop Timeline Animation](https://codepen.io/jpbelley/pen/JobwWaP) by [JP](https://codepen.io/jpbelley)
+
+Copyright (c) 2026 by JP (https://codepen.io/jpbelley/pen/JobwWaP)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.`,
     usage: `// Path to the "ShiftingText" file
 import ShiftingText from "@/app/the-actual-components/shifting-text/ShiftingText";
 
@@ -25444,5 +23325,1346 @@ export default function ShiftingText(props: ShiftingTextProps) {
       { name: "ghostStyle", type: "React.CSSProperties", description: "shifting_text_prop_ghostStyle", required: false },
       { name: "liveStyle", type: "React.CSSProperties", description: "shifting_text_prop_liveStyle", required: false }
     ],
+  },
+  {
+    id: "mossy-3d-text",
+    title: "mossy_3d_text_title",
+    description: "mossy_3d_text_desc",
+    demo: Mossy3DTextPreviewDemo,
+    demoFullPage: Mossy3DTextFullPageDemo,
+    dependencies: "npm install three @types/three",
+    credit: `[Codevember 2026 Day 4 — Tangle Rope Simulation & Yarn Physics](https://github.com/mrdoob/codevember-2026) by [mrdoob](https://github.com/mrdoob)
+
+Copyright (c) 2026 mrdoob (https://github.com/mrdoob/codevember-2026)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+[Codevember 2026 Day 5 — Botanical Floor & Outcrop Moss](https://github.com/mrdoob/codevember-2026) by [mrdoob](https://github.com/mrdoob)
+
+Copyright (c) 2026 mrdoob (https://github.com/mrdoob/codevember-2026)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.`,
+    usage: `// Place Mossy3DText.tsx, mossy3dGeometry.ts, and mossy3dPhysics.ts inside @/app/the-actual-components/mossy-3d-text/
+import Mossy3DText from "@/app/the-actual-components/mossy-3d-text/Mossy3DText";
+
+export default function Mossy3DTextDemo() {
+  return (
+    <div className="w-full rounded-xl border border-border bg-surface-void p-4">
+      <Mossy3DText
+        text="נמר"
+        gradientColors={["#4776cb", "#a19fe5", "#6cc606"]}
+        neutralColor="#737373"
+        gridNeutralColor="#484848"
+        ropeColors={["#00a2fa", "#FA00A2", "#D500FA", "#FA5800", "#7700FA", "#FA0025", "#A2FA00"]}
+        ropeCount={7}
+        ropesEnabled={true}
+        mossDensity={380}
+        mossEnabled={true}
+        showRetroGrid={true}
+        height="360px"
+      />
+    </div>
+  );
+}
+`,
+    code: `"use client";
+
+import React from "react";
+import * as THREE from "three";
+
+// Extruded Three.js 3D typography + wrapping retro grid + localized hover gradient & botanical moss + 3-ply spun wool PBD colliding threads.
+// Full implementation: src/app/the-actual-components/mossy-3d-text/Mossy3DText.tsx
+export interface Mossy3DTextProps {
+  text?: string;
+  gradientColors?: [string, string, string];
+  neutralColor?: string;
+  gridNeutralColor?: string;
+  depth?: number;
+  bevelThickness?: number;
+  ropeCount?: number;
+  ropesEnabled?: boolean;
+  ropeColors?: string[];
+  neutralRopeColor?: string;
+  mossDensity?: number;
+  mossEnabled?: boolean;
+  showRetroGrid?: boolean;
+  height?: string;
+  externalPointerRef?: React.MutableRefObject<{
+    x: number;
+    y: number;
+    active: boolean;
+  }>;
+  isContainerHovered?: boolean;
+  dropTrigger?: number;
+  className?: string;
+}
+`,
+    props: [
+      { name: "text", type: "string", defaultValue: '"נמר"', description: "mossy_3d_text_prop_text", required: false },
+      { name: "gradientColors", type: "[string, string, string]", defaultValue: '["#4776cb", "#a19fe5", "#6cc606"]', description: "mossy_3d_text_prop_gradientColors", required: false },
+      { name: "neutralColor", type: "string", defaultValue: '"#737373"', description: "mossy_3d_text_prop_neutralColor", required: false },
+      { name: "gridNeutralColor", type: "string", defaultValue: '"#484848"', description: "mossy_3d_text_prop_gridNeutralColor", required: false },
+      { name: "depth", type: "number", defaultValue: "0.72", description: "mossy_3d_text_prop_depth", required: false },
+      { name: "bevelThickness", type: "number", defaultValue: "0.088", description: "mossy_3d_text_prop_bevelThickness", required: false },
+      { name: "ropeCount", type: "number", defaultValue: "7", description: "mossy_3d_text_prop_ropeCount", required: false },
+      { name: "ropesEnabled", type: "boolean", defaultValue: "true", description: "mossy_3d_text_prop_ropesEnabled", required: false },
+      { name: "ropeColors", type: "string[]", defaultValue: '["#00a2fa", "#FA00A2", "#D500FA", "#FA5800", "#7700FA", "#FA0025", "#A2FA00"]', description: "mossy_3d_text_prop_ropeColors", required: false },
+      { name: "neutralRopeColor", type: "string", description: "mossy_3d_text_prop_neutralRopeColor", required: false },
+      { name: "mossDensity", type: "number", defaultValue: "380", description: "mossy_3d_text_prop_mossDensity", required: false },
+      { name: "mossEnabled", type: "boolean", defaultValue: "true", description: "mossy_3d_text_prop_mossEnabled", required: false },
+      { name: "showRetroGrid", type: "boolean", defaultValue: "true", description: "mossy_3d_text_prop_showRetroGrid", required: false },
+      { name: "height", type: "string", defaultValue: '"clamp(260px, 34vw, 390px)"', description: "mossy_3d_text_prop_height", required: false },
+      { name: "isContainerHovered", type: "boolean", description: "mossy_3d_text_prop_isContainerHovered", required: false },
+      { name: "dropTrigger", type: "number", defaultValue: "0", description: "mossy_3d_text_prop_dropTrigger", required: false },
+    ],
+    isPreviewImage: false,
+  },
+  {
+    id: "pixel-canvas",
+    title: "pixel_canvas_title",
+    description: "pixel_canvas_desc",
+    demo: PixelCanvasPreviewDemo,
+    demoFullPage: PixelCanvasFullPageDemo,
+    noPadding: true,
+    includeClassMerger: true,
+    credit: `[<pixel-canvas> Web Component](https://codepen.io/hexagoncircle/pen/KwPpdBZ) by [Ryan Mulligan](https://codepen.io/hexagoncircle)
+
+Copyright (c) 2026 by Ryan Mulligan (https://codepen.io/hexagoncircle/pen/KwPpdBZ)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.`,
+    usage: `// Place PixelCanvas.tsx and pixelCanvasUtils.ts inside @/app/the-actual-components/pixel-canvas/
+import PixelCanvas from "@/app/the-actual-components/pixel-canvas/PixelCanvas";
+
+export default function PixelCanvasDemo() {
+  return (
+    <PixelCanvas
+      colors={["#4776cb", "#a19fe5", "#6cc606"]}
+      gap={6}
+      speed={38}
+      className="h-64 w-80 p-6"
+    >
+      <span className="text-lg font-semibold text-white">Hover or Focus</span>
+    </PixelCanvas>
+  );
+}
+`,
+    code: `"use client";
+
+import React from "react";
+// Radial Canvas2D pixel shimmer matrix with ResizeObserver & reduced-motion support.
+// Full implementation: src/app/the-actual-components/pixel-canvas/PixelCanvas.tsx & pixelCanvasUtils.ts
+export interface PixelCanvasProps {
+  colors?: string[];
+  gap?: number;
+  speed?: number;
+  noFocus?: boolean;
+  active?: boolean;
+  children?: React.ReactNode;
+  borderRadius?: string;
+  backgroundColor?: string;
+  borderColor?: string;
+  activeBorderColor?: string;
+  className?: string;
+  onClick?: () => void;
+}
+`,
+    props: [
+      { name: "colors", type: "string[]", defaultValue: '["#4776cb", "#a19fe5", "#6cc606"]', description: "pixel_canvas_prop_colors", required: false },
+      { name: "gap", type: "number", defaultValue: "6", description: "pixel_canvas_prop_gap", required: false },
+      { name: "speed", type: "number", defaultValue: "38", description: "pixel_canvas_prop_speed", required: false },
+      { name: "noFocus", type: "boolean", defaultValue: "false", description: "pixel_canvas_prop_noFocus", required: false },
+      { name: "active", type: "boolean", defaultValue: "false", description: "pixel_canvas_prop_active", required: false },
+      { name: "borderRadius", type: "string", defaultValue: '"16px"', description: "pixel_canvas_prop_borderRadius", required: false },
+      { name: "backgroundColor", type: "string", defaultValue: '"#0a0a0a"', description: "pixel_canvas_prop_backgroundColor", required: false },
+      { name: "borderColor", type: "string", defaultValue: '"rgba(255, 255, 255, 0.12)"', description: "pixel_canvas_prop_borderColor", required: false },
+      { name: "activeBorderColor", type: "string", defaultValue: '"rgba(161, 159, 229, 0.55)"', description: "pixel_canvas_prop_activeBorderColor", required: false },
+      { name: "onClick", type: "() => void", description: "pixel_canvas_prop_onClick", required: false },
+    ],
+    isPreviewImage: false,
+  },
+  {
+    id: "glitch-crt-image",
+    title: "glitch_crt_title",
+    description: "glitch_crt_desc",
+    demo: GlitchCrtImagePreviewDemo,
+    demoFullPage: GlitchCrtImageFullPageDemo,
+    noPadding: true,
+    includeClassMerger: true,
+    credit: `[Glitchify Image v4](https://codepen.io/luis-lessrain/pen/ogNKBmx) by [Luis Alberto Martinez Riancho](https://codepen.io/luis-lessrain)
+
+Copyright (c) 2026 by Luis Alberto Martinez Riancho (https://codepen.io/luis-lessrain/pen/ogNKBmx)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+[powerglitch](https://github.com/7PH/powerglitch) by [Benjamin Raymond](https://github.com/7PH)
+
+Copyright (c) 2022 Benjamin Raymond (https://github.com/7PH/powerglitch)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+[CRT-like effect with VFX-JS](https://codepen.io/fand/pen/YPXBwVd) by [Amagi](https://codepen.io/fand)
+
+Copyright (c) 2026 by Amagi (https://codepen.io/fand/pen/YPXBwVd)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+Photo by [Emily Karakis](https://unsplash.com/@iemyoung?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) on [Unsplash](https://unsplash.com/photos/trees-near-body-of-water-during-daytime-HlJSzoWNhPY?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
+
+
+Photo by [Marek Piwnicki](https://unsplash.com/@marekpiwnicki?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) on [Unsplash](https://unsplash.com/photos/a-lush-green-hillside-covered-in-lots-of-trees-OXKmcihJgEE?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
+`,
+    usage: `// Place GlitchCrtImage.tsx and glitchCrtUtils.ts inside @/app/the-actual-components/glitch-crt-image/
+import GlitchCrtImage from "@/app/the-actual-components/glitch-crt-image/GlitchCrtImage";
+
+export default function GlitchCrtDemo() {
+  return (
+    <GlitchCrtImage
+      src="/assets/aistudio/landscape.jpg"
+      alt="Landscape CRT showcase"
+      trigger="hover"
+      intensity={0.7}
+      scanlineOpacity={0.34}
+      caption="Signal Channel 04"
+    />
+  );
+}
+`,
+    code: `"use client";
+
+import React from "react";
+// Interactive CRT phosphor scanline + RGB split + horizontal slice tear media component.
+// Full implementation: src/app/the-actual-components/glitch-crt-image/GlitchCrtImage.tsx & glitchCrtUtils.ts
+export interface GlitchCrtImageProps {
+  src: string;
+  alt?: string;
+  trigger?: "hover" | "click" | "always" | "interval";
+  intensity?: number;
+  speed?: number;
+  scanlineOpacity?: number;
+  scanlinePitch?: number;
+  phosphorTint?: boolean;
+  phosphorPattern?: "triad" | "grid" | "none";
+  rgbSplitSpread?: number;
+  vignetteOpacity?: number;
+  tintColor?: string;
+  noiseOpacity?: number;
+  curvature?: number;
+  hoverZoom?: number;
+  intervalMs?: number;
+  sliceCount?: number;
+  aspectRatio?: string;
+  borderRadius?: string;
+  borderColor?: string;
+  backgroundColor?: string;
+  captionBackground?: string;
+  caption?: string;
+  className?: string;
+  onGlitchStart?: () => void;
+}
+`,
+    props: [
+      { name: "src", type: "string", description: "glitch_crt_prop_src", required: true },
+      { name: "alt", type: "string", defaultValue: '"CRT glitch image"', description: "glitch_crt_prop_alt", required: false },
+      { name: "trigger", type: '"hover" | "click" | "always" | "interval"', defaultValue: '"hover"', description: "glitch_crt_prop_trigger", required: false },
+      { name: "intensity", type: "number", defaultValue: "0.65", description: "glitch_crt_prop_intensity", required: false },
+      { name: "speed", type: "number", defaultValue: "1", description: "glitch_crt_prop_speed", required: false },
+      { name: "scanlineOpacity", type: "number", defaultValue: "0.34", description: "glitch_crt_prop_scanlineOpacity", required: false },
+      { name: "scanlinePitch", type: "number", defaultValue: "3", description: "glitch_crt_prop_scanlinePitch", required: false },
+      { name: "phosphorTint", type: "boolean", defaultValue: "true", description: "glitch_crt_prop_phosphorTint", required: false },
+      { name: "phosphorPattern", type: '"triad" | "grid" | "none"', description: "glitch_crt_prop_phosphorPattern", required: false },
+      { name: "rgbSplitSpread", type: "number", defaultValue: "1", description: "glitch_crt_prop_rgbSplitSpread", required: false },
+      { name: "vignetteOpacity", type: "number", defaultValue: "0.72", description: "glitch_crt_prop_vignetteOpacity", required: false },
+      { name: "tintColor", type: "string", description: "glitch_crt_prop_tintColor", required: false },
+      { name: "noiseOpacity", type: "number", defaultValue: "0", description: "glitch_crt_prop_noiseOpacity", required: false },
+      { name: "curvature", type: "number", defaultValue: "0", description: "glitch_crt_prop_curvature", required: false },
+      { name: "hoverZoom", type: "number", defaultValue: "1", description: "glitch_crt_prop_hoverZoom", required: false },
+      { name: "intervalMs", type: "number", defaultValue: "2600", description: "glitch_crt_prop_intervalMs", required: false },
+      { name: "sliceCount", type: "number", defaultValue: "6", description: "glitch_crt_prop_sliceCount", required: false },
+      { name: "aspectRatio", type: "string", defaultValue: '"16 / 10"', description: "glitch_crt_prop_aspectRatio", required: false },
+      { name: "borderRadius", type: "string", defaultValue: '"14px"', description: "glitch_crt_prop_borderRadius", required: false },
+      { name: "borderColor", type: "string", description: "glitch_crt_prop_borderColor", required: false },
+      { name: "backgroundColor", type: "string", defaultValue: '"#080808"', description: "glitch_crt_prop_backgroundColor", required: false },
+      { name: "captionBackground", type: "string", description: "glitch_crt_prop_captionBackground", required: false },
+      { name: "caption", type: "string", description: "glitch_crt_prop_caption", required: false },
+      { name: "onGlitchStart", type: "() => void", description: "glitch_crt_prop_onGlitchStart", required: false },
+    ],
+    isPreviewImage: false,
+  },
+  {
+    id: "boolean-mosaic",
+    title: "boolean_mosaic_title",
+    description: "boolean_mosaic_desc",
+    demo: BooleanMosaicPreviewDemo,
+    demoFullPage: BooleanMosaicFullPageDemo,
+    noPadding: true,
+    includeClassMerger: true,
+    credit: `[Genuary 7: Get inspired by Boolean algebra](https://codepen.io/lekzd/pen/zxBBQqZ) by [Alexander Korotaev](https://codepen.io/lekzd)
+
+Copyright (c) 2026 by Alexander Korotaev (https://codepen.io/lekzd/pen/zxBBQqZ)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.`,
+    usage: `// Place BooleanMosaic.tsx and booleanMosaicUtils.ts inside @/app/the-actual-components/boolean-mosaic/
+import BooleanMosaic from "@/app/the-actual-components/boolean-mosaic/BooleanMosaic";
+
+export default function BooleanMosaicExample() {
+  return (
+    <BooleanMosaic
+      operator="XOR"
+      cellSize={18}
+      speed={1}
+      palette={["#4776cb", "#a19fe5", "#6cc606", "#39bdff"]}
+      className="h-72 w-full"
+    />
+  );
+}
+`,
+    code: `"use client";
+
+import React from "react";
+// Algorithmic bitwise XOR/AND/OR/NAND/XNOR Canvas2D field with cursor radial ripple.
+// Full implementation: src/app/the-actual-components/boolean-mosaic/BooleanMosaic.tsx & booleanMosaicUtils.ts
+export interface BooleanMosaicProps {
+  operator?: "XOR" | "AND" | "OR" | "NAND" | "XNOR";
+  cellSize?: number;
+  cellGap?: number;
+  speed?: number;
+  modulus?: number;
+  palette?: string[];
+  paused?: boolean;
+  interactive?: boolean;
+  backgroundColor?: string;
+  borderRadius?: string;
+  children?: React.ReactNode;
+  className?: string;
+  onCellClick?: (operator: "XOR" | "AND" | "OR" | "NAND" | "XNOR") => void;
+}
+`,
+    props: [
+      { name: "operator", type: '"XOR" | "AND" | "OR" | "NAND" | "XNOR"', defaultValue: '"XOR"', description: "boolean_mosaic_prop_operator", required: false },
+      { name: "cellSize", type: "number", defaultValue: "18", description: "boolean_mosaic_prop_cellSize", required: false },
+      { name: "cellGap", type: "number", defaultValue: "2", description: "boolean_mosaic_prop_cellGap", required: false },
+      { name: "speed", type: "number", defaultValue: "1", description: "boolean_mosaic_prop_speed", required: false },
+      { name: "modulus", type: "number", defaultValue: "9", description: "boolean_mosaic_prop_modulus", required: false },
+      { name: "palette", type: "string[]", defaultValue: '["#4776cb", "#a19fe5", "#6cc606", "#39bdff"]', description: "boolean_mosaic_prop_palette", required: false },
+      { name: "paused", type: "boolean", defaultValue: "false", description: "boolean_mosaic_prop_paused", required: false },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "boolean_mosaic_prop_interactive", required: false },
+      { name: "backgroundColor", type: "string", defaultValue: '"#0a0a0a"', description: "boolean_mosaic_prop_backgroundColor", required: false },
+      { name: "borderRadius", type: "string", defaultValue: '"16px"', description: "boolean_mosaic_prop_borderRadius", required: false },
+      { name: "onCellClick", type: "(op: BooleanOperator) => void", description: "boolean_mosaic_prop_onCellClick", required: false },
+    ],
+    isPreviewImage: false,
+  },
+  {
+    id: "kinetic-fan-loop",
+    title: "kinetic_fan_title",
+    description: "kinetic_fan_desc",
+    demo: KineticFanLoopPreviewDemo,
+    demoFullPage: KineticFanLoopFullPageDemo,
+    noPadding: true,
+    includeClassMerger: true,
+    credit: `[Vertical Fan | Text Loop Timeline Animation](https://codepen.io/jpbelley/pen/JobwWaP) by [JP](https://codepen.io/jpbelley)
+
+Copyright (c) 2026 by JP (https://codepen.io/jpbelley/pen/JobwWaP)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+[It depends](https://codepen.io/rachsmith/pen/YweZbG) by [Rachel Smith](https://codepen.io/rachsmith)
+
+Copyright (c) 2026 by Rachel Smith (https://codepen.io/rachsmith/pen/YweZbG)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.`,
+    usage: `// Place KineticFanLoop.tsx and kineticFanUtils.ts inside @/app/the-actual-components/kinetic-fan-loop/
+import KineticFanLoop from "@/app/the-actual-components/kinetic-fan-loop/KineticFanLoop";
+
+export default function KineticFanExample() {
+  return (
+    <KineticFanLoop
+      items={[
+        { id: "1", eyebrow: "Step 01", label: "Smooth Cylindrical Depth", detail: "CSS 3D" },
+        { id: "2", eyebrow: "Step 02", label: "Wheel & Drag Scrubbing", detail: "Physics" },
+        { id: "3", eyebrow: "Step 03", label: "Keyboard Arrow Navigation", detail: "A11y" },
+      ]}
+      autoPlay
+      height="320px"
+    />
+  );
+}
+`,
+    code: `"use client";
+
+import React from "react";
+// Cylindrical 3D vertical fan timeline & kinetic statement loop with wheel, drag, and keyboard control.
+// Full implementation: src/app/the-actual-components/kinetic-fan-loop/KineticFanLoop.tsx & kineticFanUtils.ts
+export interface KineticFanItem {
+  id: string;
+  eyebrow?: string;
+  label: string;
+  detail?: string;
+}
+
+export interface KineticFanLoopProps {
+  items: KineticFanItem[];
+  fanSpreadDeg?: number;
+  radiusPx?: number;
+  autoPlay?: boolean;
+  intervalMs?: number;
+  accentColor?: string;
+  backgroundColor?: string;
+  interactive?: boolean;
+  isRTL?: boolean;
+  height?: string;
+  borderRadius?: string;
+  onActiveChange?: (index: number, item: KineticFanItem) => void;
+  onItemSelect?: (index: number, item: KineticFanItem) => void;
+  className?: string;
+}
+`,
+    props: [
+      { name: "items", type: "KineticFanItem[]", description: "kinetic_fan_prop_items", required: true },
+      { name: "fanSpreadDeg", type: "number", defaultValue: "16", description: "kinetic_fan_prop_fanSpreadDeg", required: false },
+      { name: "radiusPx", type: "number", defaultValue: "220", description: "kinetic_fan_prop_radiusPx", required: false },
+      { name: "autoPlay", type: "boolean", defaultValue: "true", description: "kinetic_fan_prop_autoPlay", required: false },
+      { name: "intervalMs", type: "number", defaultValue: "2400", description: "kinetic_fan_prop_intervalMs", required: false },
+      { name: "accentColor", type: "string", defaultValue: '"#39bdff"', description: "kinetic_fan_prop_accentColor", required: false },
+      { name: "backgroundColor", type: "string", defaultValue: '"#0a0a0a"', description: "kinetic_fan_prop_backgroundColor", required: false },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "kinetic_fan_prop_interactive", required: false },
+      { name: "isRTL", type: "boolean", defaultValue: "false", description: "kinetic_fan_prop_isRTL", required: false },
+      { name: "height", type: "string", defaultValue: '"340px"', description: "kinetic_fan_prop_height", required: false },
+      { name: "borderRadius", type: "string", defaultValue: '"16px"', description: "kinetic_fan_prop_borderRadius", required: false },
+      { name: "onActiveChange", type: "(index: number, item: KineticFanItem) => void", description: "kinetic_fan_prop_onActiveChange", required: false },
+      { name: "onItemSelect", type: "(index: number, item: KineticFanItem) => void", description: "kinetic_fan_prop_onItemSelect", required: false },
+    ],
+    isPreviewImage: false,
+  },
+  {
+    id: "split-flap-board",
+    title: "split_flap_title",
+    description: "split_flap_desc",
+    demo: SplitFlapBoardPreviewDemo,
+    demoFullPage: SplitFlapBoardFullPageDemo,
+    noPadding: true,
+    includeClassMerger: true,
+    dependencies: "lucide-react",
+    credit: `[Namer UI](https://github.com/Northstrix/namer-ui) by [Maxim Bortnikov](https://maxim-bortnikov.netlify.app/)
+
+Copyright (c) 2026 Maxim Bortnikov (https://github.com/Northstrix/namer-ui)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.`,
+    usage: `// Place SplitFlapBoard.tsx and splitFlapUtils.ts inside @/app/the-actual-components/split-flap-board/
+import SplitFlapBoard from "@/app/the-actual-components/split-flap-board/SplitFlapBoard";
+
+export default function SplitFlapExample() {
+  return (
+    <SplitFlapBoard
+      lines={["{B} NAMER UI", "{P} OBSIDIAN", "{G} READY 3D"]}
+      rows={3}
+      cols={12}
+      staggerMode="wave"
+      spreadMs={340}
+      stepDurationMs={68}
+    />
+  );
+}
+`,
+    code: `"use client";
+
+import React from "react";
+// Deterministic CSS 3D mechanical split-flap display matrix supporting Latin/Hebrew drums, color tokens, and wave choreography.
+// Full implementation: src/app/the-actual-components/split-flap-board/SplitFlapBoard.tsx & splitFlapUtils.ts
+export type StaggerMode = "wave" | "center-out" | "columns" | "random";
+
+export interface SplitFlapBoardProps {
+  lines: string[];
+  rows?: number;
+  cols?: number;
+  staggerMode?: StaggerMode;
+  spreadMs?: number;
+  stepDurationMs?: number;
+  chassisColor?: string;
+  tileColor?: string;
+  glyphColor?: string;
+  headerLabel?: string;
+  replayLabel?: string;
+  showHeader?: boolean;
+  interactive?: boolean;
+  isRTL?: boolean;
+  replayTrigger?: number;
+  onSettled?: () => void;
+  glyphScale?: number;
+  className?: string;
+}
+`,
+    props: [
+      { name: "lines", type: "string[]", description: "split_flap_prop_lines", required: true },
+      { name: "rows", type: "number", defaultValue: "lines.length", description: "split_flap_prop_rows", required: false },
+      { name: "cols", type: "number", defaultValue: "12", description: "split_flap_prop_cols", required: false },
+      { name: "staggerMode", type: '"wave" | "center-out" | "columns" | "random"', defaultValue: '"wave"', description: "split_flap_prop_staggerMode", required: false },
+      { name: "spreadMs", type: "number", defaultValue: "340", description: "split_flap_prop_spreadMs", required: false },
+      { name: "stepDurationMs", type: "number", defaultValue: "68", description: "split_flap_prop_stepDurationMs", required: false },
+      { name: "chassisColor", type: "string", defaultValue: '"#0a0a0a"', description: "split_flap_prop_chassisColor", required: false },
+      { name: "tileColor", type: "string", defaultValue: '"#161616"', description: "split_flap_prop_tileColor", required: false },
+      { name: "glyphColor", type: "string", defaultValue: '"#f5f5f5"', description: "split_flap_prop_glyphColor", required: false },
+      { name: "headerLabel", type: "string", defaultValue: '"SPLIT-FLAP MATRIX"', description: "split_flap_prop_headerLabel", required: false },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "split_flap_prop_interactive", required: false },
+      { name: "isRTL", type: "boolean", defaultValue: "false", description: "split_flap_prop_isRTL", required: false },
+      { name: "replayTrigger", type: "number", defaultValue: "0", description: "split_flap_prop_replayTrigger", required: false },
+      { name: "onSettled", type: "() => void", description: "split_flap_prop_onSettled", required: false },
+      { name: "glyphScale", type: "number", defaultValue: "1", description: "split_flap_prop_glyphScale", required: false },
+    ],
+    isPreviewImage: false,
+  },
+  {
+    id: "bezier-easing-editor",
+    title: "bezier_easing_title",
+    description: "bezier_easing_desc",
+    demo: BezierEasingEditorPreviewDemo,
+    demoFullPage: BezierEasingEditorFullPageDemo,
+    noPadding: true,
+    includeClassMerger: true,
+    dependencies: "lucide-react",
+    credit: `[Namer UI](https://github.com/Northstrix/namer-ui) by [Maxim Bortnikov](https://maxim-bortnikov.netlify.app/)
+
+Copyright (c) 2026 Maxim Bortnikov (https://github.com/Northstrix/namer-ui)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.`,
+    usage: `// Place BezierEasingEditor.tsx and bezierEasingUtils.ts inside @/app/the-actual-components/bezier-easing-editor/
+import BezierEasingEditor from "@/app/the-actual-components/bezier-easing-editor/BezierEasingEditor";
+
+export default function BezierEasingExample() {
+  return (
+    <BezierEasingEditor
+      defaultValue={[0.34, 1.56, 0.64, 1]}
+      onChange={(points, css) => console.log(points, css)}
+    />
+  );
+}
+`,
+    code: `"use client";
+
+import React from "react";
+// Precision SVG cubic-bezier easing graph with draggable P1/P2 overshoot handles, presets, shuttle preview, and CSS parser.
+// Full implementation: src/app/the-actual-components/bezier-easing-editor/BezierEasingEditor.tsx & bezierEasingUtils.ts
+export type ControlPoints = [number, number, number, number];
+
+export interface BezierEasingEditorProps {
+  value?: ControlPoints;
+  defaultValue?: ControlPoints;
+  onChange?: (points: ControlPoints, cssString: string) => void;
+  accentColor?: string;
+  secondaryAccentColor?: string;
+  surfaceColor?: string;
+  previewDurationMs?: number;
+  title?: string;
+  copyLabel?: string;
+  playLabel?: string;
+  isRTL?: boolean;
+  className?: string;
+}
+`,
+    props: [
+      { name: "value", type: "[number, number, number, number]", description: "bezier_easing_prop_value", required: false },
+      { name: "defaultValue", type: "[number, number, number, number]", defaultValue: "[0.22, 1, 0.36, 1]", description: "bezier_easing_prop_defaultValue", required: false },
+      { name: "onChange", type: "(points: ControlPoints, cssString: string) => void", description: "bezier_easing_prop_onChange", required: false },
+      { name: "accentColor", type: "string", defaultValue: '"#4776cb"', description: "bezier_easing_prop_accentColor", required: false },
+      { name: "secondaryAccentColor", type: "string", defaultValue: '"#6cc606"', description: "bezier_easing_prop_secondaryAccentColor", required: false },
+      { name: "surfaceColor", type: "string", defaultValue: '"#121212"', description: "bezier_easing_prop_surfaceColor", required: false },
+      { name: "previewDurationMs", type: "number", defaultValue: "1150", description: "bezier_easing_prop_previewDurationMs", required: false },
+      { name: "title", type: "string", defaultValue: '"TIMING CURVE"', description: "bezier_easing_prop_title", required: false },
+      { name: "isRTL", type: "boolean", defaultValue: "false", description: "bezier_easing_prop_isRTL", required: false },
+    ],
+    isPreviewImage: false,
+  },
+  {
+    id: "custom-switch",
+    title: "custom_switch_title",
+    description: "custom_switch_desc",
+    demo: CustomSwitchPreviewDemo,
+    demoFullPage: CustomSwitchFullPageDemo,
+    noPadding: true,
+    credit: `[Simple switch with led indicator](https://codepen.io/cbolson/pen/qBeyKre) by [Chris Bolson](https://codepen.io/cbolson)
+
+Copyright (c) 2026 by Chris Bolson (https://codepen.io/cbolson/pen/qBeyKre)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.`,
+    usage: `// Place CustomSwitch.tsx and customSwitchUtils.ts inside @/app/the-actual-components/custom-switch/
+import CustomSwitch from "@/app/the-actual-components/custom-switch/CustomSwitch";
+import React, { useState } from "react";
+
+export default function CustomSwitchExample() {
+  const [enabled, setEnabled] = useState(true);
+  return (
+    <CustomSwitch
+      label="Dynamic Lighting"
+      checked={enabled}
+      onChange={setEnabled}
+      accentColor="#00a2fa"
+      ledGlow={true}
+    />
+  );
+}
+`,
+    code: `"use client";
+
+import React from "react";
+// Precision tactile Kvish-calibrated toggle switch with spring-bounce knob physics, DPR-aware canvas-measured SVG glyphs, LED glow, and RTL mirroring.
+// Full implementation: src/app/the-actual-components/custom-switch/CustomSwitch.tsx & customSwitchUtils.ts
+export interface CustomSwitchProps {
+  checked?: boolean;
+  defaultChecked?: boolean;
+  onChange?: (checked: boolean) => void;
+  label?: string;
+  onText?: string;
+  offText?: string;
+  isRTL?: boolean;
+  disabled?: boolean;
+  accentColor?: string;
+  trackColor?: string;
+  trackHoverColor?: string;
+  knobColor?: string;
+  knobActiveColor?: string;
+  onTextColor?: string;
+  offTextColor?: string;
+  labelColor?: string;
+  borderColor?: string;
+  width?: number;
+  height?: number;
+  inset?: number;
+  ledGlow?: boolean;
+  className?: string;
+}
+`,
+    props: [
+      { name: "checked", type: "boolean", description: "custom_switch_prop_checked", required: false },
+      { name: "defaultChecked", type: "boolean", defaultValue: "false", description: "custom_switch_prop_defaultChecked", required: false },
+      { name: "onChange", type: "(checked: boolean) => void", description: "custom_switch_prop_onChange", required: false },
+      { name: "label", type: "string", description: "custom_switch_prop_label", required: false },
+      { name: "onText", type: "string", defaultValue: '"ON"', description: "custom_switch_prop_onText", required: false },
+      { name: "offText", type: "string", defaultValue: '"OFF"', description: "custom_switch_prop_offText", required: false },
+      { name: "isRTL", type: "boolean", defaultValue: "false", description: "custom_switch_prop_isRTL", required: false },
+      { name: "disabled", type: "boolean", defaultValue: "false", description: "custom_switch_prop_disabled", required: false },
+      { name: "accentColor", type: "string", defaultValue: '"#00a2fa"', description: "custom_switch_prop_accentColor", required: false },
+      { name: "trackColor", type: "string", defaultValue: '"#202024"', description: "custom_switch_prop_trackColor", required: false },
+      { name: "trackHoverColor", type: "string", defaultValue: '"#2a2a30"', description: "custom_switch_prop_trackHoverColor", required: false },
+      { name: "knobColor", type: "string", defaultValue: '"#d9dce2"', description: "custom_switch_prop_knobColor", required: false },
+      { name: "knobActiveColor", type: "string", defaultValue: '"#ffffff"', description: "custom_switch_prop_knobActiveColor", required: false },
+      { name: "onTextColor", type: "string", defaultValue: '"rgba(0, 0, 0, 0.78)"', description: "custom_switch_prop_onTextColor", required: false },
+      { name: "offTextColor", type: "string", defaultValue: '"#8a919c"', description: "custom_switch_prop_offTextColor", required: false },
+      { name: "labelColor", type: "string", defaultValue: '"#a3a3a3"', description: "custom_switch_prop_labelColor", required: false },
+      { name: "borderColor", type: "string", description: "custom_switch_prop_borderColor", required: false },
+      { name: "width", type: "number", defaultValue: "66", description: "custom_switch_prop_width", required: false },
+      { name: "height", type: "number", defaultValue: "28", description: "custom_switch_prop_height", required: false },
+      { name: "inset", type: "number", defaultValue: "3", description: "custom_switch_prop_inset", required: false },
+      { name: "ledGlow", type: "boolean", defaultValue: "false", description: "custom_switch_prop_ledGlow", required: false },
+    ],
+    isPreviewImage: false,
+  },
+  {
+    id: "badge-html",
+    title: "badge_html_title",
+    description: "badge_html_desc",
+    demo: BadgeHtmlPreviewDemo,
+    demoFullPage: BadgeHtmlFullPageDemo,
+    noPadding: true,
+    usage: `import BadgeHtml from "@/app/the-actual-components/badge-html/BadgeHtml";
+
+export default function BadgeHtmlDemo() {
+  return (
+    <div className="flex flex-wrap gap-4 p-6 bg-surface-void">
+      <BadgeHtml
+        isRTL={false}
+        animateFlip={true}
+        logoBorderRadius="8px"
+        showArrow={false}
+        href="https://namer-ui.vercel.app/"
+      />
+    </div>
+  );
+}
+`,
+    code: `"use client";
+
+import React from "react";
+
+// Exact programmatic copy of the Namer UI badge supporting LTR/RTL layout, gradient logo background + white monogram, 3D flip hover, custom SVG/images/children, and per-token colors.
+// Full implementation: src/app/the-actual-components/badge-html/BadgeHtml.tsx
+export interface BadgeHtmlProps {
+  topText?: string;
+  bottomText?: string;
+  isRTL?: boolean;
+  compact?: boolean;
+  animateFlip?: boolean;
+  customLogo?: React.ReactNode;
+  children?: React.ReactNode;
+  logoSrc?: string;
+  logoAlt?: string;
+  logoBackgroundMode?: "gradient" | "solid";
+  logoGradientAngle?: number;
+  logoSvgMode?: "solid" | "gradient" | "outline";
+  logoGradientColors?: [string, string, string] | string[];
+  logoSvgColor?: string;
+  backgroundColor?: string;
+  hoverBackgroundColor?: string;
+  borderColor?: string;
+  hoverBorderColor?: string;
+  borderWidth?: string | number;
+  borderRadius?: string;
+  padding?: string;
+  gap?: string;
+  topTextColor?: string;
+  hoverTopTextColor?: string;
+  bottomTextColor?: string;
+  hoverBottomTextColor?: string;
+  topFontSize?: string;
+  bottomFontSize?: string;
+  topFontWeight?: number | string;
+  bottomFontWeight?: number | string;
+  logoSize?: number;
+  logoPadding?: string;
+  logoBackgroundColor?: string;
+  hoverLogoBackgroundColor?: string;
+  logoBorderRadius?: string;
+  logoOutlineWidth?: string | number;
+  logoOutlineColor?: string;
+  hoverLogoOutlineColor?: string;
+  showArrow?: boolean;
+  arrowColor?: string;
+  hoverArrowColor?: string;
+  href?: string;
+  target?: string;
+  rel?: string;
+  onClick?: (e: React.MouseEvent<HTMLElement>) => void;
+  className?: string;
+  style?: React.CSSProperties;
+}
+`,
+    props: [
+      { name: "topText", type: "string", defaultValue: '"Powered by"', description: "badge_html_prop_topText", required: false },
+      { name: "bottomText", type: "string", defaultValue: '"Namer UI"', description: "badge_html_prop_bottomText", required: false },
+      { name: "isRTL", type: "boolean", defaultValue: "false", description: "badge_html_prop_isRTL", required: false },
+      { name: "compact", type: "boolean", defaultValue: "false", description: "badge_html_prop_compact", required: false },
+      { name: "animateFlip", type: "boolean", defaultValue: "true", description: "badge_html_prop_animateFlip", required: false },
+      { name: "customLogo", type: "React.ReactNode", description: "badge_html_prop_customLogo", required: false },
+      { name: "children", type: "React.ReactNode", description: "badge_html_prop_children", required: false },
+      { name: "logoSrc", type: "string", description: "badge_html_prop_logoSrc", required: false },
+      { name: "logoAlt", type: "string", defaultValue: '"Badge emblem"', description: "badge_html_prop_logoAlt", required: false },
+      { name: "logoBackgroundMode", type: '"gradient" | "solid"', defaultValue: '"gradient"', description: "badge_html_prop_logoBackgroundMode", required: false },
+      { name: "logoGradientAngle", type: "number", defaultValue: "135", description: "badge_html_prop_logoGradientAngle", required: false },
+      { name: "logoSvgMode", type: '"solid" | "gradient" | "outline"', defaultValue: '"solid"', description: "badge_html_prop_logoSvgMode", required: false },
+      { name: "logoGradientColors", type: "[string, string, string] | string[]", defaultValue: '["#4776cb", "#a19fe5", "#6cc606"]', description: "badge_html_prop_logoGradientColors", required: false },
+      { name: "logoSvgColor", type: "string", defaultValue: '"#ffffff"', description: "badge_html_prop_logoSvgColor", required: false },
+      { name: "backgroundColor", type: "string", defaultValue: '"#111111"', description: "badge_html_prop_backgroundColor", required: false },
+      { name: "hoverBackgroundColor", type: "string", defaultValue: '"#141414"', description: "badge_html_prop_hoverBackgroundColor", required: false },
+      { name: "borderColor", type: "string", defaultValue: '"#242424"', description: "badge_html_prop_borderColor", required: false },
+      { name: "hoverBorderColor", type: "string", defaultValue: '"#303030"', description: "badge_html_prop_hoverBorderColor", required: false },
+      { name: "borderWidth", type: "string | number", defaultValue: '"1px"', description: "badge_html_prop_borderWidth", required: false },
+      { name: "borderRadius", type: "string", defaultValue: '"12px"', description: "badge_html_prop_borderRadius", required: false },
+      { name: "padding", type: "string", defaultValue: '"16px 24px 24px 24px"', description: "badge_html_prop_padding", required: false },
+      { name: "gap", type: "string", defaultValue: '"12px"', description: "badge_html_prop_gap", required: false },
+      { name: "topTextColor", type: "string", defaultValue: '"#a1a1aa"', description: "badge_html_prop_topTextColor", required: false },
+      { name: "hoverTopTextColor", type: "string", defaultValue: '"#e1e1e1"', description: "badge_html_prop_hoverTopTextColor", required: false },
+      { name: "bottomTextColor", type: "string", defaultValue: '"#f5f5f5"', description: "badge_html_prop_bottomTextColor", required: false },
+      { name: "hoverBottomTextColor", type: "string", defaultValue: '"#ffffff"', description: "badge_html_prop_hoverBottomTextColor", required: false },
+      { name: "topFontSize", type: "string", defaultValue: '"12px"', description: "badge_html_prop_topFontSize", required: false },
+      { name: "bottomFontSize", type: "string", defaultValue: '"16px"', description: "badge_html_prop_bottomFontSize", required: false },
+      { name: "topFontWeight", type: "number | string", defaultValue: "400", description: "badge_html_prop_topFontWeight", required: false },
+      { name: "bottomFontWeight", type: "number | string", defaultValue: "700", description: "badge_html_prop_bottomFontWeight", required: false },
+      { name: "logoSize", type: "number", defaultValue: "32", description: "badge_html_prop_logoSize", required: false },
+      { name: "logoPadding", type: "string", defaultValue: '"5px"', description: "badge_html_prop_logoPadding", required: false },
+      { name: "logoBackgroundColor", type: "string", defaultValue: '"#111111"', description: "badge_html_prop_logoBackgroundColor", required: false },
+      { name: "hoverLogoBackgroundColor", type: "string", defaultValue: '"#1a1a1a"', description: "badge_html_prop_hoverLogoBackgroundColor", required: false },
+      { name: "logoBorderRadius", type: "string", defaultValue: '"8px"', description: "badge_html_prop_logoBorderRadius", required: false },
+      { name: "logoOutlineWidth", type: "string | number", defaultValue: '"0px"', description: "badge_html_prop_logoOutlineWidth", required: false },
+      { name: "logoOutlineColor", type: "string", defaultValue: '"#242424"', description: "badge_html_prop_logoOutlineColor", required: false },
+      { name: "hoverLogoOutlineColor", type: "string", defaultValue: '"#303030"', description: "badge_html_prop_hoverLogoOutlineColor", required: false },
+      { name: "showArrow", type: "boolean", defaultValue: "false", description: "badge_html_prop_showArrow", required: false },
+      { name: "arrowColor", type: "string", description: "badge_html_prop_arrowColor", required: false },
+      { name: "hoverArrowColor", type: "string", description: "badge_html_prop_hoverArrowColor", required: false },
+      { name: "href", type: "string", description: "badge_html_prop_href", required: false },
+      { name: "target", type: "string", defaultValue: '"_blank"', description: "badge_html_prop_target", required: false },
+      { name: "rel", type: "string", defaultValue: '"noopener noreferrer"', description: "badge_html_prop_rel", required: false },
+      { name: "onClick", type: "(e: React.MouseEvent<HTMLElement>) => void", description: "badge_html_prop_onClick", required: false },
+    ],
+    isPreviewImage: false,
+  },
+  {
+    id: "studded-torus-knot",
+    title: "studded_torus_title",
+    description: "studded_torus_desc",
+    demo: StuddedTorusKnotPreviewDemo,
+    demoFullPage: StuddedTorusKnotFullPageDemo,
+    dependencies: "npm install three @types/three",
+    noPadding: true,
+    credit: `[studded torus knot](https://codepen.io/cantelope/pen/qBGxmbK) by [Scott R McGann](https://codepen.io/cantelope)
+
+Copyright (c) 2026 by Scott R McGann (https://codepen.io/cantelope/pen/qBGxmbK)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.`,
+    usage: `import StuddedTorusKnot from "@/app/the-actual-components/studded-torus-knot/StuddedTorusKnot";
+
+export default function StuddedTorusKnotDemo() {
+  return (
+    <div className="w-full rounded-xl border border-border bg-surface-void p-4">
+      <StuddedTorusKnot
+        p={2}
+        q={3}
+        studRows={44}
+        studPerRing={6}
+        studHeight={0.24}
+        knotColor="#1a1a1a"
+        studColor="#a19fe5"
+        showStars={true}
+        starCount={240}
+        starColor="#ffffff"
+        backgroundColor="#080808"
+        height="360px"
+      />
+    </div>
+  );
+}
+`,
+    code: `"use client";
+
+import React from "react";
+import * as THREE from "three";
+
+// Procedural Three.js torus knot sculpture studded with staggered instanced pyramidal spikes & hexagonal collars and orbiting 3D twinkling stars.
+// Full implementation: src/app/the-actual-components/studded-torus-knot/StuddedTorusKnot.tsx
+export interface StuddedTorusKnotProps {
+  p?: number;
+  q?: number;
+  radius?: number;
+  tube?: number;
+  tubularSegments?: number;
+  radialSegments?: number;
+  studRows?: number;
+  studPerRing?: number;
+  studHeight?: number;
+  studRadius?: number;
+  knotColor?: string;
+  studColor?: string;
+  backgroundColor?: string;
+  metalness?: number;
+  roughness?: number;
+  autoRotateSpeed?: number;
+  interactive?: boolean;
+  showKnot?: boolean;
+  showStars?: boolean;
+  starCount?: number;
+  starColor?: string;
+  starSize?: number;
+  starTwinkleSpeed?: number;
+  height?: string;
+  className?: string;
+}
+`,
+    props: [
+      { name: "p", type: "number", defaultValue: "2", description: "studded_torus_prop_p", required: false },
+      { name: "q", type: "number", defaultValue: "3", description: "studded_torus_prop_q", required: false },
+      { name: "radius", type: "number", defaultValue: "1.0", description: "studded_torus_prop_radius", required: false },
+      { name: "tube", type: "number", defaultValue: "0.34", description: "studded_torus_prop_tube", required: false },
+      { name: "tubularSegments", type: "number", defaultValue: "160", description: "studded_torus_prop_tubularSegments", required: false },
+      { name: "radialSegments", type: "number", defaultValue: "24", description: "studded_torus_prop_radialSegments", required: false },
+      { name: "studRows", type: "number", defaultValue: "44", description: "studded_torus_prop_studRows", required: false },
+      { name: "studPerRing", type: "number", defaultValue: "6", description: "studded_torus_prop_studPerRing", required: false },
+      { name: "studHeight", type: "number", defaultValue: "0.24", description: "studded_torus_prop_studHeight", required: false },
+      { name: "studRadius", type: "number", defaultValue: "0.11", description: "studded_torus_prop_studRadius", required: false },
+      { name: "knotColor", type: "string", defaultValue: '"#1a1a1a"', description: "studded_torus_prop_knotColor", required: false },
+      { name: "studColor", type: "string", defaultValue: '"#a19fe5"', description: "studded_torus_prop_studColor", required: false },
+      { name: "backgroundColor", type: "string", defaultValue: '"#080808"', description: "studded_torus_prop_backgroundColor", required: false },
+      { name: "metalness", type: "number", defaultValue: "0.88", description: "studded_torus_prop_metalness", required: false },
+      { name: "roughness", type: "number", defaultValue: "0.42", description: "studded_torus_prop_roughness", required: false },
+      { name: "autoRotateSpeed", type: "number", defaultValue: "0.38", description: "studded_torus_prop_autoRotateSpeed", required: false },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "studded_torus_prop_interactive", required: false },
+      { name: "showKnot", type: "boolean", defaultValue: "true", description: "studded_torus_prop_showKnot", required: false },
+      { name: "showStars", type: "boolean", defaultValue: "true", description: "studded_torus_prop_showStars", required: false },
+      { name: "starCount", type: "number", defaultValue: "240", description: "studded_torus_prop_starCount", required: false },
+      { name: "starColor", type: "string", defaultValue: '"#ffffff"', description: "studded_torus_prop_starColor", required: false },
+      { name: "starSize", type: "number", defaultValue: "1.0", description: "studded_torus_prop_starSize", required: false },
+      { name: "starTwinkleSpeed", type: "number", defaultValue: "1.4", description: "studded_torus_prop_starTwinkleSpeed", required: false },
+      { name: "height", type: "string", defaultValue: '"360px"', description: "studded_torus_prop_height", required: false },
+    ],
+    isPreviewImage: false,
+  },
+  {
+    id: "turbulence-displacement",
+    title: "turbulence_title",
+    description: "turbulence_desc",
+    demo: TurbulenceDisplacementPreviewDemo,
+    demoFullPage: TurbulenceDisplacementFullPageDemo,
+    noPadding: true,
+    credit: `[feTurbulence, feColorMatrix, feDisplacementMap](https://codepen.io/yoksel/pen/yqZYbK) by [yoksel](https://codepen.io/yoksel)
+
+Copyright (c) 2026 by yoksel (https://codepen.io/yoksel/pen/yqZYbK)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.`,
+    usage: `import TurbulenceDisplacement from "@/app/the-actual-components/turbulence-displacement/TurbulenceDisplacement";
+
+export default function TurbulenceDisplacementDemo() {
+  return (
+    <TurbulenceDisplacement
+      trigger="hover"
+      turbulenceType="fractalNoise"
+      baseFrequencyX={0.018}
+      baseFrequencyY={0.028}
+      activeScale={34}
+      colorMatrixMode="duotone"
+      duotoneHighlightColor="#00a2fa"
+    >
+      <div className="p-10 text-center text-3xl font-black text-foreground">
+        OPTICAL FIELD
+      </div>
+    </TurbulenceDisplacement>
+  );
+}
+`,
+    code: `"use client";
+
+import React from "react";
+import { ColorMatrixMode, TurbulenceNoiseType, TurbulenceTrigger } from "./turbulenceUtils";
+
+// SVG filter wrapper combining <feTurbulence>, <feColorMatrix>, and <feDisplacementMap> with 60Hz RAF scale interpolation.
+// Full implementation: src/app/the-actual-components/turbulence-displacement/TurbulenceDisplacement.tsx
+export interface TurbulenceDisplacementProps {
+  children: React.ReactNode;
+  turbulenceType?: TurbulenceNoiseType;
+  baseFrequencyX?: number;
+  baseFrequencyY?: number;
+  numOctaves?: number;
+  seed?: number;
+  trigger?: TurbulenceTrigger;
+  restScale?: number;
+  activeScale?: number;
+  colorMatrixMode?: ColorMatrixMode;
+  colorMatrixTarget?: "graphic" | "noise";
+  colorMatrixIntensity?: number;
+  duotoneShadowColor?: string;
+  duotoneHighlightColor?: string;
+  animateFlow?: boolean;
+  flowSpeed?: number;
+  backgroundColor?: string;
+  borderColor?: string;
+  activeBorderColor?: string;
+  borderRadius?: string;
+  padding?: string;
+  onActiveChange?: (active: boolean) => void;
+  className?: string;
+  style?: React.CSSProperties;
+}
+`,
+    props: [
+      { name: "children", type: "React.ReactNode", description: "turbulence_prop_children", required: true },
+      { name: "turbulenceType", type: '"fractalNoise" | "turbulence"', defaultValue: '"fractalNoise"', description: "turbulence_prop_turbulenceType", required: false },
+      { name: "baseFrequencyX", type: "number", defaultValue: "0.016", description: "turbulence_prop_baseFrequencyX", required: false },
+      { name: "baseFrequencyY", type: "number", defaultValue: "0.028", description: "turbulence_prop_baseFrequencyY", required: false },
+      { name: "numOctaves", type: "number", defaultValue: "3", description: "turbulence_prop_numOctaves", required: false },
+      { name: "seed", type: "number", defaultValue: "7", description: "turbulence_prop_seed", required: false },
+      { name: "trigger", type: '"hover" | "click" | "always"', defaultValue: '"hover"', description: "turbulence_prop_trigger", required: false },
+      { name: "restScale", type: "number", defaultValue: "0", description: "turbulence_prop_restScale", required: false },
+      { name: "activeScale", type: "number", defaultValue: "34", description: "turbulence_prop_activeScale", required: false },
+      { name: "colorMatrixMode", type: '"none" | "contrast" | "saturate" | "hueRotate" | "duotone"', defaultValue: '"none"', description: "turbulence_prop_colorMatrixMode", required: false },
+      { name: "colorMatrixTarget", type: '"graphic" | "noise"', defaultValue: '"graphic"', description: "turbulence_prop_colorMatrixTarget", required: false },
+      { name: "colorMatrixIntensity", type: "number", defaultValue: "1.55", description: "turbulence_prop_colorMatrixIntensity", required: false },
+      { name: "duotoneShadowColor", type: "string", defaultValue: '"#080808"', description: "turbulence_prop_duotoneShadowColor", required: false },
+      { name: "duotoneHighlightColor", type: "string", defaultValue: '"#00a2fa"', description: "turbulence_prop_duotoneHighlightColor", required: false },
+      { name: "animateFlow", type: "boolean", defaultValue: "true", description: "turbulence_prop_animateFlow", required: false },
+      { name: "flowSpeed", type: "number", defaultValue: "1", description: "turbulence_prop_flowSpeed", required: false },
+      { name: "backgroundColor", type: "string", defaultValue: '"#0b0b0b"', description: "turbulence_prop_backgroundColor", required: false },
+      { name: "borderColor", type: "string", defaultValue: '"#262626"', description: "turbulence_prop_borderColor", required: false },
+      { name: "activeBorderColor", type: "string", defaultValue: '"#4776cb"', description: "turbulence_prop_activeBorderColor", required: false },
+      { name: "borderRadius", type: "string", defaultValue: '"16px"', description: "turbulence_prop_borderRadius", required: false },
+      { name: "padding", type: "string", defaultValue: '"24px"', description: "turbulence_prop_padding", required: false },
+      { name: "onActiveChange", type: "(active: boolean) => void", description: "turbulence_prop_onActiveChange", required: false },
+    ],
+    isPreviewImage: false,
+  },
+  {
+    id: "azulejo-view-mosaic",
+    title: "azulejo_view_mosaic_title",
+    description: "azulejo_view_mosaic_desc",
+    demo: AzulejoViewMosaicPreviewDemo,
+    demoFullPage: AzulejoViewMosaicFullPageDemo,
+    noPadding: true,
+    dependencies: "lucide-react",
+    credit: `[Tiles with a Mediterranean vibe](https://codepen.io/natszafraniec/pen/abJdLNg) by [Natalia 🤟](https://codepen.io/natszafraniec)
+    
+Copyright (c) 2026 by Natalia 🤟 (https://codepen.io/natszafraniec/pen/abJdLNg)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+[<pixel-canvas> Web Component](https://codepen.io/hexagoncircle/pen/KwPpdBZ) by [Ryan Mulligan](https://codepen.io/hexagoncircle)
+
+Copyright (c) 2026 by Ryan Mulligan (https://codepen.io/hexagoncircle/pen/KwPpdBZ)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+[Toolcraft](https://github.com/pixel-point/toolcraft) by [Pixel Point](https://github.com/pixel-point)
+
+MIT License
+
+Copyright (c) 2026 Pixel Point
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+[Hallmark](https://github.com/nutlope/hallmark) by [Hassan El Mghari](https://github.com/nutlope)
+
+MIT License
+
+Copyright (c) 2026 Hallmark contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+`,
+    usage: `import AzulejoViewMosaic from "@/app/the-actual-components/azulejo-view-mosaic/AzulejoViewMosaic";
+
+export default function AzulejoViewMosaicDemo() {
+  return (
+    <AzulejoViewMosaic
+      palette="lisboa"
+      columns={4}
+      groutGap={12}
+      showPixelShimmer={true}
+      enableViewTransitions={true}
+      allowTileRotation={true}
+      allowSvgExport={true}
+    />
+  );
+}
+`,
+    code: `"use client";
+
+import React from "react";
+import type {
+  AzulejoMotif,
+  AzulejoPalette,
+  AzulejoPaletteId,
+  AzulejoTileItem,
+  MosaicLayoutMode,
+  TileRotation,
+} from "./azulejoMosaicUtils";
+
+// Mediterranean Azulejo tile mosaic with radial <pixel-canvas> shimmer, native View Transitions API morphing, 2x2 wall preview, and SVG/CSS export.
+// Full implementation: src/app/the-actual-components/azulejo-view-mosaic/AzulejoViewMosaic.tsx
+// Pure pattern & shimmer engine: src/app/the-actual-components/azulejo-view-mosaic/azulejoMosaicUtils.ts
+export interface AzulejoViewMosaicProps {
+  items?: AzulejoTileItem[];
+  palette?: AzulejoPaletteId | AzulejoPalette;
+  layoutMode?: MosaicLayoutMode;
+  defaultLayoutMode?: MosaicLayoutMode;
+  selectedId?: string | null;
+  defaultSelectedId?: string | null;
+  columns?: 2 | 3 | 4;
+  tileRadius?: string;
+  groutGap?: number;
+  showPixelShimmer?: boolean;
+  pixelGap?: number;
+  pixelSpeed?: number;
+  pixelColors?: string[];
+  enableViewTransitions?: boolean;
+  showToolbar?: boolean;
+  allowTileRotation?: boolean;
+  allowSvgExport?: boolean;
+  isRTL?: boolean;
+  className?: string;
+  onSelectItem?: (item: AzulejoTileItem | null) => void;
+  onLayoutModeChange?: (mode: MosaicLayoutMode) => void;
+  onRotateTile?: (id: string, nextRotation: TileRotation) => void;
+  onPaletteChange?: (paletteId: AzulejoPaletteId) => void;
+}
+`,
+    props: [
+      { name: "items", type: "AzulejoTileItem[]", defaultValue: "DEFAULT_AZULEJO_ITEMS", description: "azulejo_prop_items", required: false },
+      { name: "palette", type: '"lisboa" | "porto" | "aveiro" | "noite" | AzulejoPalette', defaultValue: '"lisboa"', description: "azulejo_prop_palette", required: false },
+      { name: "layoutMode", type: '"grid" | "spotlight"', description: "azulejo_prop_layoutMode", required: false },
+      { name: "defaultLayoutMode", type: '"grid" | "spotlight"', defaultValue: '"grid"', description: "azulejo_prop_defaultLayoutMode", required: false },
+      { name: "selectedId", type: "string | null", description: "azulejo_prop_selectedId", required: false },
+      { name: "defaultSelectedId", type: "string | null", defaultValue: "null", description: "azulejo_prop_defaultSelectedId", required: false },
+      { name: "columns", type: "2 | 3 | 4", defaultValue: "4", description: "azulejo_prop_columns", required: false },
+      { name: "tileRadius", type: "string", defaultValue: '"8px"', description: "azulejo_prop_tileRadius", required: false },
+      { name: "groutGap", type: "number", defaultValue: "12", description: "azulejo_prop_groutGap", required: false },
+      { name: "showPixelShimmer", type: "boolean", defaultValue: "true", description: "azulejo_prop_showPixelShimmer", required: false },
+      { name: "pixelGap", type: "number", defaultValue: "6", description: "azulejo_prop_pixelGap", required: false },
+      { name: "pixelSpeed", type: "number", defaultValue: "42", description: "azulejo_prop_pixelSpeed", required: false },
+      { name: "pixelColors", type: "string[]", description: "azulejo_prop_pixelColors", required: false },
+      { name: "enableViewTransitions", type: "boolean", defaultValue: "true", description: "azulejo_prop_enableViewTransitions", required: false },
+      { name: "showToolbar", type: "boolean", defaultValue: "true", description: "azulejo_prop_showToolbar", required: false },
+      { name: "allowTileRotation", type: "boolean", defaultValue: "true", description: "azulejo_prop_allowTileRotation", required: false },
+      { name: "allowSvgExport", type: "boolean", defaultValue: "true", description: "azulejo_prop_allowSvgExport", required: false },
+      { name: "isRTL", type: "boolean", defaultValue: "false", description: "azulejo_prop_isRTL", required: false },
+      { name: "onSelectItem", type: "(item: AzulejoTileItem | null) => void", description: "azulejo_prop_onSelectItem", required: false },
+      { name: "onRotateTile", type: "(id: string, nextRotation: TileRotation) => void", description: "azulejo_prop_onRotateTile", required: false },
+      { name: "onPaletteChange", type: "(paletteId: AzulejoPaletteId) => void", description: "azulejo_prop_onPaletteChange", required: false },
+    ],
+    isPreviewImage: false,
+  },
+  {
+    id: "vhs-pack",
+    title: "vhs_pack_title",
+    description: "vhs_pack_desc",
+    demo: VhsPackPreviewDemo,
+    demoFullPage: VhsPackFullPageDemo,
+    noPadding: true,
+    includeClassMerger: true,
+    dependencies: "three @types/three lucide-react",
+    credit: `[vhs-productions](https://github.com/dmitrykurash/vhs-productions) by [Dmitry Kurash](https://github.com/dmitrykurash)
+
+MIT License
+Copyright (c) 2026 Dmitry Kurash
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Attribution found in [vhs-productions](https://github.com/dmitrykurash/vhs-productions):
+
+# Credits
+
+Created by Dmitry Kurash: [@dmitrykurash on X](https://x.com/dmitrykurash). The editor runs at [vhs.productions](https://www.vhs.productions).
+
+The code of this repository is under the [MIT licence](LICENSE).
+
+## What the code builds on
+
+| What | Used for | Licence |
+|---|---|---|
+| [Remotion](https://www.remotion.dev) (remotion, @remotion/player, @remotion/renderer) | The browser filters are Remotion components and play in its Player; the media step uses the ffmpeg that comes with its renderer | Remotion's own licence: free for individuals and small teams, a company licence above that. Read [its terms](https://www.remotion.dev/docs/license) before commercial use. |
+| [Mediabunny](https://mediabunny.dev) | Reading and writing video files in the browser, for Export | MPL-2.0 |
+| [React](https://react.dev) | The editor | MIT |
+| [esbuild](https://esbuild.github.io) | The build | MIT |
+| [happy-dom](https://github.com/capricorn86/happy-dom) | The page checks | MIT |
+| [TypeScript](https://www.typescriptlang.org) | Type checking | Apache-2.0 |
+| DM Mono and DM Sans (Colophon Foundry for Google), from the @fontsource packages | The editor's two typefaces | SIL Open Font License 1.1 |
+
+None of these is copied into the repository: npm install fetches them.
+
+## Pieces of arithmetic taken from published work
+
+- The float hashes h11, h21, h22 in engine/crt/gl/shaders.ts and engine/machina/gl/shaders.ts are Dave Hoskins' "Hash without Sine" (MIT).
+- The integer hash lowbias32 in engine/machina/gl/pickup.ts and engine/machina/video/scan.ts is Chris Wellons' (public domain).
+
+## Pictures and footage
+
+The sample clips, frames and photographs in public/ were generated with AI tools for the short films these filters were first made for, and are here so that every filter can be tried at once. The photographs of rooms with screens in them (public/machina/places/) were made with Krea (Nano Banana Pro).
+
+## Not here
+
+The typefaces of the original films and of the hosted site are commercial and are not in this repository, in any form. The films themselves (their artwork, edits, music and voice) are not here either.
+
+
+[Hexagon Cubic Shader | WebGL](https://codepen.io/pjkarlik/pen/yyYWRzE) by [byt3_m3chanic](https://codepen.io/pjkarlik)
+
+Copyright (c) 2026 by byt3_m3chanic (https://codepen.io/pjkarlik/pen/yyYWRzE)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+[CRT-like effect with VFX-JS](https://codepen.io/fand/pen/YPXBwVd) by [Amagi](https://codepen.io/fand)
+
+Copyright (c) 2026 by Amagi (https://codepen.io/fand/pen/YPXBwVd)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+[Glitchify Image v4](https://codepen.io/luis-lessrain/pen/ogNKBmx) by [Luis Alberto Martinez Riancho](https://codepen.io/luis-lessrain)
+
+Copyright (c) 2026 by Luis Alberto Martinez Riancho (https://codepen.io/luis-lessrain/pen/ogNKBmx)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+[powerglitch](https://github.com/7PH/powerglitch) by [Benjamin Raymond](https://github.com/7PH)
+
+MIT License
+Copyright (c) 2022 Benjamin Raymond (https://github.com/7PH/powerglitch)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+[feTurbulence, feColorMatrix, feDisplacementMap](https://codepen.io/yoksel/pen/yqZYbK) by [yoksel](https://codepen.io/yoksel)
+
+Copyright (c) 2026 by yoksel (https://codepen.io/yoksel/pen/yqZYbK)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.`,
+    usage: `import VhsPack from "@/app/the-actual-components/vhs-pack/VhsPack";
+
+export default function VhsPackDemo() {
+  return (
+    <VhsPack
+      src="/assets/aistudio/landscape.jpg"
+      alt="Analog broadcast tape shader feed"
+      fit="cover"
+      enabledEffects={{
+        vhsMagneticTape: true,
+        vhsTrackingSync: true,
+        crtScanlines: true,
+        crtTubeOptics: true,
+      }}
+      values={{
+        crtTubeOptics: { curvature: 0.16, vignette: 0.2 },
+      }}
+    />
+  );
+}
+`,
+    code: `"use client";
+
+import React from "react";
+import type { VhsEffectKey, VhsEnabledMap } from "./vhsPackUtils";
+
+// Multi-pass WebGL 12-shader VHS, CRT, Rutt-Etra, Vidicon, Oil Foil, Hex Prism & Glitch processor.
+// Full implementation:
+// - src/app/the-actual-components/vhs-pack/VhsPack.tsx
+// - src/app/the-actual-components/vhs-pack/vhsPackShaders.ts
+// - src/app/the-actual-components/vhs-pack/vhsPackUtils.ts
+export interface VhsPackProps {
+  src?: string;
+  alt?: string;
+  fit?: "cover" | "contain";
+  enabledEffects?: Partial<VhsEnabledMap>;
+  values?: Partial<Record<VhsEffectKey, Record<string, number | string>>>;
+  frozen?: boolean;
+  manualTime?: number;
+  useCalibrationFallback?: boolean;
+  pauseWhenReducedMotion?: boolean;
+  aspectRatio?: string;
+  borderRadius?: string;
+  borderColor?: string;
+  backgroundColor?: string;
+  onDropImageFile?: (file: File) => void;
+  onUnsupported?: () => void;
+  className?: string;
+  style?: React.CSSProperties;
+}
+`,
+    props: [
+      { name: "src", type: "string", defaultValue: '"/assets/aistudio/landscape.jpg"', description: "vhs_pack_prop_src", required: false },
+      { name: "alt", type: "string", defaultValue: '"VHS Pack analog broadcast post-processing stage"', description: "vhs_pack_prop_alt", required: false },
+      { name: "fit", type: '"cover" | "contain"', defaultValue: '"cover"', description: "vhs_pack_prop_fit", required: false },
+      { name: "enabledEffects", type: "Partial<VhsEnabledMap>", defaultValue: "{ vhsMagneticTape: true, vhsTrackingSync: true, crtScanlines: true }", description: "vhs_pack_prop_enabledEffects", required: false },
+      { name: "values", type: "Partial<Record<VhsEffectKey, Record<string, number | string>>>", description: "vhs_pack_prop_values", required: false },
+      { name: "frozen", type: "boolean", defaultValue: "false", description: "vhs_pack_prop_frozen", required: false },
+      { name: "manualTime", type: "number", defaultValue: "2.4", description: "vhs_pack_prop_manualTime", required: false },
+      { name: "useCalibrationFallback", type: "boolean", defaultValue: "false", description: "vhs_pack_prop_useCalibrationFallback", required: false },
+      { name: "pauseWhenReducedMotion", type: "boolean", defaultValue: "true", description: "vhs_pack_prop_pauseWhenReducedMotion", required: false },
+      { name: "aspectRatio", type: "string", defaultValue: '"16 / 10"', description: "vhs_pack_prop_aspectRatio", required: false },
+      { name: "borderRadius", type: "string", defaultValue: '"14px"', description: "vhs_pack_prop_borderRadius", required: false },
+      { name: "borderColor", type: "string", description: "vhs_pack_prop_borderColor", required: false },
+      { name: "backgroundColor", type: "string", defaultValue: '"#070707"', description: "vhs_pack_prop_backgroundColor", required: false },
+      { name: "onDropImageFile", type: "(file: File) => void", description: "vhs_pack_prop_onDropImageFile", required: false },
+      { name: "onUnsupported", type: "() => void", description: "vhs_pack_prop_onUnsupported", required: false },
+    ],
+    isPreviewImage: false,
   },
 ];

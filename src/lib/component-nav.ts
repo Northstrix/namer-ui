@@ -1,0 +1,65 @@
+import type { TranslationKey } from "./translations";
+
+export interface ComponentNavEntry {
+  id: string;
+  title: TranslationKey;
+  description: TranslationKey;
+}
+
+export const componentNavItems: ComponentNavEntry[] = [
+  { id: "chronicle-button", title: "chronicle_button_title", description: "chronicle_button_desc" },
+  { id: "refined-chronicle-button", title: "refined_chronicle_button_title", description: "refined_chronicle_button_desc" },
+  { id: "circular-testimonials", title: "circular_testimonials_title", description: "circular_testimonials_desc" },
+  { id: "slider-hero-section", title: "slider_hero_title", description: "slider_hero_desc" },
+  { id: "radio-button", title: "radio_button_title", description: "radio_button_desc" },
+  { id: "bauhaus-file-card", title: "bauhaus_card_title", description: "bauhaus_card_desc" },
+  { id: "spiral", title: "spiral_title", description: "spiral_desc" },
+  { id: "halomot-button", title: "halomot_button_title", description: "halomot_button_desc" },
+  { id: "project-showcase", title: "project_showcase_title", description: "project_showcase_desc" },
+  { id: "truncating-navbar", title: "truncating_navbar_title", description: "truncating_navbar_desc" },
+  { id: "floating-label-input", title: "floating_label_input_title", description: "floating_label_input_desc" },
+  { id: "inflected-card", title: "inflected_card_title", description: "inflected_card_desc" },
+  { id: "splashed-push-notifications", title: "splashed_push_notifications_title", description: "splashed_push_notifications_desc" },
+  { id: "fishy-button", title: "fishy_button_title", description: "fishy_button_desc" },
+  { id: "fishy-file-drop", title: "fishy_file_drop_title", description: "fishy_file_drop_desc" },
+  { id: "wonderland-card", title: "wonderland_card_title", description: "wonderland_card_desc" },
+  { id: "bento-grid", title: "bento_grid_title", description: "bento_grid_desc" },
+  { id: "shamayim-toggle-switch", title: "shamayim_toggle_switch_title", description: "shamayim_toggle_switch_desc" },
+  { id: "magic-text", title: "magic_text_title", description: "magic_text_desc" },
+  { id: "metamorphic-loader", title: "metamorphic_loader_title", description: "metamorphic_loader_desc" },
+  { id: "multi-colored-text", title: "multi_colored_text_title", description: "multi_colored_text_desc" },
+  { id: "position-aware-button", title: "position_aware_button_title", description: "position_aware_button_desc" },
+  { id: "bauble-toggle", title: "bauble_toggle_title", description: "bauble_toggle_desc" },
+  { id: "login-form", title: "login_form_title", description: "login_form_desc" },
+  { id: "animated-testimonials", title: "animated_testimonials_title", description: "animated_testimonials_desc" },
+  { id: "text-swap", title: "text_swap_title", description: "text_swap_desc" },
+  { id: "custom-checkbox", title: "custom_checkbox_title", description: "custom_checkbox_desc" },
+  { id: "satellite-toast", title: "satellite_toast_title", description: "satellite_toast_desc" },
+  { id: "calendar", title: "calendar_title", description: "calendar_desc" },
+  { id: "submit-card", title: "submit_card_title", description: "submit_card_desc" },
+  { id: "halloween-submit-card", title: "halloween_submit_card_title", description: "halloween_submit_card_desc" },
+  { id: "custom-slider", title: "custom_slider_title", description: "custom_slider_desc" },
+  { id: "color-card", title: "color_card_title", description: "color_card_desc" },
+  { id: "holographic-card", title: "holographic_card_title", description: "holographic_card_desc" },
+  { id: "color-picker", title: "color_picker_title", description: "color_picker_desc" },
+  { id: "word-card", title: "word_card_title", description: "word_card_desc" },
+  { id: "shimmer-accordion", title: "shimmer_accordion_title", description: "shimmer_accordion_desc" },
+  { id: "fancy-slider", title: "fancy_slider_title", description: "fancy_slider_desc" },
+  { id: "dynamic-nodes", title: "dynamic_nodes_title", description: "dynamic_nodes_desc" },
+  { id: "shifting-text", title: "shifting_text_title", description: "shifting_text_desc" },
+  { id: "mossy-3d-text", title: "mossy_3d_text_title", description: "mossy_3d_text_desc" },
+  { id: "pixel-canvas", title: "pixel_canvas_title", description: "pixel_canvas_desc" },
+  { id: "glitch-crt-image", title: "glitch_crt_title", description: "glitch_crt_desc" },
+  { id: "boolean-mosaic", title: "boolean_mosaic_title", description: "boolean_mosaic_desc" },
+  { id: "kinetic-fan-loop", title: "kinetic_fan_title", description: "kinetic_fan_desc" },
+  { id: "split-flap-board", title: "split_flap_title", description: "split_flap_desc" },
+  { id: "bezier-easing-editor", title: "bezier_easing_title", description: "bezier_easing_desc" },
+  { id: "custom-switch", title: "custom_switch_title", description: "custom_switch_desc" },
+  { id: "badge-html", title: "badge_html_title", description: "badge_html_desc" },
+  { id: "studded-torus-knot", title: "studded_torus_title", description: "studded_torus_desc" },
+  { id: "turbulence-displacement", title: "turbulence_title", description: "turbulence_desc" },
+  { id: "azulejo-view-mosaic", title: "azulejo_view_mosaic_title", description: "azulejo_view_mosaic_desc" },
+  { id: "vhs-pack", title: "vhs_pack_title", description: "vhs_pack_desc" },
+];
+
+export const COMPONENT_COUNT = componentNavItems.length;

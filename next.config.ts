@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  output: 'standalone',
   // No global SSR disable option. To enforce CSR on pages/components, use 'use client' directive.
   // See: https://nextjs.org/docs/messages/invalid-next-config
 
@@ -10,6 +11,11 @@ const nextConfig: NextConfig = {
 
   eslint: {
     ignoreDuringBuilds: true,
+  },
+
+  experimental: {
+    cpus: 1,
+    webpackMemoryOptimizations: true,
   },
 
   images: {
@@ -39,11 +45,6 @@ const nextConfig: NextConfig = {
         pathname: '/**',
       },
     ],
-  },
-
-  webpack(config) {
-    // No additional raw-loader config required.
-    return config;
   },
 
   async rewrites() {

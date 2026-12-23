@@ -108,7 +108,7 @@ export function ComponentPreview({
       {/* Tab content */}
       <div>
         {activeTab === 'preview' && (
-          <Card className={cn("border-dashed overflow-hidden", noPadding && "p-0")}>
+          <Card className={cn("overflow-hidden rounded-xl bg-surface-recessed border-[var(--border-subtle)] shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]", noPadding && "p-0")}>
             <CardContent 
               className={cn(
                 "flex items-center justify-center min-h-[300px]",

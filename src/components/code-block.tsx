@@ -90,25 +90,27 @@ export const CodeBlock = ({ filename, code, highlightLines = [], tabs = [] }: Co
   const codeTagProps = { style: { fontFamily: "monospace" } };
 
   return (
-    <div className="relative w-full rounded-lg bg-[#0a0a0a] border border-border font-mono text-sm">
-      <div className="flex justify-between items-center px-4 py-2 border-b border-border">
+    <div className="relative w-full overflow-hidden rounded-xl bg-surface-recessed border border-[var(--border-subtle)] shadow-[inset_0_1px_0_rgba(255,255,255,0.03)] font-mono text-sm">
+      <div className="flex justify-between items-center px-4 py-2.5 bg-surface-elevated border-b border-[var(--border-subtle)]">
         <span className="text-xs text-muted-foreground">{activeFilename}</span>
         <button
+          type="button"
           onClick={handleCopy}
-          className="text-muted-foreground hover:text-foreground transition-colors"
+          className="rounded p-1 text-muted-foreground hover:text-foreground hover:bg-surface-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-label="Copy code to clipboard"
         >
           {copied ? <Check size={16} /> : <Clipboard size={16} />}
         </button>
       </div>
       {tabsExist && (
-        <div className="flex border-b border-border">
+        <div className="flex border-b border-[var(--border-subtle)] bg-surface-panel">
           {tabs.map((tab, index) => (
             <button
+              type="button"
               key={index}
               onClick={() => setActiveTab(index)}
-              className={`px-4 py-2 text-xs transition-colors font-sans ${
-                activeTab === index ? "text-white bg-muted" : "text-zinc-400 hover:text-zinc-200"
+              className={`px-4 py-2 text-xs transition-colors font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                activeTab === index ? "text-foreground bg-surface-elevated" : "text-muted-foreground hover:text-foreground"
               }`}
             >
               {tab.name}
@@ -119,6 +121,7 @@ export const CodeBlock = ({ filename, code, highlightLines = [], tabs = [] }: Co
       <SyntaxHighlighter
         language={activeLanguage}
         style={vscDarkPlus}
+        className="scrollbar-recessed"
         customStyle={customStyle}
         codeTagProps={codeTagProps}
         wrapLines={true}

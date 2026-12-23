@@ -3,9 +3,9 @@ import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { componentsMetadata } from "@/lib/component-meta";
+import { componentNavItems } from "@/lib/component-nav";
 import { useApp, useTranslation } from "@/context/app-context";
-import { NotepadText, Search, Command } from "lucide-react";
+import { NotepadText, Search, Command, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/button/button";
 import FloatingCollapsedIcon from "./floating-collapsed-icon";
 import SearchModal from "./search-modal";
@@ -75,7 +75,7 @@ const AppSidebar = () => {
   const isRTL = useIsRTL();
 
   // Sort components alphabetically by translated name
-  const sortedComponentsMetadata = [...componentsMetadata]
+  const sortedComponentsMetadata = [...componentNavItems]
     .map((c) => ({ id: c.id, name: t(c.title) }))
     .sort((a, b) => a.name.localeCompare(b.name, lang));
 
@@ -87,11 +87,11 @@ const AppSidebar = () => {
     },
   ];
 
-  const appNameColor = "#ffffff";
-  const textColor = "#a2a2a9";
+  const appNameColor = "hsl(var(--foreground))";
+  const textColor = "hsl(var(--muted-foreground))";
   const activeTextColor = "hsl(var(--accent))";
-  const hoverBackgroundColor = "hsl(var(--muted))";
-  const activeBackgroundColor = "hsla(var(--accent) / 0.1)";
+  const hoverBackgroundColor = "var(--surface-hover)";
+  const activeBackgroundColor = "hsla(var(--accent) / 0.12)";
   const itemBorderRadius = "0.5rem";
 
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
@@ -106,11 +106,9 @@ const AppSidebar = () => {
 
   useEffect(() => {
     const basePath = pathname.split("?")[0];
-    const pathParts = basePath.split("/");
+    const pathParts = basePath.split("/").filter(Boolean);
     const componentId =
-      pathParts.length > 2 && pathParts[10] === "components"
-        ? pathParts[11]
-        : "";
+      pathParts[0] === "components" && pathParts[1] ? pathParts[1] : "";
     if (componentId !== activeComponentId) {
       setActiveComponentId(componentId);
     }
@@ -168,9 +166,9 @@ const AppSidebar = () => {
         animate={isSidebarOpen ? "expanded" : "collapsed"}
         variants={sidebarVariants}
         onAnimationComplete={onSidebarAnimationComplete}
-        className={`flex flex-col flex-shrink-0 relative bg-background ${
+        className={`flex flex-col flex-shrink-0 relative bg-surface-sidebar ${
           isRTL ? "border-l" : "border-r"
-        } border-border h-screen`}
+        } border-[var(--border-subtle)] h-screen`}
       >
         <motion.div
           initial={false}
@@ -179,55 +177,57 @@ const AppSidebar = () => {
           onAnimationComplete={onContentAnimationComplete}
           className="flex flex-col h-full"
         >
-          {/* Header */}
-          <div className="flex items-center px-4 justify-between h-[60px] flex-shrink-0">
-            <Link href={getLinkWithLang("/")} className="flex items-center gap-2">
-              <img src="/logo.png" alt="App Logo" className="w-6 h-6" />
-              <span
-                className="font-bold text-base"
-                style={{ color: appNameColor, transform: "translateY(1px)" }}
+          {/* Header & Search Dock */}
+          <div className="bg-surface-sidebar flex-shrink-0">
+            <div className="flex items-center px-4 justify-between h-[60px]">
+              <Link href={getLinkWithLang("/")} className="flex items-center gap-2.5 group">
+                <img src="/logo.png" alt="App Logo" className="w-6 h-6" />
+                <span
+                  className="font-bold text-base tracking-tight transition-colors group-hover:text-accent"
+                  style={{ color: appNameColor, transform: "translateY(1px)" }}
+                >
+                  {t("namer_ui")}
+                </span>
+              </Link>
+              <motion.button
+                onClick={handleFold}
+                className="rounded-md p-1 text-muted-foreground hover:text-foreground hover:bg-surface-hover transition-colors duration-200"
+                aria-label="Collapse sidebar"
               >
-                {t("namer_ui")}
-              </span>
-            </Link>
-            <motion.button
-              onClick={handleFold}
-              className="text-muted-foreground hover:text-foreground transition-colors duration-300 ease-in-out"
-              aria-label="Collapse sidebar"
-            >
-              <FoldIcon isRTL={isRTL} size={24} />
-            </motion.button>
+                <FoldIcon isRTL={isRTL} size={22} />
+              </motion.button>
+            </div>
+
+            {/* Search Button */}
+            <div className="px-4 pb-4">
+              <Button
+                variant="outline"
+                className="w-full justify-between text-xs text-muted-foreground h-9 px-3 bg-surface-base border-[var(--border-subtle)] hover:bg-surface-card hover:border-[var(--border-elevated)] hover:text-foreground"
+                onClick={() => setIsSearchOpen(true)}
+              >
+                <div className="flex items-center gap-2">
+                  <Search size={14} />
+                  <span>{t("search_placeholder_text")}</span>
+                </div>
+                <div className="flex items-center gap-1 rounded bg-surface-elevated border border-[var(--border-subtle)] px-1.5 py-0.5 text-[11px]">
+                  <Command size={11} />
+                  <span>K</span>
+                </div>
+              </Button>
+            </div>
           </div>
 
-          {/* Search Button */}
-          <div className="px-4 mb-4">
-            <Button
-              variant="outline"
-              className="w-full justify-between text-xs text-muted-foreground h-9 px-3"
-              onClick={() => setIsSearchOpen(true)}
-            >
-              <div className="flex items-center gap-2">
-                <Search size={14} />
-                <span>{t("search_placeholder_text")}</span>
-              </div>
-              <div className="flex items-center gap-1">
-                <Command size={12} />
-                <span>K</span>
-              </div>
-            </Button>
-          </div>
-
-          {/* Sections */}
+          {/* Scrollable Recessed Navigation Well */}
           <div
-            className="flex-grow overflow-y-auto overflow-x-hidden"
-            style={{ borderTop: "1px solid hsl(var(--border))" }}
+            className="flex-grow overflow-y-auto overflow-x-hidden scrollbar-recessed bg-surface-recessed"
+            style={{ borderTop: "1px solid var(--border-hairline)" }}
           >
             <div>
               {sections.map((section, sectionIndex) => (
                 <div key={sectionIndex} className="mb-[16px]">
                   <div
-                    className="border-border px-[10px] flex-shrink-0"
-                    style={{ paddingTop: "16px" }}
+                    className="px-[10px] flex-shrink-0"
+                    style={{ paddingTop: "14px" }}
                   >
                     <div
                       className="flex items-center justify-start cursor-pointer"
@@ -238,14 +238,14 @@ const AppSidebar = () => {
                         height: 36,
                         borderRadius: "var(--radius)",
                         background: compHovered
-                          ? "hsl(var(--accent))"
+                          ? "var(--surface-hover)"
                           : "transparent",
-                        transition: "background 0.3s ease-in-out",
+                        transition: "background 0.25s ease-in-out",
                         paddingLeft: 12,
                         paddingRight: 12,
                       }}
                     >
-                      <h2 className="text-base block font-semibold">
+                      <h2 className="text-sm uppercase tracking-wider text-foreground/90 block font-semibold">
                         <Link
                           href={getLinkWithLang("/components")}
                           className="flex items-center gap-2 hover:text-white"
@@ -255,7 +255,7 @@ const AppSidebar = () => {
                               isRTL ? "transform scale-x-[-1]" : ""
                             }
                           >
-                            <NotepadText size={18} />
+                            <NotepadText size={16} />
                           </div>
                           {section.title}
                         </Link>
@@ -263,51 +263,60 @@ const AppSidebar = () => {
                     </div>
                   </div>
 
-                  <ul className="space-y-1 px-4 mt-4">
-                    {section.components.map((component) => (
-                      <li key={component.id}>
-                        <Link
-                          href={getLinkWithLang(`/components/${component.id}`)}
-                          onClick={() =>
-                            console.log(
-                              `${component.id}:list-item:clicked:${lang}`
-                            )
-                          }
-                          onMouseEnter={() =>
-                            setHoveredComponent(component.id)
-                          }
-                          onMouseLeave={() => setHoveredComponent(null)}
-                          className="w-full text-left px-3 transition-colors duration-300 ease-in-out flex items-center text-sm h-[38px]"
-                          style={{
-                            color:
-                              activeComponentId === component.id
+                  <ul className="space-y-1 px-4 mt-3">
+                    {section.components.map((component) => {
+                      const isActive = activeComponentId === component.id;
+                      const isHovered = hoveredComponent === component.id;
+                      return (
+                        <li key={component.id}>
+                          <Link
+                            href={getLinkWithLang(`/components/${component.id}`)}
+                            onMouseEnter={() =>
+                              setHoveredComponent(component.id)
+                            }
+                            onMouseLeave={() => setHoveredComponent(null)}
+                            className="w-full text-left px-3 transition-colors duration-200 ease-in-out flex items-center text-sm h-[36px] border"
+                            style={{
+                              color: isActive
                                 ? activeTextColor
-                                : hoveredComponent === component.id
+                                : isHovered
                                 ? appNameColor
                                 : textColor,
-                            backgroundColor:
-                              activeComponentId === component.id
+                              backgroundColor: isActive
                                 ? activeBackgroundColor
-                                : hoveredComponent === component.id
-                                ? hoverBackgroundColor
+                                : isHovered
+                                ? "var(--surface-card)"
                                 : "transparent",
-                            borderRadius: itemBorderRadius,
-                          }}
-                        >
-                          {component.name}
-                        </Link>
-                      </li>
-                    ))}
+                              borderColor: isActive
+                                ? "hsla(var(--accent) / 0.28)"
+                                : isHovered
+                                ? "var(--border-subtle)"
+                                : "transparent",
+                              borderRadius: itemBorderRadius,
+                            }}
+                          >
+                            {component.name}
+                          </Link>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Language icon at bottom */}
-          <div className="p-4 border-t border-border flex-shrink-0">
+          {/* Obsidian Bottom Attribution + Language Dock */}
+          <div className="p-4 bg-surface-trench border-t border-[var(--border-hairline)] flex-shrink-0 space-y-2">
+            <Link
+              href={getLinkWithLang("/attribution")}
+              className="flex items-center gap-2.5 w-full h-[36px] px-3 text-sm text-muted-foreground hover:text-foreground hover:bg-surface-card rounded-lg border border-transparent hover:border-[var(--border-subtle)] transition-colors duration-200"
+            >
+              <ShieldCheck size={17} />
+              <span>{t("attribution")}</span>
+            </Link>
             <div
-              className="flex items-center justify-start cursor-pointer"
+              className="flex items-center justify-start cursor-pointer border border-transparent hover:border-[var(--border-subtle)]"
               onMouseEnter={() => setLangHovered(true)}
               onMouseLeave={() => setLangHovered(false)}
               onClick={() => languageSelectorRef.current?.open()}
@@ -316,9 +325,9 @@ const AppSidebar = () => {
                 height: 38,
                 borderRadius: "var(--radius)",
                 background: langHovered
-                  ? "hsl(var(--accent))"
+                  ? "var(--surface-card)"
                   : "transparent",
-                transition: "background 0.3s ease-in-out",
+                transition: "background 0.25s ease-in-out, border-color 0.25s ease-in-out",
                 paddingLeft: 12,
                 paddingRight: 12,
               }}

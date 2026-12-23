@@ -20,8 +20,11 @@ import "@ncdai/react-wheel-picker/style.css";
 import ChronicleButton from "@/app/the-actual-components/refined-chronicle-button/RefinedChronicleButton";
 import { AnimatePresence, motion } from "framer-motion";
 import { useApp } from "@/context/app-context";
-import LanguageIcon from "@/components/language-icon";
-import { componentsMetadata } from "@/lib/component-meta";
+import {
+  AnimatedLanguagesIcon,
+  AnimatedGithubIcon,
+} from "@/components/animated-icons";
+import { componentNavItems } from "@/lib/component-nav";
 import { dictionaries } from "@/lib/translations";
 import useIsRTL from "@/hooks/useIsRTL";
 
@@ -73,8 +76,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             background: var(--btn-bg);
             color: var(--btn-color);
             border: 1px solid var(--btn-outline);
-            transition: background 0.3s ease, color 0.3s ease,
-              border-color 0.3s ease;
+            transition: background 0.25s ease, color 0.25s ease,
+              border-color 0.25s ease;
             border-radius: 6px;
             display: inline-flex;
             align-items: center;
@@ -88,6 +91,10 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             background: var(--btn-hover-bg);
             color: var(--btn-hover-color);
             border-color: var(--btn-hover-outline);
+          }
+          .custom-button:focus-visible {
+            outline: 2px solid hsl(var(--ring));
+            outline-offset: 2px;
           }
         `}</style>
       </button>
@@ -123,22 +130,27 @@ function WheelPicker({
   ...props
 }: React.ComponentProps<typeof WheelPickerPrimitive.WheelPicker>) {
   return (
-    <WheelPickerPrimitive.WheelPicker
-      classNames={{
-        optionItem: "text-muted-foreground",
-        highlightWrapper:
-          "bg-[var(--language-selector-center-line-bg,#39bdff)] text-[hsl(var(--accent-foreground))]",
-        ...classNames,
-      }}
-      {...props}
-    />
+    <WheelPickerPrimitive.WheelPickerWrapper className="w-full">
+      <WheelPickerPrimitive.WheelPicker
+        optionItemHeight={38}
+        visibleCount={12}
+        classNames={{
+          optionItem: "text-muted-foreground text-sm",
+          highlightWrapper:
+            "bg-[#232323] text-foreground rounded-md border border-[var(--border-subtle)]",
+          highlightItem: "text-foreground font-medium text-sm",
+          ...classNames,
+        }}
+        {...props}
+      />
+    </WheelPickerPrimitive.WheelPickerWrapper>
   );
 }
 
 /* ============================================================ Embedded Language Selector ============================================================ */
-const ANIMATION_DURATION = 0.3;
+const ANIMATION_DURATION = 0.25;
 interface EmbeddedLanguageSelectorProps {
-  anchorRef: React.RefObject<HTMLDivElement>;
+  anchorRef: React.RefObject<HTMLButtonElement | HTMLDivElement | null>;
   onClose?: () => void;
   visible: boolean;
   onVisibilityChange: (visible: boolean) => void;
@@ -152,6 +164,7 @@ const EmbeddedLanguageSelector = forwardRef<
 ) {
   const { lang, setLang } = useApp();
   const [tempSelectedValue, setTempSelectedValue] = useState(lang);
+  const popoverRef = useRef<HTMLDivElement>(null);
 
   useImperativeHandle(ref, () => ({
     open: () => onVisibilityChange(true),
@@ -163,19 +176,33 @@ const EmbeddedLanguageSelector = forwardRef<
     setTempSelectedValue(lang);
   }, [lang]);
 
-  const [position, setPosition] = useState({ top: 0, left: 0 });
   useEffect(() => {
-    if (visible && anchorRef.current) {
-      const iconRect = anchorRef.current.getBoundingClientRect();
-      const offsetParent = anchorRef.current.offsetParent as HTMLElement | null;
-      if (!offsetParent) return;
-      const parentRect = offsetParent.getBoundingClientRect();
-      const iconCenterY = iconRect.top + iconRect.height / 2;
-      const topPos = iconCenterY - parentRect.top + 40;
-      const leftPos =
-        iconRect.left - parentRect.left + iconRect.width / 2 - 120;
-      setPosition({ top: topPos, left: leftPos });
-    }
+    if (!visible) return;
+    const handleOutside = (e: MouseEvent) => {
+      const target = e.target as Node | null;
+      if (
+        popoverRef.current &&
+        !popoverRef.current.contains(target) &&
+        anchorRef.current &&
+        !anchorRef.current.contains(target)
+      ) {
+        onVisibilityChange(false);
+      }
+    };
+    window.addEventListener("mousedown", handleOutside);
+    return () => window.removeEventListener("mousedown", handleOutside);
+  }, [visible, anchorRef, onVisibilityChange]);
+
+  const [horizontalShift, setHorizontalShift] = useState(0);
+  useEffect(() => {
+    if (!visible || !anchorRef.current) return;
+    const iconRect = anchorRef.current.getBoundingClientRect();
+    const panelWidth = 240;
+    const center = iconRect.left + iconRect.width / 2;
+    const minCenter = panelWidth / 2 + 12;
+    const maxCenter = window.innerWidth - panelWidth / 2 - 12;
+    const clampedCenter = Math.max(minCenter, Math.min(maxCenter, center));
+    setHorizontalShift(clampedCenter - center);
   }, [visible, anchorRef]);
 
   const handleValueChange = useCallback((value: string) => {
@@ -200,31 +227,32 @@ const EmbeddedLanguageSelector = forwardRef<
     <AnimatePresence>
       {visible && (
         <motion.div
+          ref={popoverRef}
           key="embedded-lang-selector"
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.95 }}
-          transition={{ duration: ANIMATION_DURATION, ease: "easeInOut" }}
+          data-testid="navbar-language-popover"
+          initial={{ opacity: 0, scale: 0.96, y: -4 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.96, y: -4 }}
+          transition={{ duration: ANIMATION_DURATION, ease: "easeOut" }}
           tabIndex={-1}
           onClick={(e) => e.stopPropagation()}
-          className="absolute rounded-lg shadow-xl p-4 md:p-6 min-w-[240px] max-w-[90vw] border flex flex-col items-center outline-none"
+          className="absolute rounded-xl shadow-2xl p-4 w-[240px] max-w-[90vw] border flex flex-col items-center outline-none"
           style={{
-            backgroundColor: `hsl(var(--background))`,
-            borderColor: `hsl(var(--border))`,
+            backgroundColor: "var(--surface-card)",
+            borderColor: "var(--border-elevated)",
             boxShadow:
-              "0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0,0,0,0.1)",
-            top: position.top,
-            left: position.left,
+              "0 20px 36px -8px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255,255,255,0.05)",
+            top: "calc(100% + 12px)",
+            left: `calc(50% + ${horizontalShift}px)`,
             transform: "translateX(-50%)",
             zIndex: 250,
           }}
         >
           <div
-            className="w-full rounded-md mb-4 md:mb-7 overflow-hidden flex justify-center"
+            className="w-full rounded-md mb-4 overflow-hidden flex justify-center"
             style={{
-              backgroundColor:
-                "var(--language-selector-list-bg, hsl(var(--card), 0.95))",
-              border: `1px solid hsl(var(--border))`,
+              backgroundColor: "var(--language-selector-list-bg, #0a0a0a)",
+              border: "1px solid var(--border-subtle)",
             }}
           >
             <WheelPicker
@@ -292,15 +320,17 @@ export interface TruncatingNavbarProps {
   keyAreaPadding?: string;
   keyAreaRadius?: string;
   navbarHoverOutline?: string;
+  baseMaxWidth?: string;
+  scrolledMaxWidth?: string;
 }
 export default function TruncatingNavbar({
   icon,
   appName,
   routes,
   homeRoute = "/",
-  scrolledBg = "#151419",
-  outlineColor = "#33313d",
-  mobileBg = "#111014",
+  scrolledBg = "var(--surface-base)",
+  outlineColor = "hsl(var(--border))",
+  mobileBg = "var(--surface-recessed)",
   shortcutKey = "K",
   onShortcut,
   fontSize = "0.875rem",
@@ -310,24 +340,26 @@ export default function TruncatingNavbar({
   scrollContainerRef,
   onSearchStateChange,
   // button defaults
-  buttonBg = "#151419",
-  buttonTextColor = "#aaa",
-  buttonOutline = "#33313d",
-  buttonHoverBg = "#24222b",
-  buttonHoverText = "#fff",
-  buttonHoverOutline = "#403d4d",
+  buttonBg = "var(--surface-base)",
+  buttonTextColor = "hsl(var(--muted-foreground))",
+  buttonOutline = "hsl(var(--border))",
+  buttonHoverBg = "var(--surface-hover)",
+  buttonHoverText = "hsl(var(--foreground))",
+  buttonHoverOutline = "var(--hovered-border)",
   buttonIconGap = 22,
   // key area
-  keyAreaBg = "#24222b",
-  keyAreaTextColor = "#aaa",
-  keyAreaOutline = "#33313d",
-  keyAreaHoverBg = "#17161c",
-  keyAreaHoverText = "#fff",
-  keyAreaHoverOutline = "#403d4d",
+  keyAreaBg = "var(--surface-elevated)",
+  keyAreaTextColor = "hsl(var(--muted-foreground))",
+  keyAreaOutline = "hsl(var(--border))",
+  keyAreaHoverBg = "var(--surface-recessed)",
+  keyAreaHoverText = "hsl(var(--foreground))",
+  keyAreaHoverOutline = "var(--hovered-border)",
   keyAreaPadding = "1px 6px",
   keyAreaRadius = "4px",
   // navbar
-  navbarHoverOutline = "#403d4d",
+  navbarHoverOutline = "var(--hovered-border)",
+  baseMaxWidth = "1200px",
+  scrolledMaxWidth = "960px",
 }: TruncatingNavbarProps) {
   // --- state ---
   const [isMobile, setIsMobile] = useState(false);
@@ -347,7 +379,7 @@ export default function TruncatingNavbar({
   const isRTL = useIsRTL();
 
   // language selector (desktop)
-  const languageIconRef = useRef<HTMLDivElement>(null);
+  const languageIconRef = useRef<HTMLButtonElement>(null);
   const languageSelectorRef = useRef<any>(null);
   const [langSelectorVisible, setLangSelectorVisible] = useState(false);
 
@@ -413,14 +445,14 @@ export default function TruncatingNavbar({
     const scrollY = scrollContainerRef?.current
       ? scrollContainerRef.current.scrollTop
       : window.scrollY;
-    if (scrollY <= 0 && isScrolled) setIsScrolled(false);
-    else if (scrollY > 8 && !isScrolled) setIsScrolled(true);
-  }, [isScrolled, scrollContainerRef]);
+    setIsScrolled(scrollY > 8);
+  }, [scrollContainerRef]);
   useEffect(() => {
     const target = scrollContainerRef?.current || window;
-    target.addEventListener("scroll", handleScroll);
+    handleScroll();
+    target.addEventListener("scroll", handleScroll, { passive: true });
     return () => target.removeEventListener("scroll", handleScroll);
-  }, [handleScroll]);
+  }, [handleScroll, scrollContainerRef]);
 
   useEffect(() => {
     if (searchOpen) {
@@ -450,18 +482,35 @@ export default function TruncatingNavbar({
   const searchModalHorizontalMargin =
     windowWidth < 768 ? "10px" : "24px";
 
+  const effectiveScrolledBg =
+    isScrolled && scrolledBg === "var(--surface-well)"
+      ? "rgba(16, 16, 16, 0.88)"
+      : scrolledBg;
+
+  const navBorderSideColor = isScrolled
+    ? navHovered
+      ? navbarHoverOutline
+      : "var(--border-elevated)"
+    : "transparent";
+
   const navStyle: React.CSSProperties = {
     background: isMobile
       ? isScrolled
-        ? scrolledBg
+        ? effectiveScrolledBg
         : mobileBg
       : isScrolled
-      ? scrolledBg
+      ? effectiveScrolledBg
       : "transparent",
-    border: `1px solid ${
-      isScrolled ? (navHovered ? navbarHoverOutline : outlineColor) : "transparent"
-    }`,
-    borderRadius: isScrolled ? "8px" : "0",
+    backdropFilter: isScrolled ? "blur(14px)" : undefined,
+    WebkitBackdropFilter: isScrolled ? "blur(14px)" : undefined,
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderTopColor: navBorderSideColor,
+    borderRightColor: navBorderSideColor,
+    borderLeftColor: navBorderSideColor,
+    borderBottomColor:
+      isMobile && !isScrolled ? "var(--border-hairline)" : navBorderSideColor,
+    borderRadius: isScrolled ? "10px" : "0",
     height: isMobile
       ? isScrolled
         ? "52px"
@@ -469,23 +518,27 @@ export default function TruncatingNavbar({
       : isScrolled
       ? "52px"
       : "64px",
-    top: isMobile ? (isScrolled ? "8px" : "0") : isScrolled ? "16px" : "0",
-    marginTop: isMobile ? (isScrolled ? "8px" : "0") : isScrolled ? "16px" : "0",
-    paddingLeft: isMobile ? (isScrolled ? "12px" : "0") : isScrolled ? "24px" : "0",
+    top: isMobile ? (isScrolled ? "8px" : "0") : isScrolled ? "14px" : "0",
+    marginTop: isMobile ? (isScrolled ? "8px" : "0") : isScrolled ? "14px" : "0",
+    marginInline: "auto",
+    paddingLeft: isMobile ? (isScrolled ? "14px" : "0") : isScrolled ? "22px" : "0",
     paddingRight: isMobile
-      ? (isScrolled ? "12px" : "0")
+      ? (isScrolled ? "14px" : "0")
       : isScrolled
-      ? "24px"
+      ? "22px"
       : "0",
-    boxShadow: isScrolled ? "0 2px 16px 0 rgba(0,0,0,0.08)" : "none",
+    boxShadow: isScrolled
+      ? "0 14px 34px -10px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,255,255,0.05)"
+      : "none",
     transition:
-      "background 0.3s ease,border-color 0.3s ease,color 0.3s ease,height 0.3s ease,margin 0.3s ease,padding 0.3s ease",
+      "max-width 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, border-color 0.24s ease, border-radius 0.24s ease, color 0.24s ease, height 0.24s ease, margin 0.24s ease, padding 0.24s ease, box-shadow 0.24s ease",
     zIndex,
     position: "sticky",
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
     width: "100%",
+    maxWidth: isMobile ? "100%" : isScrolled ? scrolledMaxWidth : baseMaxWidth,
     boxSizing: "border-box",
     minWidth: "0",
     left: "0",
@@ -496,8 +549,8 @@ export default function TruncatingNavbar({
   const [query, setQuery] = useState("");
   const filteredComponents = React.useMemo(() => {
     const lower = query.toLowerCase().trim();
-    if (!lower) return componentsMetadata;
-    return componentsMetadata.filter((comp) => {
+    if (!lower) return componentNavItems;
+    return componentNavItems.filter((comp) => {
       const titleEn = dictionaries.en[comp.title]?.toLowerCase() || "";
       const titleHe = dictionaries.he[comp.title]?.toLowerCase() || "";
       const titleEs = dictionaries.es[comp.title]?.toLowerCase() || "";
@@ -554,31 +607,47 @@ export default function TruncatingNavbar({
                 </a>
               ))}
             </div>
-            <div className="relative p-4 border-border flex-shrink-0">
-              <div
-                ref={languageIconRef}
-                className="flex items-center justify-center cursor-pointer"
-                onMouseEnter={() => setLangHovered(true)}
-                onMouseLeave={() => setLangHovered(false)}
-                onClick={toggleLangSelector}
-                style={{
-                  width: 40,
-                  height: 36,
-                  borderRadius: "6px",
-                  background: langHovered
-                    ? "hsl(var(--accent))"
-                    : "transparent",
-                  transition: "background 0.3s ease-in-out",
-                }}
+            <div className="flex items-center gap-1.5 flex-shrink-0 me-2">
+              <a
+                href="https://github.com/Northstrix/namer-ui"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub repository"
+                title="GitHub"
+                className="gh-icon-btn flex items-center justify-center rounded-md text-foreground/85 hover:text-foreground hover:bg-surface-hover transition-colors"
+                style={{ width: 38, height: 36 }}
               >
-                <LanguageIcon width={24} />
+                <AnimatedGithubIcon size={21} />
+              </a>
+              <div className="relative flex-shrink-0">
+                <button
+                  ref={languageIconRef}
+                  type="button"
+                  data-testid="navbar-language-trigger"
+                  aria-label="Select language"
+                  title="Select language"
+                  className="lang-icon-btn flex items-center justify-center cursor-pointer rounded-md text-foreground/90 hover:text-foreground transition-colors"
+                  onMouseEnter={() => setLangHovered(true)}
+                  onMouseLeave={() => setLangHovered(false)}
+                  onClick={toggleLangSelector}
+                  style={{
+                    width: 40,
+                    height: 36,
+                    background: langHovered
+                      ? "var(--surface-hover)"
+                      : "transparent",
+                    transition: "background 0.25s ease-in-out",
+                  }}
+                >
+                  <AnimatedLanguagesIcon size={21} />
+                </button>
+                <EmbeddedLanguageSelector
+                  ref={languageSelectorRef}
+                  anchorRef={languageIconRef}
+                  visible={langSelectorVisible}
+                  onVisibilityChange={setLangSelectorVisible}
+                />
               </div>
-              <EmbeddedLanguageSelector
-                ref={languageSelectorRef}
-                anchorRef={languageIconRef}
-                visible={langSelectorVisible}
-                onVisibilityChange={setLangSelectorVisible}
-              />
             </div>
             <Button
               bg={buttonBg}
@@ -651,11 +720,11 @@ export default function TruncatingNavbar({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -4 }}
             transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="mobile-nav-overlay absolute left-0 right-0 mx-auto rounded-lg shadow-xl border flex flex-col items-center"
+            className="mobile-nav-overlay absolute left-0 right-0 mx-auto rounded-xl shadow-2xl border flex flex-col items-center"
             style={{
-              backgroundColor: `hsl(var(--background))`,
-              borderColor: `hsl(var(--border))`,
-              boxShadow: "0 10px 15px -3px rgba(0,0,0,0.4), 0 4px 6px -2px rgba(0,0,0,0.1)",
+              backgroundColor: "var(--surface-card)",
+              borderColor: "var(--border-elevated)",
+              boxShadow: "0 20px 36px -8px rgba(0,0,0,0.72), inset 0 1px 0 rgba(255,255,255,0.05)",
               top: "100%",
               marginTop: "8px",
               width: maxWidth,
@@ -678,6 +747,15 @@ export default function TruncatingNavbar({
                     {item.name}
                   </a>
                 ))}
+                <a
+                  href="https://github.com/Northstrix/namer-ui"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mobile-nav-link gh-icon-btn inline-flex items-center gap-2"
+                >
+                  <AnimatedGithubIcon size={18} />
+                  <span>GitHub</span>
+                </a>
               </div>
 
               {/* Fake Search button, styled like ChronicleButton */}
@@ -788,12 +866,12 @@ export default function TruncatingNavbar({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -4 }}
             transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="absolute left-0 right-0 rounded-lg shadow-xl border flex flex-col"
+            className="absolute left-0 right-0 rounded-xl shadow-2xl border flex flex-col"
             style={{
-              backgroundColor: `hsl(var(--background))`,
-              borderColor: `hsl(var(--border))`,
+              backgroundColor: "var(--surface-card)",
+              borderColor: "var(--border-elevated)",
               boxShadow:
-                "0 10px 15px -3px rgba(0,0,0,0.4), 0 4px 6px -2px rgba(0,0,0,0.1)",
+                "0 22px 42px -10px rgba(0,0,0,0.78), inset 0 1px 0 rgba(255,255,255,0.05)",
               top: "100%",
               marginTop: "8px",
               marginLeft: searchModalHorizontalMargin,
@@ -834,7 +912,7 @@ export default function TruncatingNavbar({
               />
             </div>
             {/* Results */}
-            <div className="overflow-y-auto p-2 space-y-2" style={{ flexGrow: 1 }}>
+            <div className="scrollbar-recessed overflow-y-auto p-2 space-y-2" style={{ flexGrow: 1 }}>
               {filteredComponents.length > 0 ? (
                 filteredComponents.map((comp) => (
                   <div
@@ -872,14 +950,14 @@ export default function TruncatingNavbar({
           width: 100%;
           background: transparent;
           border-bottom: 1px solid transparent;
-          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+          transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .navbar-logo {
           display: flex;
           align-items: center;
           gap: 10px;
           text-decoration: none;
-          color: #fff;
+          color: hsl(var(--foreground));
           font-weight: 600;
           font-size: 1.2rem;
         }
@@ -887,26 +965,30 @@ export default function TruncatingNavbar({
           font-size: 1rem;
           font-weight: 600;
           letter-spacing: 0.02em;
-          color: #fff;
+          color: hsl(var(--foreground));
         }
         .nav-items {
           display: flex;
           flex: 1;
           justify-content: flex-start;
-          margin-inline-start: 46px;
-          gap: 18px;
+          margin-inline-start: 40px;
+          gap: 6px;
         }
         .nav-link {
-          color: #aaa;
+          color: hsl(var(--muted-foreground));
           text-decoration: none;
-          font-size: 1rem;
+          font-size: 0.95rem;
           display: flex;
           align-items: center;
+          padding: 6px 11px;
+          border-radius: 6px;
           cursor: pointer;
-          transition: color 0.3s ease;
+          transition: color 0.2s ease, background-color 0.2s ease;
         }
-        .nav-link:hover {
-          color: #fff;
+        .nav-link:hover,
+        .nav-link:focus-visible {
+          color: hsl(var(--foreground));
+          background-color: var(--surface-hover);
         }
         .mobile-nav-toggle {
           display: none;
@@ -917,20 +999,22 @@ export default function TruncatingNavbar({
           }
           .mobile-nav-toggle {
             display: block;
-            color: #f4f4f5;
+            color: hsl(var(--foreground));
             background: none;
             border: none;
+            cursor: pointer;
           }
         }
         .mobile-nav-link {
           padding: 10px;
           border-radius: 6px;
-          color: #aaa;
+          color: hsl(var(--muted-foreground));
           font-size: 0.875rem;
           text-decoration: none;
           transition: background 0.2s ease, color 0.2s ease;
         }
-        .mobile-nav-link:hover {
+        .mobile-nav-link:hover,
+        .mobile-nav-link:focus-visible {
           background: var(--language-selector-center-line-bg);
           color: hsl(var(--foreground));
         }

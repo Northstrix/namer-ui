@@ -45,14 +45,6 @@ The existence of this project (at least in its current form) wouldn’t’ve bee
 
 [深海なボタン](https://codepen.io/ash_creator/pen/GRGZYyV) by [あしざわ - Webクリエイター](https://codepen.io/ash_creator)
 
-[Skeuomorphic Toggle Switch (vol. 2)](https://codepen.io/nicolasjesenberger/pen/NWOyxyO) by [Nicolas Jesenberger](https://codepen.io/nicolasjesenberger)
-
-[Knóbz Skeuomorphic UI Sample for Figma](https://dribbble.com/shots/14326768-Kn-bz-Skeuomorphic-UI-Sample-for-Figma) by [kolpikov](https://dribbble.com/despoth)
-
-[Tranquiluxe](https://uvcanvas.com/docs/components/tranquiluxe) by [UVCanvas](https://uvcanvas.com/)
-
-[UZUMAKI](https://codepen.io/Alansdead/pen/zxGyOmx) by [Jules](https://codepen.io/Alansdead)
-
 [Counter](https://animata.design/docs/text/counter) by [ANIMATA](https://animata.design/)
 
 [GSAP](https://github.com/greensock/GSAP) by [greensock](https://github.com/greensock)
@@ -60,10 +52,6 @@ The existence of this project (at least in its current form) wouldn’t’ve bee
 [framer-motion](https://www.npmjs.com/package/framer-motion)
 
 [motion](https://www.npmjs.com/package/motion)
-
-[Splashed Toast Notifications - CSS](https://codepen.io/josetxu/pen/OJGXdzY) by [Josetxu](https://codepen.io/josetxu/pen/OJGXdzY)
-
-[Push Notifications](https://codepen.io/FlorinPop17/pen/xxORmaB) by [Florin Pop](https://codepen.io/FlorinPop17)
 
 [404 galaxy not found](https://codepen.io/remid/pen/YOVawm) by [Rémi Denimal](https://codepen.io/remid)
 
@@ -74,8 +62,6 @@ The existence of this project (at least in its current form) wouldn’t’ve bee
 [Scroll Down Icon Animation](https://codepen.io/TKS31/pen/gOaKaxx) by [Tsukasa Aoki](https://codepen.io/TKS31)
 
 [bg bars](https://21st.dev/to_be_deleted/bg-bars/default) by [Moazam](https://21st.dev/muhammadnadeemmn9485134)
-
-[Satellite animation](https://codepen.io/Emile_Dvl/pen/RwVeVy) by [Emile Duval](https://codepen.io/Emile_Dvl)
 
 [AnimateIcons](https://animateicons.vercel.app/)
 
@@ -94,6 +80,8 @@ The existence of this project (at least in its current form) wouldn’t’ve bee
 [firebase](https://www.npmjs.com/package/firebase)
 
 [@vercel/analytics](https://www.npmjs.com/package/@vercel/analytics)
+
+[Backdrops](https://github.com/palakonweb/backdrops-fun) by [Palak Sharma](https://github.com/palakonweb)
 
 [Perplexity](https://www.perplexity.ai/)
 

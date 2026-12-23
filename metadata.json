@@ -1,0 +1,6 @@
+{
+  "name": "Namer UI",
+  "description": "Namer UI is a collection of reusable Next.js/React components made to empower developers to quickly build beautiful UIs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

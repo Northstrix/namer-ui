@@ -1,8 +1,8 @@
 
 "use client";
 
-import { createContext, useContext, useState, ReactNode, useEffect, useCallback } from "react";
-import { getDictionary, TranslationKey, Dictionary } from "@/lib/translations";
+import { createContext, useContext, useState, ReactNode, useEffect, useCallback, useMemo } from "react";
+import { getDictionarySync, TranslationKey, Dictionary } from "@/lib/translations";
 import { dir } from 'i18next';
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
@@ -24,14 +24,16 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
   const currentLang = searchParams.get('lang') || 'en';
   
   const [lang, setInternalLang] = useState(currentLang);
-  const [dictionary, setDictionary] = useState<Dictionary>({} as Dictionary);
-  const [isHydrated, setIsHydrated] = useState(false);
+  const [isHydrated, setIsHydrated] = useState(true);
 
   useEffect(() => {
-    if(currentLang !== lang) {
+    if (currentLang !== lang) {
       setInternalLang(currentLang);
     }
+    setIsHydrated(true);
   }, [currentLang, lang]);
+
+  const dictionary = useMemo<Dictionary>(() => getDictionarySync(lang), [lang]);
 
   const setLang = useCallback((newLang: string) => {
     setInternalLang(newLang);
@@ -49,17 +51,6 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     
     router.push(`${pathname}${query}`, { scroll: false });
   }, [pathname, router, searchParams]);
-  
-  useEffect(() => {
-    const fetchDictionary = async () => {
-      const d = await getDictionary(lang);
-      setDictionary(d);
-      if (!isHydrated) {
-        setIsHydrated(true);
-      }
-    };
-    fetchDictionary();
-  }, [lang, isHydrated]);
 
   useEffect(() => {
     document.documentElement.lang = lang;

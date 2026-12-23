@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import { Search, X } from 'lucide-react';
-import { componentsMetadata } from '@/lib/component-meta';
+import { componentNavItems } from '@/lib/component-nav';
 import { useApp } from '@/context/app-context';
 import { dictionaries } from '@/lib/translations';
 import { cn } from '@/lib/utils';
@@ -48,10 +48,10 @@ const SearchModal: React.FC<SearchModalProps> = ({
     const lowerCaseQuery = query.toLowerCase().trim();
 
     if (!lowerCaseQuery) {
-      return componentsMetadata;
+      return componentNavItems;
     }
 
-    return componentsMetadata.filter(comp => {
+    return componentNavItems.filter(comp => {
       const titleEn = dictionaries.en[comp.title]?.toLowerCase() || '';
       const titleHe = dictionaries.he[comp.title]?.toLowerCase() || '';
       const titleEs = dictionaries.es[comp.title]?.toLowerCase() || '';
@@ -88,7 +88,7 @@ const SearchModal: React.FC<SearchModalProps> = ({
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.95, opacity: 0 }}
-            className="w-full max-w-lg m-4 p-4 bg-card text-card-foreground rounded-2xl border border-border shadow-2xl"
+            className="w-full max-w-lg m-4 p-4 bg-surface-elevated text-card-foreground rounded-2xl border border-border shadow-2xl"
             onClick={(e) => e.stopPropagation()}
             style={{ zIndex: 1001 }}
             dir={isRTL ? 'rtl' : 'ltr'}
@@ -101,26 +101,26 @@ const SearchModal: React.FC<SearchModalProps> = ({
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t('search_placeholder_text')}
                 className={cn(
-                  "w-full h-12 bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-ring",
+                  "w-full h-12 bg-surface-recessed border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-ring",
                   inputPaddingClass
                 )}
               />
               <button
                 onClick={onClose}
-                className={cn("absolute top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground", closeIconClass)}
+                className={cn("absolute top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded", closeIconClass)}
                 aria-label="Close search"
               >
                 <X size={20} />
               </button>
             </div>
-            <div className="max-h-[50vh] overflow-y-auto space-y-2">
+            <div className="max-h-[50vh] overflow-y-auto space-y-2 scrollbar-recessed">
               {filteredComponents.length > 0 ? (
                 filteredComponents.map((comp) => (
                   <div
                     key={comp.id}
                     onClick={() => handleNavigation(comp.id)}
                     className={cn(
-                      "p-3 rounded-lg hover:bg-muted cursor-pointer transition-colors",
+                      "p-3 rounded-lg hover:bg-surface-hover cursor-pointer transition-colors",
                       isRTL ? 'text-right' : 'text-left'
                     )}
                   >
