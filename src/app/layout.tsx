@@ -3,6 +3,7 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { AppProvider } from "@/context/app-context";
 import { Suspense } from "react";
+import { Analytics } from '@vercel/analytics/react';
 
 export const metadata: Metadata = {
   title: "Namer UI",
@@ -35,6 +36,7 @@ export default function RootLayout({
           <AppProvider>
             {children}
             <Toaster />
+            <Analytics />
           </AppProvider>
         </Suspense>
       </body>
