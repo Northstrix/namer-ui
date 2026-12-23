@@ -42,6 +42,7 @@
     "@uiw/react-color-alpha": "^2.9.2",
     "@uiw/react-color-hue": "^2.9.2",
     "@uiw/react-color-saturation": "^2.9.2",
+    "@vercel/analytics": "^1.5.0",
     "animate.css": "^4.1.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
