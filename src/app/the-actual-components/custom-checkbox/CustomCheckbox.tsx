@@ -235,7 +235,6 @@ const SingleCheckbox: React.FC<
       </span>
     );
 
-  const children = direction === "rtl" ? [labelEl, checkboxEl] : [checkboxEl, labelEl];
   return (
     <span
       dir={direction}
@@ -253,7 +252,17 @@ const SingleCheckbox: React.FC<
       role="presentation"
       aria-hidden="true"
     >
-      {children}
+      {direction === "rtl" ? (
+        <>
+          {labelEl}
+          {checkboxEl}
+        </>
+      ) : (
+        <>
+          {checkboxEl}
+          {labelEl}
+        </>
+      )}
     </span>
   );
 };

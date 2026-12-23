@@ -3,7 +3,6 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { AppProvider } from "@/context/app-context";
 import { Suspense } from "react";
-import { Analytics } from '@vercel/analytics/react';
 
 export const metadata: Metadata = {
   title: "Namer UI",
@@ -17,7 +16,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -26,9 +25,9 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Heebo:wght@500;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
           rel="stylesheet"
-        ></link>
+        />
       </head>
       <body className="font-body antialiased">
         {/* Wrapping entire app in Suspense so any useSearchParams in providers/layouts is safe */}
@@ -36,7 +35,6 @@ export default function RootLayout({
           <AppProvider>
             {children}
             <Toaster />
-            <Analytics />
           </AppProvider>
         </Suspense>
       </body>

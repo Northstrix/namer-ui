@@ -31,8 +31,8 @@ const ChronicleButton: React.FC<ChronicleButtonProps> = ({
   borderRadius = "8px",
   fontFamily,
   outlinedButtonBackgroundOnHover = "transparent",
-  customBackground = "#f0f0f1",
-  customForeground = "#1a1a24",
+  customBackground = "#f0f0f0",
+  customForeground = "#1a1a1a",
   fontSize = "1.025rem",
   lineHeight = "1",
   outlineBorderWidth = "1px",
@@ -139,8 +139,8 @@ const ChronicleButton: React.FC<ChronicleButtonProps> = ({
           cursor: pointer;
           border: none;
           font-weight: 700;
-          background: #f0f0f1;
-          color: #1a1a24;
+          background: #f0f0f0;
+          color: #1a1a1a;
           transition: background 0.3s ease-in-out, color 0.3s ease-in-out,
             border 0.3s ease-in-out, padding 0.3s ease-in-out;
           will-change: background, color, border, padding;

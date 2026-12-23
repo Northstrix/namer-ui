@@ -92,8 +92,8 @@ interface BauhausFileCardProps {
 const BauhausFileCard: React.FC<BauhausFileCardProps> = ({
   id,
   containerBorderRadius = "2.25em",
-  backgroundColor = "#151419",
-  separatorColor = "#2F2B2A",
+  backgroundColor = "#141414",
+  separatorColor = "#2e2e2e",
   borderWidth = "2px",
   topInscription = "Not Set!",
   fileName = "Not Set!",
@@ -112,13 +112,13 @@ const BauhausFileCard: React.FC<BauhausFileCardProps> = ({
   buttonRounding = "1.76em",
   fileSizeColor = "#ddd",
   ligtenButtonColor = 0.32,
-  chronicleButtonBackground = "#f0f0f1",
-  chronicleButtonForeground = "#1a1a24",
-  descriptionColor = "#f7f7ff",
+  chronicleButtonBackground = "#f0f0f0",
+  chronicleButtonForeground = "#1a1a1a",
+  descriptionColor = "#f7f7f7",
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const isJavaScriptFile = /\.(js|mjs|cjs|jsx|es6|es)$/i.test(fileName);
-  const hoverColor = isJavaScriptFile ? "#151419" : "white";
+  const hoverColor = isJavaScriptFile ? "#141414" : "white";
   const displayedTitle =
     fileName.length > 27 ? fileName.slice(0, 24) + "..." : fileName;
   const containerSize = "336px";
@@ -199,7 +199,7 @@ const BauhausFileCard: React.FC<BauhausFileCardProps> = ({
           backgroundOrigin: "padding-box, padding-box, border-box",
           backgroundClip: "padding-box, padding-box, border-box",
           backgroundColor: backgroundColor,
-          "--bauhaus-primary-color": "#f0f0f1",
+          "--bauhaus-primary-color": "#f0f0f0",
           color: "var(--bauhaus-primary-color)",
           "--bauhaus-secondary-color": "#ddd",
           fontFamily: '"Roboto Mono", monospace',

@@ -10,7 +10,7 @@ export default function BauhausFileCardDemo() {
     const t = useTranslation();
 
     return (
-      <div className="bg-[#262630] p-16 w-full gap-9 flex flex-wrap items-center justify-center">
+      <div className="bg-[#242424] p-16 w-full gap-9 flex flex-wrap items-center justify-center">
         <BauhausFileCard
           id="file1"
           topInscription="Size: 5.96 MB"
@@ -64,7 +64,7 @@ export default function BauhausFileCardDemo() {
           outlinedButtonInscription="Detalles"
           backgroundColor="#f5f5f5"
           separatorColor="#d0d0d0"
-          chronicleButtonBackground="#2a2a34"
+          chronicleButtonBackground="#2a2a2a"
           chronicleButtonForeground="#f5f5f5"
           descriptionColor="#333333"
           fileSizeColor="#555555"

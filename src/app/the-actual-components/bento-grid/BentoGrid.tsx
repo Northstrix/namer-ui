@@ -88,8 +88,8 @@ export default function BentoGrid({
   gap = '16px',
   gridHeight = '100%',
 
-  cellBackground = '#17161c',
-  cellBorderColor = '#33313d',
+  cellBackground = '#141414',
+  cellBorderColor = '#2e2e2e',
   cellBorderRadius = '8px',
   cellBorderWidth = '1px',
   cellPadding = '16px',

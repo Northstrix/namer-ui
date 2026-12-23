@@ -87,7 +87,7 @@ export default function DemoFullPage() {
             max={100}
             value={volume}
             onValueChange={setVolume}
-            colorTrackBackground="#222831"
+            colorTrackBackground="#242424"
             colorFillDefault="#00ADB5"
             colorFillHover="#00BCD4"
             colorFillActive="#FFF"
@@ -131,7 +131,7 @@ export default function DemoFullPage() {
             max={100}
             value={brightness}
             onValueChange={setBrightness}
-            colorTrackBackground="#1c2a23"
+            colorTrackBackground="#1c1c1c"
             colorFillDefault="#2ecc71"
             colorFillHover="#27ae60"
             colorFillActive="#229954"
@@ -176,7 +176,7 @@ export default function DemoFullPage() {
             max={100}
             value={contrast}
             onValueChange={setContrast}
-            colorTrackBackground="#3a2b1f"
+            colorTrackBackground="#2e2e2e"
             colorFillDefault="#ff6600"
             colorFillHover="#e65c00"
             colorFillActive="#cc5200"
