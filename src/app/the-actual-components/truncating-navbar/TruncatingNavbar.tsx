@@ -129,9 +129,9 @@ export default function TruncatingNavbar({
   appName,
   routes,
   homeRoute = '/',
-  scrolledBg = '#151419',
-  outlineColor = '#33313d',
-  mobileBg = '#111014',
+  scrolledBg = '#141414',
+  outlineColor = '#2e2e2e',
+  mobileBg = '#101010',
   shortcutKey = 'K',
   onShortcut,
   fontSize = '0.875rem',
@@ -141,24 +141,24 @@ export default function TruncatingNavbar({
   placeholderText = 'Search components...',
   scrollContainerRef,
   // Button defaults
-  buttonBg = '#151419',
+  buttonBg = '#141414',
   buttonTextColor = '#aaa',
-  buttonOutline = '#33313d',
-  buttonHoverBg = '#24222b',
+  buttonOutline = '#2e2e2e',
+  buttonHoverBg = '#222222',
   buttonHoverText = '#fff',
-  buttonHoverOutline = '#403d4d',
+  buttonHoverOutline = '#3d3d3d',
   buttonIconGap = 22,
   // Key defaults
-  keyAreaBg = '#24222b',
+  keyAreaBg = '#222222',
   keyAreaTextColor = '#aaa',
-  keyAreaOutline = '#33313d',
-  keyAreaHoverBg = '#17161c',
+  keyAreaOutline = '#2e2e2e',
+  keyAreaHoverBg = '#171717',
   keyAreaHoverText = '#fff',
-  keyAreaHoverOutline = '#403d4d',
+  keyAreaHoverOutline = '#3d3d3d',
   keyAreaPadding = '1px 6px',
   keyAreaRadius = '4px',
   // Navbar
-  navbarHoverOutline = '#403d4d',
+  navbarHoverOutline = '#3d3d3d',
 }: TruncatingNavbarProps) {
   const [isMobile, setIsMobile] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -485,7 +485,7 @@ export default function TruncatingNavbar({
           }
           .mobile-nav-toggle {
             display: block;
-            color: #f4f4f5;
+            color: #f4f4f4;
             background: none;
             border: none;
           }
@@ -497,7 +497,7 @@ export default function TruncatingNavbar({
           display: flex;
           align-items: flex-start;
           justify-content: center;
-          background: #111014;
+          background: #111111;
         }
         .mobile-nav-menu {
           width: 100vw;
@@ -526,7 +526,7 @@ export default function TruncatingNavbar({
           text-decoration: none;
         }
         .mobile-nav-link:hover {
-          background: #23232c;
+          background: #222222;
           color: #fff;
         }
       `}</style>

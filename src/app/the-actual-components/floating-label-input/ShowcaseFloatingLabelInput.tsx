@@ -49,7 +49,7 @@ export default function FloatingLabelInput({
   isRTL,
   accentColor = "#00a0d8",
   textareaHeight = "152px",
-  parentBackground = "#060507",
+  parentBackground = "#080808",
   inputOutlineColor = "#909090",
   inputFocusOutlineColor = "#fff",
   outlineWidth = "1.5px",
@@ -245,7 +245,7 @@ export default function FloatingLabelInput({
           left: auto;
         }
         .mobile-form-group:hover .mobile-form-input {
-          border-color: #2e2b36;
+          border-color: #2c2c2c;
         }
       `}</style>
     </div>

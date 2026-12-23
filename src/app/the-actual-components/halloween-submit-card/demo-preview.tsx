@@ -85,7 +85,6 @@ export default function HalloweenSubmitCardDemo() {
         >
           <div style={{ maxWidth: 364 }}>
             <HalloweenSubmitCard
-              link="https://blueberry-loom-form-loader.netlify.app/form/bWF4aW0uYm9ydC5kZXZlbEBnbWFpbC5jb20=/Far247Squ6?key=Im5uylqLi3BwlN909sLP1Y3vY6nRwMixa8D6BGpj6Uz5B4b9OO)YZSyKWvCGeX65a6Yfsc2ZdUAEWrue3FXDDg=="
               title={t("submit_card_note_preview_title")}
               description={t("submit_card_note_preview_description")}
               accent="#00A7FA"

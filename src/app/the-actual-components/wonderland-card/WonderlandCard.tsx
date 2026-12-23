@@ -1,542 +1,1010 @@
 "use client";
-import React, { useRef, useEffect, useState } from "react";
 
-/* ================================
-   TRANQUILUXE (inline in same file)
-   ================================ */
-const vert = `#version 300 es
-precision highp float;
-in vec2 position;
-out vec2 vUv;
-void main() {
-  vUv = position * 0.5 + 0.5;
-  gl_Position = vec4(position, 0.0, 1.0);
-}`;
+import React, { useEffect, useRef, useState } from "react";
+import {
+  ENPIXELMENT_CELL_FLOATS,
+  ENPIXELMENT_CELL_TEX_WIDTH,
+  ENPIXELMENT_DEFAULT_PALETTE,
+  ENPIXELMENT_MAX_CELLS,
+  ENPIXELMENT_RING,
+  ENPIXELMENT_UNIFORM_FLOATS,
+  HoloSpringTilt,
+  MATRIX_PAGES_FRAG,
+  MATRIX_PAGES_VERT,
+  computeMatrixGridFit,
+  computeMatrixSimRows,
+  createMatrixFlipSim,
+  hexToNormalizedRgba,
+  stepHoloSpringTilt,
+  writePaletteUniforms,
+} from "./matrixPagesShader";
+import {
+  WONDERLAND_DEFAULT_PIXEL_COLORS,
+  createWonderlandPixelField,
+  stepWonderlandPixelField,
+} from "./wonderlandPixelField";
+import type { PixelParticle } from "../pixel-canvas/pixelCanvasUtils";
+import { detectSoftwareWebGL } from "../mossy-3d-text/mossy3dGeometry";
 
-const frag = `#version 300 es
-precision highp float;
-uniform float uTime;
-uniform vec3 uColor;
-uniform vec3 uResolution;
-in vec2 vUv;
-out vec4 fragColor;
-
-float colormap_red(float x) {
-  if (x < 0.0) { return 54.0 / 255.0; }
-  else if (x < 20049.0 / 82979.0) { return (829.79 * x + 54.51) / 255.0; }
-  else { return 1.0; }
-}
-float colormap_green(float x) {
-  if (x < 20049.0 / 82979.0) { return 0.0; }
-  else if (x < 327013.0 / 810990.0) {
-    return (8546482679670.0 / 10875673217.0 * x -
-            2064961390770.0 / 10875673217.0) / 255.0;
-  } else if (x <= 1.0) {
-    return (103806720.0 / 483977.0 * x +
-            19607415.0 / 483977.0) / 255.0;
-  } else { return 1.0; }
-}
-float colormap_blue(float x) {
-  if (x < 0.0) { return 54.0 / 255.0; }
-  else if (x < 7249.0 / 82979.0) { return (829.79 * x + 54.51) / 255.0; }
-  else if (x < 20049.0 / 82979.0) { return 127.0 / 255.0; }
-  else if (x < 327013.0 / 810990.0) {
-    return (792.0224934136139 * x - 64.36479073560233) / 255.0;
-  } else { return 1.0; }
-}
-
-vec4 colormap(float x) {
-  return vec4(colormap_red(x), colormap_green(x), colormap_blue(x), 1.0);
-}
-
-float rand(vec2 n) { return fract(sin(dot(n, vec2(12.9898, 4.1414))) * 43758.5453); }
-float noise(vec2 p){
-  vec2 ip = floor(p);
-  vec2 u = fract(p);
-  u = u*u*(3.0-2.0*u);
-  float res = mix( mix(rand(ip),rand(ip+vec2(1.0,0.0)),u.x),
-                   mix(rand(ip+vec2(0.0,1.0)),rand(ip+vec2(1.0,1.0)),u.x),
-                   u.y);
-  return res*res;
-}
-
-const mat2 mtx = mat2(0.80, 0.60, -0.60, 0.80);
-float fbm(vec2 p) {
-  float f = 0.0;
-  float time = uTime * .25;
-  f += 0.500000*noise(p + time);
-  p = mtx*p*2.02;
-  f += 0.031250*noise(p);
-  p = mtx*p*2.01;
-  f += 0.250000*noise(p);
-  p = mtx*p*2.03;
-  f += 0.125000*noise(p);
-  p = mtx*p*2.01;
-  f += 0.062500*noise(p);
-  p = mtx*p*2.04;
-  f += 0.015625*noise(p + sin(time));
-  return f/0.96875;
-}
-float pattern(vec2 p) { return fbm(p + fbm(p + fbm(p))); }
-
-void main() {
-  vec2 uv = vUv.xy * uResolution.xy / uResolution.x;
-  float shade = pattern(uv);
-  fragColor = vec4(colormap(shade).rgb * uColor, shade);
-}`;
-
-class Triangle {
-  gl: WebGL2RenderingContext;
-  vao: WebGLVertexArrayObject | null = null;
-  constructor(gl: WebGL2RenderingContext) {
-    this.gl = gl;
-    const verts = new Float32Array([-1, -1, 3, -1, -1, 3]);
-    this.vao = gl.createVertexArray();
-    gl.bindVertexArray(this.vao);
-    const buffer = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, verts, gl.STATIC_DRAW);
-    const loc = 0;
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    gl.bindVertexArray(null);
-  }
-  draw() {
-    this.gl.bindVertexArray(this.vao);
-    this.gl.drawArrays(this.gl.TRIANGLES, 0, 3);
-    this.gl.bindVertexArray(null);
-  }
-}
-function createShader(gl: WebGL2RenderingContext, type: number, source: string) {
-  const shader = gl.createShader(type);
-  if (!shader) throw new Error("Could not create shader");
-  gl.shaderSource(shader, source);
-  gl.compileShader(shader);
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    throw new Error(gl.getShaderInfoLog(shader) || "Shader compile error");
-  }
-  return shader;
-}
-function createProgram(gl: WebGL2RenderingContext, vertSrc: string, fragSrc: string) {
-  const vertShader = createShader(gl, gl.VERTEX_SHADER, vertSrc);
-  const fragShader = createShader(gl, gl.FRAGMENT_SHADER, fragSrc);
-  const program = gl.createProgram();
-  if (!program) throw new Error("Could not create program");
-  gl.attachShader(program, vertShader);
-  gl.attachShader(program, fragShader);
-  gl.bindAttribLocation(program, 0, "position");
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    throw new Error(gl.getProgramInfoLog(program) || "Program link error");
-  }
-  return program;
-}
-
-interface TranquiluxeProps {
-  color?: [number, number, number];
-  className?: string;
-  style?: React.CSSProperties;
-}
-
-export const Tranquiluxe: React.FC<TranquiluxeProps> = ({
-  color = [0, 0.6275, 0.8471],
-  className,
-  style,
-}) => {
-  const ctnDom = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!ctnDom.current) return;
-    const ctn = ctnDom.current;
-    const canvas = document.createElement("canvas");
-    ctn.appendChild(canvas);
-    const gl = canvas.getContext("webgl2");
-    if (!gl) return;
-
-    function resize() {
-      canvas.width = ctn.offsetWidth;
-      canvas.height = ctn.offsetHeight;
-      if (!gl) return;
-      gl.viewport(0, 0, canvas.width, canvas.height);
-    }
-    window.addEventListener("resize", resize);
-    resize();
-
-    const triangle = new Triangle(gl);
-    const program = createProgram(gl, vert, frag);
-    gl.useProgram(program);
-
-    const uTimeLoc = gl.getUniformLocation(program, "uTime");
-    const uColorLoc = gl.getUniformLocation(program, "uColor");
-    const uResolutionLoc = gl.getUniformLocation(program, "uResolution");
-    if (uColorLoc) gl.uniform3fv(uColorLoc, color);
-
-    let running = true;
-    function render(t: number) {
-      if (!running) return;
-      if (!gl) return;
-      resize();
-      gl.clearColor(1, 1, 1, 1);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.useProgram(program);
-      if (uTimeLoc) gl.uniform1f(uTimeLoc, t * 0.001);
-      if (uColorLoc) gl.uniform3fv(uColorLoc, color);
-      if (uResolutionLoc)
-        gl.uniform3f(
-          uResolutionLoc,
-          canvas.width,
-          canvas.height,
-          canvas.width / Math.max(1, canvas.height)
-        );
-      triangle.draw();
-      requestAnimationFrame(render);
-    }
-    requestAnimationFrame(render);
-
-    return () => {
-      running = false;
-      window.removeEventListener("resize", resize);
-      ctn.removeChild(canvas);
-      const ext = gl.getExtension("WEBGL_lose_context");
-      if (ext) ext.loseContext();
-    };
-  }, [color]);
-
-  return (
-    <div
-      className={className}
-      style={{
-        width: "100%",
-        height: "100%",
-        position: "absolute",
-        inset: 0,
-        ...style,
-      }}
-      ref={ctnDom}
-    />
-  );
-};
-
-/* ================================
-   WONDERLAND CARD TYPE 2
-   ================================ */
-
-interface TranquiluxeConfig {
-  color?: [number, number, number];
-  speed?: number;
-  className?: string;
-  style?: React.CSSProperties;
-  [key: string]: any;
-}
-
-interface WonderlandCardProps {
-  cardId?: string;
-  textArray?: string | string[];
-  fontSize?: number;
-  letterSpacing?: string;
-  manualLetterSpacing?: number;
-  minTextSize?: number;
-  maxTextSize?: number;
-  minCardWidth?: number;
-  maxCardWidth?: number;
-  componentWidth?: string;
-  aspectRatio?: string;
-  outlineColor?: string;
-  outlineHoverColor?: string;
-  outlineActiveColor?: string;
-  outlineWidth?: string;
-  outlineWidthHover?: string;
-  outlineWidthActive?: string;
-  borderRadius?: string;
-  borderRadiusHover?: string;
-  borderRadiusActive?: string;
-  backgroundColor?: string;
-  textColor?: string;
-  textColorHover?: string;
-  textColorActive?: string;
-  textPaddingTop?: string;
-  textPaddingLeft?: string;
+export interface WonderlandCardProps {
   imageSrc: string;
   imageAlt?: string;
+  /** Vertical character stack (string[]) or horizontal header/footer inscription (string). */
+  inscription?: string | string[];
+  componentWidth?: string;
+  aspectRatio?: string;
   imageHeightPercentage?: number;
+  fillParent?: boolean;
+  /** Enpixelment Matrix Pages shader parameters */
+  cols?: number;
+  tileGap?: number;
+  tileRadius?: number;
+  flipDensity?: number;
+  flipRate?: number;
+  flipDuration?: number;
+  flipHue?: number;
+  flipRange?: number;
+  flipShadow?: number;
+  flipLift?: number;
+  simSpeed?: number;
+  hoverSpeedMultiplier?: number;
+  seed?: number;
+  /** Customizable tile color palette (defaults to the 20-color Enpixelment spectrum) */
+  palette?: string[];
+  /** Ryan Mulligan <pixel-canvas> radial shimmer matrix parameters */
+  pixelGap?: number;
+  pixelSpeed?: number;
+  pixelColors?: string[];
+  shimmerOnIdle?: boolean;
+  /** Optional die-cut sticker rim, tilt & optical prism glare (glare off by default) */
+  enableStickerBorder?: boolean;
+  enableGlare?: boolean;
+  maxTiltDeg?: number;
+  holoIntensity?: number;
+  /** Surface styling */
+  backgroundColor?: string;
+  matrixBackgroundColor?: string;
+  idleTileColor?: string;
+  borderColor?: string;
+  hoverBorderColor?: string;
+  borderRadius?: string;
+  textColor?: string;
+  fontSize?: number;
+  /** Optional subtle resting darkening overlay over shader [0..0.75] (default: 0 = never darken shader) */
+  shaderDimming?: number;
   onClick?: () => void;
   onHover?: () => void;
   onUnhover?: () => void;
   onRelease?: () => void;
-  tranquiluxeProps?: TranquiluxeConfig;
-  tranquiluxePropsActive?: TranquiluxeConfig;
-  inscriptionFontWeight?: React.CSSProperties["fontWeight"];
-  fillParent?: boolean; // NEW
 }
 
-const transitionEffect =
-  "background-color 0.5s cubic-bezier(.45,.03,.52,1.01), " +
-  "outline-color 0.5s, color 0.5s, border-radius 0.5s, outline-width 0.5s";
+const UNIFORM_OFFSET = {
+  resolution: 0,
+  cols: 4,
+  gap: 5,
+  radius: 6,
+  flipHue: 7,
+  flipRange: 8,
+  flipShadow: 9,
+  flipLift: 10,
+  rows: 11,
+  cellPx: 12,
+  origin: 14,
+  palette: 16,
+  matrixBgColor: 96,
+  idleTileColor: 100,
+} as const;
+
+function compileGlShader(
+  gl: WebGL2RenderingContext,
+  type: number,
+  source: string
+): WebGLShader {
+  const shader = gl.createShader(type);
+  if (!shader) throw new Error("Unable to allocate WebGL2 shader");
+  gl.shaderSource(shader, source);
+  gl.compileShader(shader);
+  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+    const info = gl.getShaderInfoLog(shader) || "Shader compilation error";
+    gl.deleteShader(shader);
+    throw new Error(info);
+  }
+  return shader;
+}
 
 const WonderlandCard: React.FC<WonderlandCardProps> = ({
-  cardId = "wonderland-card-type2",
-  textArray = ["啟蒙"],
-  fontSize,
-  letterSpacing = "0.24em",
-  manualLetterSpacing,
-  minTextSize = 18,
-  maxTextSize = 26,
-  minCardWidth = 200,
-  maxCardWidth = 400,
-  componentWidth = "340px",
-  aspectRatio = "3/4",
-  outlineColor = "#777",
-  outlineHoverColor = "#6b140f",
-  outlineActiveColor = "#fff",
-  outlineWidth = "3px",
-  outlineWidthHover = "3px",
-  outlineWidthActive = "3px",
-  borderRadius = "16px",
-  borderRadiusHover = "28px",
-  borderRadiusActive = "38px",
-  backgroundColor = "#0a0a0a",
-  textColor = "#fff",
-  textColorHover = "#fff",
-  textColorActive = "#0a0a0a",
-  textPaddingTop = "17px",
-  textPaddingLeft = "19px",
   imageSrc,
   imageAlt = "",
-  imageHeightPercentage = 71,
+  inscription = ["啟蒙"],
+  componentWidth = "340px",
+  aspectRatio = "3/4",
+  imageHeightPercentage = 76,
+  fillParent = false,
+  cols = 24,
+  tileGap = 0.14,
+  tileRadius = 0.18,
+  flipDensity = 0.4,
+  flipRate = 0.45,
+  flipDuration = 0.76,
+  flipHue = 0,
+  flipRange = 1,
+  flipShadow = 0.72,
+  flipLift = 0.2,
+  simSpeed = 1,
+  hoverSpeedMultiplier = 1.7,
+  seed = 1,
+  palette,
+  pixelGap = 6,
+  pixelSpeed = 42,
+  pixelColors,
+  shimmerOnIdle = true,
+  enableStickerBorder = false,
+  enableGlare = false,
+  maxTiltDeg = 13,
+  holoIntensity = 0,
+  backgroundColor = "#0a0a0a",
+  matrixBackgroundColor = "#0b0b0b",
+  idleTileColor = "#1d1d1d",
+  borderColor = "rgba(255, 255, 255, 0.22)",
+  hoverBorderColor = "rgba(255, 255, 255, 0.36)",
+  borderRadius = "18px",
+  textColor = "#f5f5f5",
+  fontSize,
+  shaderDimming = 0,
+  onClick,
   onHover,
   onUnhover,
-  onClick,
   onRelease,
-  tranquiluxeProps = { color: [1, 0.47, 0.07], speed: 0.7 },
-  tranquiluxePropsActive = { color: [0, 0.6275, 0.8471], speed: 1.2 },
-  inscriptionFontWeight = 900,
-  fillParent = false,
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
-  const [isHovered, setHovered] = useState(false);
-  const [isActive, setActive] = useState(false);
-  const [computedFontSize, setFontSize] = useState<number>(maxTextSize);
+  const canvasHostRef = useRef<HTMLDivElement>(null);
+  const pixelCanvasRef = useRef<HTMLCanvasElement>(null);
+  const prismOverlayRef = useRef<HTMLDivElement>(null);
+  const glareOverlayRef = useRef<HTMLDivElement>(null);
+  const stickerRimRef = useRef<HTMLDivElement>(null);
+  const [hovered, setHovered] = useState(false);
+  const [pressed, setPressed] = useState(false);
+  const [cardWidthPx, setCardWidthPx] = useState(340);
+
+  const effectivePalette =
+    palette && palette.length > 0 ? palette : ENPIXELMENT_DEFAULT_PALETTE;
+  const effectivePixelColors =
+    pixelColors && pixelColors.length > 0
+      ? pixelColors
+      : palette && palette.length > 0
+      ? palette
+      : [...WONDERLAND_DEFAULT_PIXEL_COLORS];
+
+  const pixelColorsKey = effectivePixelColors.join("|");
+
+  const pointerPxRef = useRef<{ x: number; y: number } | null>(null);
+  const interactionRef = useRef<{
+    hovered: boolean;
+    pressed: boolean;
+    normX: number;
+    normY: number;
+    params: {
+      cols: number;
+      tileGap: number;
+      tileRadius: number;
+      flipDensity: number;
+      flipRate: number;
+      flipDuration: number;
+      flipHue: number;
+      flipRange: number;
+      flipShadow: number;
+      flipLift: number;
+      simSpeed: number;
+      hoverSpeedMultiplier: number;
+      seed: number;
+      palette: readonly string[];
+      enableStickerBorder: boolean;
+      enableGlare: boolean;
+      maxTiltDeg: number;
+      holoIntensity: number;
+      matrixBackgroundColor: string;
+      idleTileColor: string;
+    };
+  }>({
+    hovered: false,
+    pressed: false,
+    normX: 0,
+    normY: 0,
+    params: {
+      cols,
+      tileGap,
+      tileRadius,
+      flipDensity,
+      flipRate,
+      flipDuration,
+      flipHue,
+      flipRange,
+      flipShadow,
+      flipLift,
+      simSpeed,
+      hoverSpeedMultiplier,
+      seed,
+      palette: effectivePalette,
+      enableStickerBorder,
+      enableGlare,
+      maxTiltDeg,
+      holoIntensity,
+      matrixBackgroundColor,
+      idleTileColor,
+    },
+  });
+
+  interactionRef.current.hovered = hovered;
+  interactionRef.current.pressed = pressed;
+  interactionRef.current.params = {
+    cols,
+    tileGap,
+    tileRadius,
+    flipDensity,
+    flipRate,
+    flipDuration,
+    flipHue,
+    flipRange,
+    flipShadow,
+    flipLift,
+    simSpeed,
+    hoverSpeedMultiplier,
+    seed,
+    palette: effectivePalette,
+    enableStickerBorder,
+    enableGlare,
+    maxTiltDeg,
+    holoIntensity,
+    matrixBackgroundColor,
+    idleTileColor,
+  };
 
   useEffect(() => {
-    if (fontSize) {
-      setFontSize(fontSize);
-      return;
-    }
-    const update = () => {
-      if (!cardRef.current) return;
-      const width = cardRef.current.offsetWidth;
-      const clamped = Math.max(minCardWidth, Math.min(width, maxCardWidth));
-      const ratio = (clamped - minCardWidth) / (maxCardWidth - minCardWidth);
-      setFontSize(minTextSize + ratio * (maxTextSize - minTextSize));
+    const el = cardRef.current;
+    if (!el) return;
+    const updateWidth = () => {
+      if (el.clientWidth > 0) setCardWidthPx(el.clientWidth);
     };
-    update();
-    window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
-  }, [fontSize, minTextSize, maxTextSize, minCardWidth, maxCardWidth]);
+    updateWidth();
+    const ro = new ResizeObserver(updateWidth);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
-  const currentOutlineColor =
-    isActive ? outlineActiveColor : isHovered ? outlineHoverColor : outlineColor;
-  const currentOutlineWidth =
-    isActive ? outlineWidthActive : isHovered ? outlineWidthHover : outlineWidth;
-  const currentBorderRadius =
-    isActive ? borderRadiusActive : isHovered ? borderRadiusHover : borderRadius;
-  const currentTextColor =
-    isActive ? textColorActive : isHovered ? textColorHover : textColor;
-  const currentTranquiluxeProps =
-    isActive && tranquiluxePropsActive ? tranquiluxePropsActive : tranquiluxeProps;
+  // Layer B: Ryan Mulligan <pixel-canvas> reactive radial-shimmer field
+  useEffect(() => {
+    const cardEl = cardRef.current;
+    const canvas = pixelCanvasRef.current;
+    if (!cardEl || !canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
-  const isVertical = Array.isArray(textArray);
-  const verticalLines = isVertical ? textArray : [];
-  const horizontalLine = !isVertical ? (textArray as string) : "";
-  const verticalSpacing =
-    manualLetterSpacing !== undefined
-      ? manualLetterSpacing
-      : computedFontSize * 0.18;
+    const reducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const frameInterval = 1000 / 30;
+
+    let particles: PixelParticle[] = [];
+    let size = { width: 0, height: 0 };
+    let rafId = 0;
+    let lastFrame = performance.now();
+    let disposed = false;
+    let inView = true;
+
+    const rebuildPixels = () => {
+      const rect = cardEl.getBoundingClientRect();
+      const width = Math.max(1, Math.floor(rect.width));
+      const height = Math.max(1, Math.floor(rect.height));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      size = { width, height };
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      particles = createWonderlandPixelField({
+        width,
+        height,
+        gap: pixelGap,
+        speed: pixelSpeed,
+        colors: effectivePixelColors,
+        reducedMotion,
+        originX: pointerPxRef.current?.x ?? width * 0.5,
+        originY: pointerPxRef.current?.y ?? height * 0.48,
+        seed: seed + 17,
+      });
+
+      // Seed initial center/ambient wave so resting view sparkles immediately
+      const preSteps = shimmerOnIdle ? 24 : 0;
+      for (let s = 0; s < preSteps; s++) {
+        stepWonderlandPixelField({
+          particles,
+          hovered: false,
+          shimmerOnIdle: true,
+          speed: pixelSpeed,
+          reducedMotion,
+          width,
+          height,
+        });
+      }
+    };
+
+    const drawPixels = (now: number) => {
+      if (disposed) return;
+      if (!inView) {
+        rafId = window.setTimeout(
+          () => requestAnimationFrame(drawPixels),
+          140
+        ) as unknown as number;
+        return;
+      }
+
+      if (now - lastFrame >= frameInterval) {
+        lastFrame = now - ((now - lastFrame) % frameInterval);
+        const isHov = interactionRef.current.hovered;
+        const ptr = pointerPxRef.current;
+
+        stepWonderlandPixelField({
+          particles,
+          hovered: isHov,
+          shimmerOnIdle,
+          speed: pixelSpeed,
+          reducedMotion,
+          pointerX: ptr?.x,
+          pointerY: ptr?.y,
+          width: size.width,
+          height: size.height,
+        });
+
+        ctx.clearRect(0, 0, size.width, size.height);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          if (p.size <= 0.05) continue;
+          const offset = p.maxSize * 0.5 - p.size * 0.5;
+          ctx.globalAlpha = isHov ? 0.92 : 0.62;
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x + offset, p.y + offset, p.size, p.size);
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      rafId = requestAnimationFrame(drawPixels);
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        inView = entries[0]?.isIntersecting ?? true;
+      },
+      { threshold: 0.05 }
+    );
+    io.observe(cardEl);
+
+    const ro = new ResizeObserver(rebuildPixels);
+    ro.observe(cardEl);
+
+    rebuildPixels();
+    rafId = requestAnimationFrame(drawPixels);
+
+    return () => {
+      disposed = true;
+      io.disconnect();
+      ro.disconnect();
+      cancelAnimationFrame(rafId);
+    };
+  }, [pixelGap, pixelSpeed, pixelColorsKey, shimmerOnIdle, seed]);
+
+  // Combined WebGL2 Enpixelment Matrix Pages + Holospot Sticker Tilt & Holographic Prism Overlay
+  useEffect(() => {
+    const host = canvasHostRef.current;
+    const cardEl = cardRef.current;
+    if (!host || !cardEl) return;
+
+    const canvas = document.createElement("canvas");
+    canvas.style.width = "100%";
+    canvas.style.height = "100%";
+    canvas.style.display = "block";
+    host.appendChild(canvas);
+
+    const gl = canvas.getContext("webgl2", { alpha: false, antialias: false });
+    if (!gl) {
+      return () => {
+        if (canvas.parentElement === host) host.removeChild(canvas);
+      };
+    }
+
+    const isSoftwareGl = detectSoftwareWebGL(gl);
+    let program: WebGLProgram | null = null;
+    let ubo: WebGLBuffer | null = null;
+    let texture: WebGLTexture | null = null;
+    let vao: WebGLVertexArrayObject | null = null;
+
+    try {
+      const vs = compileGlShader(gl, gl.VERTEX_SHADER, MATRIX_PAGES_VERT);
+      const fs = compileGlShader(gl, gl.FRAGMENT_SHADER, MATRIX_PAGES_FRAG);
+      program = gl.createProgram();
+      if (!program) throw new Error("Unable to allocate WebGL2 program");
+      gl.attachShader(program, vs);
+      gl.attachShader(program, fs);
+      gl.linkProgram(program);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
+
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        throw new Error(gl.getProgramInfoLog(program) || "Program link error");
+      }
+
+      gl.useProgram(program);
+
+      const uniforms = new Float32Array(ENPIXELMENT_UNIFORM_FLOATS);
+      writePaletteUniforms(
+        interactionRef.current.params.palette,
+        uniforms,
+        UNIFORM_OFFSET.palette
+      );
+      ubo = gl.createBuffer();
+      gl.bindBuffer(gl.UNIFORM_BUFFER, ubo);
+      gl.bufferData(gl.UNIFORM_BUFFER, uniforms.byteLength, gl.DYNAMIC_DRAW);
+      gl.uniformBlockBinding(
+        program,
+        gl.getUniformBlockIndex(program, "Uniforms_block_0Fragment"),
+        0
+      );
+      gl.bindBufferBase(gl.UNIFORM_BUFFER, 0, ubo);
+
+      const cellData = new Float32Array(
+        Math.ceil(
+          (ENPIXELMENT_MAX_CELLS * ENPIXELMENT_CELL_FLOATS) /
+            (ENPIXELMENT_CELL_TEX_WIDTH * 4)
+        ) *
+          ENPIXELMENT_CELL_TEX_WIDTH *
+          4
+      );
+      const texRows = cellData.length / (ENPIXELMENT_CELL_TEX_WIDTH * 4);
+      texture = gl.createTexture();
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.texStorage2D(
+        gl.TEXTURE_2D,
+        1,
+        gl.RGBA32F,
+        ENPIXELMENT_CELL_TEX_WIDTH,
+        texRows
+      );
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+      gl.uniform1i(
+        gl.getUniformLocation(program, "_group_0_binding_1_fs"),
+        0
+      );
+
+      vao = gl.createVertexArray();
+      gl.bindVertexArray(vao);
+
+      let simKey = "";
+      let simCols = 0;
+      let sim: ReturnType<typeof createMatrixFlipSim> | null = null;
+      let springState: HoloSpringTilt = {
+        rx: 0,
+        ry: 0,
+        vx: 0,
+        vy: 0,
+        pointerU: 0.5,
+        pointerV: 0.5,
+        holoAngle: 115,
+        glareStrength: 0,
+      };
+      let smoothLift = 0;
+
+      let inView = true;
+      const io = new IntersectionObserver(
+        (entries) => {
+          inView = entries[0]?.isIntersecting ?? true;
+        },
+        { threshold: 0.05 }
+      );
+      io.observe(cardEl);
+
+      const prefersReducedMotion =
+        window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ??
+        false;
+
+      let disposed = false;
+      let rafId = 0;
+      let paceTimeout: number | undefined;
+      let lastMs = performance.now();
+
+      const maxSide = gl.getParameter(gl.MAX_TEXTURE_SIZE) || 4096;
+
+      const scheduleNext = (fn: (t: number) => void) => {
+        if (isSoftwareGl) {
+          try {
+            const fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+            if (fence) {
+              gl.flush();
+              gl.deleteSync(fence);
+            }
+          } catch {
+            // ignore
+          }
+          paceTimeout = window.setTimeout(() => {
+            if (!disposed) rafId = window.requestAnimationFrame(fn);
+          }, 60);
+        } else {
+          rafId = window.requestAnimationFrame(fn);
+        }
+      };
+
+      const renderFrame = (nowMs: number) => {
+        if (disposed) return;
+        if (!inView) {
+          paceTimeout = window.setTimeout(() => {
+            if (!disposed) rafId = window.requestAnimationFrame(renderFrame);
+          }, 120);
+          return;
+        }
+
+        const dt = Math.min(0.05, Math.max(0.004, (nowMs - lastMs) / 1000));
+        lastMs = nowMs;
+
+        const {
+          hovered: isHov,
+          pressed: isAct,
+          normX,
+          normY,
+          params,
+        } = interactionRef.current;
+
+        // 1. Holospot tactile sticky peel-lift + damped spring tilt
+        springState = stepHoloSpringTilt(
+          springState,
+          normX,
+          normY,
+          isHov,
+          isAct ? params.maxTiltDeg * 1.15 : params.maxTiltDeg,
+          dt
+        );
+
+        const targetLift = isAct ? -0.5 : isHov ? -5.5 : 0;
+        smoothLift += (targetLift - smoothLift) * Math.min(1, dt * 14);
+        const scaleCss = isAct ? 0.986 : isHov ? 1.028 : 1;
+
+        cardEl.style.transform = `perspective(960px) translate3d(0, ${smoothLift.toFixed(
+          2
+        )}px, 0) rotateX(${springState.rx.toFixed(
+          2
+        )}deg) rotateY(${springState.ry.toFixed(
+          2
+        )}deg) scale3d(${scaleCss}, ${scaleCss}, 1)`;
+
+        // 2. Optional holographic glare & prism foil layer (disabled by default)
+        const px = (springState.pointerU * 100).toFixed(1);
+        const py = (springState.pointerV * 100).toFixed(1);
+        const angle = springState.holoAngle.toFixed(1);
+        const glareActive = params.enableGlare && params.holoIntensity > 0;
+
+        const prismEl = prismOverlayRef.current;
+        if (prismEl) {
+          if (glareActive) {
+            const holoOpacity = (
+              params.holoIntensity *
+              (0.2 + springState.glareStrength * 0.58)
+            ).toFixed(3);
+            prismEl.style.opacity = holoOpacity;
+            prismEl.style.backgroundPosition = `${px}% ${py}%`;
+            prismEl.style.backgroundImage = `
+              linear-gradient(${angle}deg,
+                transparent 12%,
+                rgba(135, 64, 242, 0.36) 28%,
+                rgba(65, 242, 222, 0.42) 42%,
+                rgba(242, 234, 65, 0.34) 55%,
+                rgba(242, 64, 121, 0.38) 68%,
+                transparent 84%)
+            `;
+          } else {
+            prismEl.style.opacity = "0";
+          }
+        }
+
+        const glareEl = glareOverlayRef.current;
+        if (glareEl) {
+          if (glareActive) {
+            glareEl.style.opacity = (0.16 + springState.glareStrength * 0.62).toFixed(
+              3
+            );
+            glareEl.style.backgroundImage = `
+              radial-gradient(circle 60% at ${px}% ${py}%, rgba(255, 255, 255, 0.32), rgba(161, 159, 229, 0.14) 36%, transparent 72%)
+            `;
+          } else {
+            glareEl.style.opacity = "0";
+          }
+        }
+
+        const rimEl = stickerRimRef.current;
+        if (rimEl && params.enableStickerBorder) {
+          const rimAngle = (springState.holoAngle + 25).toFixed(1);
+          rimEl.style.backgroundImage = `linear-gradient(${rimAngle}deg, rgba(255,255,255,0.42) 0%, rgba(180,210,255,0.22) 48%, rgba(255,255,255,0.42) 100%)`;
+        }
+
+        // 3. Step Enpixelment Matrix Pages simulation
+        const nextKey = `${params.seed}|${params.cols}`;
+        if (nextKey !== simKey || !sim) {
+          simCols =
+            Math.max(8, Math.min(64, Math.round(params.cols))) +
+            2 * ENPIXELMENT_RING;
+          sim = createMatrixFlipSim(
+            simCols,
+            computeMatrixSimRows(simCols),
+            params.seed,
+            params.flipDensity
+          );
+          simKey = nextKey;
+        }
+
+        const speedMult = isHov ? params.hoverSpeedMultiplier : 1;
+        const stepDt = prefersReducedMotion
+          ? 0
+          : dt * params.simSpeed * speedMult;
+        if (stepDt > 0) {
+          sim.step(stepDt, {
+            density: params.flipDensity,
+            rate: isAct ? params.flipRate * 2.1 : params.flipRate,
+            duration: params.flipDuration,
+            recolor: isHov ? 0.85 : 0.6,
+          });
+        }
+
+        const dpr = isSoftwareGl
+          ? 1
+          : Math.min(window.devicePixelRatio || 1, 2);
+        const cssW = Math.max(1, canvas.clientWidth);
+        const cssH = Math.max(1, canvas.clientHeight);
+        const k = Math.min(1, maxSide / Math.max(1, cssW * dpr, cssH * dpr));
+        const pxW = Math.max(1, Math.round(cssW * dpr * k));
+        const pxH = Math.max(1, Math.round(cssH * dpr * k));
+        if (canvas.width !== pxW || canvas.height !== pxH) {
+          canvas.width = pxW;
+          canvas.height = pxH;
+        }
+
+        const fit = computeMatrixGridFit(pxW, pxH, params.cols);
+        uniforms[UNIFORM_OFFSET.resolution] = pxW;
+        uniforms[UNIFORM_OFFSET.resolution + 1] = pxH;
+        uniforms[UNIFORM_OFFSET.cols] = params.cols;
+        uniforms[UNIFORM_OFFSET.gap] = params.tileGap;
+        uniforms[UNIFORM_OFFSET.radius] = params.tileRadius;
+        uniforms[UNIFORM_OFFSET.flipHue] = isAct
+          ? (params.flipHue + 0.15) % 1
+          : params.flipHue;
+        uniforms[UNIFORM_OFFSET.flipRange] = params.flipRange;
+        uniforms[UNIFORM_OFFSET.flipShadow] = params.flipShadow;
+        uniforms[UNIFORM_OFFSET.flipLift] = params.flipLift;
+        uniforms[UNIFORM_OFFSET.rows] = fit.rows;
+        uniforms[UNIFORM_OFFSET.cellPx] = fit.cell;
+        uniforms[UNIFORM_OFFSET.origin] = fit.ox;
+        uniforms[UNIFORM_OFFSET.origin + 1] = fit.oy;
+        writePaletteUniforms(
+          params.palette,
+          uniforms,
+          UNIFORM_OFFSET.palette
+        );
+        const [bgR, bgG, bgB, bgA] = hexToNormalizedRgba(
+          params.matrixBackgroundColor
+        );
+        uniforms[UNIFORM_OFFSET.matrixBgColor] = bgR;
+        uniforms[UNIFORM_OFFSET.matrixBgColor + 1] = bgG;
+        uniforms[UNIFORM_OFFSET.matrixBgColor + 2] = bgB;
+        uniforms[UNIFORM_OFFSET.matrixBgColor + 3] = bgA;
+
+        const [idleR, idleG, idleB, idleA] = hexToNormalizedRgba(
+          params.idleTileColor
+        );
+        uniforms[UNIFORM_OFFSET.idleTileColor] = idleR;
+        uniforms[UNIFORM_OFFSET.idleTileColor + 1] = idleG;
+        uniforms[UNIFORM_OFFSET.idleTileColor + 2] = idleB;
+        uniforms[UNIFORM_OFFSET.idleTileColor + 3] = idleA;
+
+        const wanted = Math.min(
+          (fit.rows + 2 * ENPIXELMENT_RING) * simCols,
+          ENPIXELMENT_MAX_CELLS
+        );
+        const have = Math.min(
+          computeMatrixSimRows(simCols) * simCols,
+          wanted
+        );
+        sim.write(cellData);
+        cellData.fill(
+          0,
+          have * ENPIXELMENT_CELL_FLOATS,
+          wanted * ENPIXELMENT_CELL_FLOATS
+        );
+
+        gl.viewport(0, 0, pxW, pxH);
+        gl.bufferSubData(gl.UNIFORM_BUFFER, 0, uniforms);
+        const activeRows = Math.max(
+          1,
+          Math.ceil(
+            (wanted * ENPIXELMENT_CELL_FLOATS) /
+              (ENPIXELMENT_CELL_TEX_WIDTH * 4)
+          )
+        );
+        gl.texSubImage2D(
+          gl.TEXTURE_2D,
+          0,
+          0,
+          0,
+          ENPIXELMENT_CELL_TEX_WIDTH,
+          activeRows,
+          gl.RGBA,
+          gl.FLOAT,
+          cellData,
+          0
+        );
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+        scheduleNext(renderFrame);
+      };
+
+      rafId = window.requestAnimationFrame(renderFrame);
+
+      return () => {
+        disposed = true;
+        if (rafId) window.cancelAnimationFrame(rafId);
+        if (paceTimeout !== undefined) window.clearTimeout(paceTimeout);
+        io.disconnect();
+        if (texture) gl.deleteTexture(texture);
+        if (ubo) gl.deleteBuffer(ubo);
+        if (vao) gl.deleteVertexArray(vao);
+        if (program) gl.deleteProgram(program);
+        const ext = gl.getExtension("WEBGL_lose_context");
+        if (ext) ext.loseContext();
+        if (canvas.parentElement === host) host.removeChild(canvas);
+      };
+    } catch {
+      return () => {
+        if (canvas.parentElement === host) host.removeChild(canvas);
+      };
+    }
+  }, []);
+
+  const computedFontSize =
+    fontSize ?? Math.max(15, Math.min(28, Math.round(cardWidthPx * 0.056)));
+  const isVertical = Array.isArray(inscription);
+  const verticalLines = isVertical ? inscription : [];
+  const horizontalText = !isVertical ? inscription : "";
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const el = cardRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    const lx = e.clientX - rect.left;
+    const ly = e.clientY - rect.top;
+    pointerPxRef.current = { x: lx, y: ly };
+    const nx = (lx / rect.width) * 2 - 1;
+    const ny = (ly / rect.height) * 2 - 1;
+    interactionRef.current.normX = Math.max(-1, Math.min(1, nx));
+    interactionRef.current.normY = Math.max(-1, Math.min(1, ny));
+  };
+
+  const clampedDimming = Math.max(0, Math.min(0.75, shaderDimming));
+  const glareEnabled = enableGlare && holoIntensity > 0;
 
   return (
     <div
       ref={cardRef}
-      data-card-id={cardId}
-      style={{
-        position: "relative",
-        width: fillParent ? "100%" : "100%",
-        height: fillParent ? "100%" : "auto",
-        maxWidth: fillParent ? "100%" : componentWidth,
-        aspectRatio: fillParent ? "auto" : aspectRatio,
-        borderRadius: currentBorderRadius,
-        outline: `${currentOutlineWidth} solid ${currentOutlineColor}`,
-        transition: transitionEffect,
-        overflow: "hidden",
-        backgroundColor,
-        boxSizing: "border-box",
-      }}
+      data-testid="wonderland-card-root"
+      onPointerMove={handlePointerMove}
       onMouseEnter={() => {
         setHovered(true);
         onHover?.();
       }}
       onMouseLeave={() => {
         setHovered(false);
-        setActive(false);
+        setPressed(false);
+        pointerPxRef.current = null;
+        interactionRef.current.normX = 0;
+        interactionRef.current.normY = 0;
         onUnhover?.();
       }}
       onMouseDown={() => {
-        setActive(true);
+        setPressed(true);
         onClick?.();
       }}
       onMouseUp={() => {
-        setActive(false);
+        setPressed(false);
         onRelease?.();
       }}
+      className="relative select-none cursor-pointer transition-[box-shadow] duration-300"
+      style={{
+        width: "100%",
+        height: fillParent ? "100%" : "auto",
+        maxWidth: fillParent ? "100%" : componentWidth,
+        aspectRatio: fillParent ? "auto" : aspectRatio,
+        borderRadius,
+        backgroundColor: "transparent",
+        outline: "1px solid transparent",
+        backfaceVisibility: "hidden",
+        WebkitBackfaceVisibility: "hidden",
+        boxShadow: hovered
+          ? "0 28px 64px -14px rgba(0, 0, 0, 0.85), 0 10px 28px -10px rgba(255, 255, 255, 0.08)"
+          : "0 16px 38px -14px rgba(0, 0, 0, 0.78)",
+        transformStyle: "flat",
+        willChange: "transform",
+      }}
     >
-      {/* Background */}
-      <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
-        <Tranquiluxe {...currentTranquiluxeProps} />
-      </div>
-
-      {/* Overlay */}
+      {/* Single Anti-Aliased Clipped Card Surface */}
       <div
+        className="relative h-full w-full overflow-hidden"
         style={{
-          position: "absolute",
-          inset: 0,
+          borderRadius,
           backgroundColor,
-          opacity: isHovered ? 0 : 1,
-          pointerEvents: "none",
-          transition: "opacity 0.7s cubic-bezier(.45,.03,.52,1.01)",
-          zIndex: 1,
-        }}
-      />
-
-      {/* Image */}
-      <div
-        style={{
-          position: "absolute",
-          top: "50%",
-          left: "50%",
-          height: `${imageHeightPercentage}%`,
-          width: "auto",
-          aspectRatio: "1/1",
-          transform: "translate(-50%, -50%)",
-          zIndex: 2,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          pointerEvents: "none",
+          isolation: "isolate",
+          backfaceVisibility: "hidden",
+          WebkitBackfaceVisibility: "hidden",
         }}
       >
-        <img
-          src={imageSrc}
-          alt={imageAlt}
+        {/* Layer 1: Enpixelment Matrix Pages WebGL2 Shader */}
+        <div
+          ref={canvasHostRef}
+          className="pointer-events-none absolute inset-0 z-0"
+        />
+
+        {/* Layer 2: Ryan Mulligan <pixel-canvas> Radial Shimmer Particle Matrix */}
+        <canvas
+          ref={pixelCanvasRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[1] h-full w-full"
+        />
+
+        {/* Layer 2b: Optional Luminous Radial Center Halo (only when glare is enabled) */}
+        {glareEnabled && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[2] transition-opacity duration-300"
+            style={{
+              opacity: hovered ? 0.68 : 0.28,
+              background:
+                "radial-gradient(circle at 50% 48%, rgba(161, 159, 229, 0.2) 0%, rgba(71, 118, 203, 0.12) 36%, transparent 72%)",
+            }}
+          />
+        )}
+
+        {/* Layer 3: Optional Shading Overlay (off by default — 0 darkening) */}
+        {clampedDimming > 0 && (
+          <div
+            className="pointer-events-none absolute inset-0 z-[2]"
+            style={{
+              background: `radial-gradient(circle at 50% 48%, rgba(5,5,5,${(
+                clampedDimming * 0.25
+              ).toFixed(3)}) 0%, rgba(5,5,5,${clampedDimming.toFixed(
+                3
+              )}) 100%)`,
+            }}
+          />
+        )}
+
+        {/* Layer 4: Opt-in Iridescent Hologram Sweep */}
+        {glareEnabled && (
+          <div
+            ref={prismOverlayRef}
+            className="pointer-events-none absolute inset-0 z-[3] mix-blend-color-dodge transition-opacity duration-300"
+            style={{
+              backgroundSize: "200% 200%",
+              opacity: 0,
+            }}
+          />
+        )}
+
+        {/* Layer 5: Opt-in Specular Overlay Glare */}
+        {glareEnabled && (
+          <div
+            ref={glareOverlayRef}
+            className="pointer-events-none absolute inset-0 z-[5] mix-blend-overlay transition-opacity duration-300"
+            style={{ opacity: 0 }}
+          />
+        )}
+
+        {/* Layer 6: Floating Artwork */}
+        <div
+          className="pointer-events-none absolute left-1/2 top-1/2 z-[4] flex -translate-x-1/2 -translate-y-1/2 items-center justify-center"
           style={{
-            position: "absolute",
-            inset: 0,
-            width: "100%",
-            height: "100%",
-            objectFit: "contain",
-            borderRadius: currentBorderRadius,
-            background: "none",
-            border: "none",
-            filter: "none",
-            transition: "filter 0.45s cubic-bezier(.45,.03,.52,1.01)",
+            height: `${imageHeightPercentage}%`,
+            aspectRatio: "1 / 1",
+            transform: `translate(-50%, -50%) scale(${hovered ? 1.03 : 1})`,
+            transition: "transform 260ms cubic-bezier(0.22, 1, 0.36, 1)",
           }}
-          draggable={false}
+        >
+          <img
+            src={imageSrc}
+            alt={imageAlt}
+            draggable={false}
+            className="h-full w-full object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.68)]"
+          />
+        </div>
+
+        {/* Layer 7: Symmetrical Corner Inscriptions */}
+        {isVertical ? (
+          <>
+            <div
+              className="pointer-events-none absolute left-4 top-4 z-[6] flex flex-col font-serif tracking-[0.22em]"
+              style={{
+                color: textColor,
+                fontSize: `${computedFontSize}px`,
+                fontWeight: 700,
+                textShadow: "0 2px 14px rgba(0,0,0,0.78)",
+              }}
+            >
+              {verticalLines.map((line, i) => (
+                <span key={`top-${i}`}>{line}</span>
+              ))}
+            </div>
+            <div
+              className="pointer-events-none absolute bottom-4 right-4 z-[6] flex rotate-180 flex-col font-serif tracking-[0.22em]"
+              style={{
+                color: textColor,
+                fontSize: `${computedFontSize}px`,
+                fontWeight: 700,
+                textShadow: "0 2px 14px rgba(0,0,0,0.78)",
+              }}
+            >
+              {verticalLines.map((line, i) => (
+                <span key={`bot-${i}`}>{line}</span>
+              ))}
+            </div>
+          </>
+        ) : (
+          <>
+            <div
+              className="pointer-events-none absolute inset-x-0 top-4 z-[6] text-center font-serif tracking-[0.2em]"
+              style={{
+                color: textColor,
+                fontSize: `${computedFontSize}px`,
+                fontWeight: 700,
+                textShadow: "0 2px 14px rgba(0,0,0,0.78)",
+              }}
+            >
+              {horizontalText}
+            </div>
+            <div
+              className="pointer-events-none absolute inset-x-0 bottom-4 z-[6] rotate-180 text-center font-serif tracking-[0.2em]"
+              style={{
+                color: textColor,
+                fontSize: `${computedFontSize}px`,
+                fontWeight: 700,
+                textShadow: "0 2px 14px rgba(0,0,0,0.78)",
+              }}
+            >
+              {horizontalText}
+            </div>
+          </>
+        )}
+        {/* Layer 8: Crisp Inset Hairline Border (prevents 3D tilt aliasing & corner bleed) */}
+        {enableStickerBorder && (
+          <div
+            ref={stickerRimRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[7]"
+            style={{
+              borderRadius,
+              padding: "1px",
+              opacity: hovered ? 0.72 : 0.36,
+              WebkitMask:
+                "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+              WebkitMaskComposite: "xor",
+              maskComposite: "exclude",
+              transition: "opacity 260ms ease",
+            }}
+          />
+        )}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[8] transition-[box-shadow] duration-300"
+          style={{
+            borderRadius,
+            boxShadow: `inset 0 0 0 1px ${hovered ? hoverBorderColor : borderColor}`,
+          }}
         />
       </div>
-
-      {/* Text */}
-      {isVertical ? (
-        <>
-          <div
-            style={{
-              position: "absolute",
-              top: textPaddingTop,
-              left: textPaddingLeft,
-              zIndex: 10,
-              display: "flex",
-              flexDirection: "column",
-              fontSize: `${computedFontSize}px`,
-              fontWeight: inscriptionFontWeight,
-              color: currentTextColor,
-              fontFamily: "serif",
-              userSelect: "none",
-              gap: `${verticalSpacing}px`,
-              letterSpacing,
-              pointerEvents: "none",
-              transition: "color 0.3s",
-            }}
-          >
-            {verticalLines.map((line, idx) => (
-              <div key={`vt-${idx}`}>{line}</div>
-            ))}
-          </div>
-          <div
-            style={{
-              position: "absolute",
-              bottom: textPaddingTop,
-              right: textPaddingLeft,
-              zIndex: 10,
-              display: "flex",
-              flexDirection: "column",
-              fontSize: `${computedFontSize}px`,
-              fontWeight: inscriptionFontWeight,
-              color: currentTextColor,
-              fontFamily: "serif",
-              userSelect: "none",
-              gap: `${verticalSpacing}px`,
-              letterSpacing,
-              transform: "rotate(180deg)",
-              pointerEvents: "none",
-              transition: "color 0.3s",
-            }}
-          >
-            {verticalLines.map((line, idx) => (
-              <div key={`vb-${idx}`}>{line}</div>
-            ))}
-          </div>
-        </>
-      ) : (
-        <>
-          <div
-            style={{
-              position: "absolute",
-              top: textPaddingTop,
-              left: 0,
-              right: 0,
-              zIndex: 10,
-              textAlign: "center",
-              fontSize: `${computedFontSize}px`,
-              fontWeight: inscriptionFontWeight,
-              color: currentTextColor,
-              fontFamily: "serif",
-              userSelect: "none",
-              letterSpacing,
-              pointerEvents: "none",
-              transition: "color 0.3s",
-            }}
-          >
-            {horizontalLine}
-          </div>
-          <div
-            style={{
-              position: "absolute",
-              bottom: textPaddingTop,
-              left: 0,
-              right: 0,
-              zIndex: 10,
-              textAlign: "center",
-              fontSize: `${computedFontSize}px`,
-              fontWeight: inscriptionFontWeight,
-              color: currentTextColor,
-              fontFamily: "serif",
-              userSelect: "none",
-              letterSpacing,
-              transform: "rotate(180deg)",
-              pointerEvents: "none",
-              transition: "color 0.3s",
-            }}
-          >
-            {horizontalLine}
-          </div>
-        </>
-      )}
     </div>
   );
 };

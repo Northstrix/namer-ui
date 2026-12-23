@@ -134,7 +134,7 @@ export default function TextSwapPreview() {
               style={{
                 boxShadow: "none",
                 background: "#7c3aed",
-                color: "#111014",
+                color: "#111111",
                 fontWeight: 700,
                 fontSize: "2.4rem",
                 minHeight: 100,

@@ -37,11 +37,11 @@ export default function RadioButton({
   onChange,
   value,
   defaultValue = options[0]?.value,
-  activeBg = "#393643",
+  activeBg = "#383838",
   activeFg = "#fff",
   inactiveBg = "none",
   inactiveFg = "#aaa",
-  hoverBg = "#23222a",
+  hoverBg = "#242424",
   gap = "14px",
   borderRadius = "8px",
   padding = "0 20px",
@@ -51,7 +51,7 @@ export default function RadioButton({
   itemGap = "8px",
   enableOutline = false,
   outlineWidth = "1px",
-  outlineColor = "#403d4d",
+  outlineColor = "#3d3d3d",
   height = "40px",
 }: RadioButtonProps) {
   const [internalValue, setInternalValue] = useState(defaultValue);

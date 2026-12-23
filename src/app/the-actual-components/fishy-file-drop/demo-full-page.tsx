@@ -95,7 +95,7 @@ export default function MyPage() {
             letterSpacing="4px"
             letterSpacingHover="9px"
             text="רחף עליי"
-            fishColor="#151419"
+            fishColor="#141414"
             fontFamily="'Varela Round', sans-serif"
             onFilesSelected={handleFilesSelected}
           />

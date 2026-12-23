@@ -26,8 +26,8 @@ export default function HalloweenSubmitCardDemo() {
           accentAdjacentColor="#5c00b3"
           accentGlow="rgba(160, 0, 255, 0.85)"
           secondInteractiveColor="#3c005c"
-          cardBg="#0a0010"
-          innerBg="#190028"
+          cardBg="#0a0a0a"
+          innerBg="#181818"
           textTitle="#f4e9ff"
           textDesc="#c8a2ff"
           isRTL

@@ -305,8 +305,8 @@ export default function RefinedChronicleButtonDemo() {
       <RefinedChronicleButton
         backgroundColor="#f4f4f5"
         hoverBackgroundColor="#e4e4e7"
-        textColor="#27272a"
-        hoverTextColor="#111827"
+        textColor="#262626"
+        hoverTextColor="#121212"
         fontWeight={400}
         onClick={() => handleClick(22)}
       >
@@ -407,7 +407,7 @@ export default function RefinedChronicleButtonDemo() {
         size="lg"
         backgroundColor="#d4d4d8"
         hoverBackgroundColor="#a1a1aa"
-        textColor="#111827"
+        textColor="#121212"
         onClick={() => handleClick(31)}
       >
         LargeGray
@@ -464,8 +464,8 @@ export default function RefinedChronicleButtonDemo() {
 
       {/* 36 - Titanium */}
       <RefinedChronicleButton
-        backgroundColor="#374151"
-        hoverBackgroundColor="#111827"
+        backgroundColor="#373737"
+        hoverBackgroundColor="#121212"
         textColor="#f9fafb"
         hoverTextColor="#e5e7eb"
         fontWeight={900}
@@ -498,8 +498,8 @@ export default function RefinedChronicleButtonDemo() {
 
       {/* 38 - RTL Lock */}
       <RefinedChronicleButton
-        backgroundColor="#0f172a"
-        hoverBackgroundColor="#1e293b"
+        backgroundColor="#101010"
+        hoverBackgroundColor="#1e1e1e"
         textColor="#38bdf8"
         hoverTextColor="#f0fdfa"
         borderColor="#38bdf8"

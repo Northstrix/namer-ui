@@ -49,7 +49,7 @@ export const SplashedPushNotifications = forwardRef<SplashedPushNotificationsHan
       style.innerHTML = `
         .wrapper { margin: 0; padding: 0; width: 100vw; height: 100vh; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-direction: column; }
         .buttonContainer { display: flex; }
-        .buttonContainer button { background-color: #fff; font-weight: bold; color: #1d2232; cursor: pointer; font-family: inherit; padding: 1rem; border-radius: 5px; border: 3px solid #fff; margin:14px; }
+        .buttonContainer button { background-color: #fff; font-weight: bold; color: #1c1c1c; cursor: pointer; font-family: inherit; padding: 1rem; border-radius: 5px; border: 3px solid #fff; margin:14px; }
         .buttonContainer button:hover { transform: scale(1.05); border: 3px solid #007fff; }
         .notificationContainer { display: flex; flex-direction: column; align-items: flex-end; position: fixed; bottom: ${lowestContainerBottomMarginAdjustment}; left: auto; right: 0; max-width: ${maxWidth}; z-index: 2000; }
         .rtlNotifications{ left: 0; right: auto; transform: scale(-1, 1); }

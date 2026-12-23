@@ -103,17 +103,17 @@ const ShowcaseCard: React.FC<{ item: ShowcaseItem; isRTL: boolean; t: (k: string
       target="_blank"
       rel="noopener noreferrer"
       onClick={handleCardClick}
-      className="group block p-4 rounded-xl border border-hsl(var(--border)) overflow-hidden transition-all duration-200"
+      className="group block p-4 rounded-xl border border-[var(--border-subtle)] bg-surface-base hover:bg-surface-card hover:border-[var(--border-strong)] shadow-[inset_0_1px_0_rgba(255,255,255,0.03)] overflow-hidden transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <div className="relative w-full" style={{ aspectRatio: "16 / 10" }}>
         {item.image ? (
           <img
             src={item.image}
             alt={name}
-            className="w-full h-full rounded-lg object-cover border border-hsl(var(--border))"
+            className="w-full h-full rounded-lg object-cover border border-border"
           />
         ) : (
-          <div className="w-full h-full rounded-lg border border-hsl(var(--border)) bg-gray-200" />
+          <div className="w-full h-full rounded-lg border border-border bg-surface-recessed" />
         )}
       </div>
       <div
@@ -182,8 +182,8 @@ export default function ShowcaseRoute() {
 
   return (
     <Suspense fallback={null}>
-      <UnblurringWrapper delay={1.5} duration={0.5}>
-        <div style={scrollContainerStyle} ref={scrollContainerRef}>
+      <UnblurringWrapper delay={0} duration={0.25}>
+        <div style={scrollContainerStyle} className="bg-surface-void" ref={scrollContainerRef}>
           {/* Sticky Header */}
           <div
             style={{
@@ -203,21 +203,21 @@ export default function ShowcaseRoute() {
                   { name: t("showcase"), link: getLinkWithLang("/showcase") },
                 ]}
                 homeRoute={getLinkWithLang("/")}
-                scrolledBg="hsl(var(--background))"
-                mobileBg="hsl(var(--background))"
+                scrolledBg="var(--surface-well)"
+                mobileBg="var(--surface-recessed)"
                 outlineColor="hsl(var(--border))"
                 navbarHoverOutline="var(--hovered-border)"
                 placeholderText={t("search_placeholder_text")}
                 shortcutKey="K"
                 onSearchStateChange={setIsSearchOpen}
                 scrollContainerRef={scrollContainerRef}
-                buttonBg="hsl(var(--background))"
+                buttonBg="var(--surface-base)"
                 buttonOutline="hsl(var(--border))"
                 buttonHoverBg="hsl(var(--accent))"
-                keyAreaBg="hsl(var(--background))"
+                keyAreaBg="var(--surface-card)"
                 keyAreaOutline="hsl(var(--border))"
                 keyAreaHoverOutline="var(--hovered-border)"
-                keyAreaHoverBg="hsl(var(--background))"
+                keyAreaHoverBg="var(--surface-elevated)"
                 buttonIconGap={28}
                 buttonHoverOutline="hsl(var(--accent))"
               />
@@ -232,9 +232,9 @@ export default function ShowcaseRoute() {
                 aria-label="Showcase content"
                 style={{ direction: isRTL ? "rtl" : "ltr", width: "100%", minHeight: "calc(100vh - 64px)" }}
               >
-                <header>
-                  <h1 className="text-4xl font-bold tracking-tight">{t("showcase")}</h1>
-                  <p className="mt-2 text-lg text-muted-foreground">{t("showcase_index_description")}</p>
+                <header className="rounded-xl border border-[var(--border-subtle)] bg-surface-base shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] px-6 py-6 sm:px-8 sm:py-7">
+                  <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">{t("showcase")}</h1>
+                  <p className="mt-2 text-base sm:text-lg text-muted-foreground max-w-3xl">{t("showcase_index_description")}</p>
                 </header>
 
                 <div

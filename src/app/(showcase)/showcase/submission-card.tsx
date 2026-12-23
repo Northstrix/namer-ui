@@ -36,14 +36,14 @@ export default function SubmissionCard({ isRTL, link }: { isRTL: boolean, link: 
       href={link}
       target="_blank"
       rel="noopener noreferrer"
-      className="group block p-4 rounded-xl border border-border overflow-hidden transition-all duration-200"
+      className="group block p-4 rounded-xl border border-border bg-surface-base hover:bg-surface-elevated hover:border-[var(--hovered-border)] overflow-hidden transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       initial="initial"
       whileHover="animate"
       onHoverStart={() => plusIconRef.current?.startAnimation()}
       onHoverEnd={() => plusIconRef.current?.stopAnimation()}
     >
       <div className="relative w-full" style={{ aspectRatio: '16/10' }}>
-        <div className="w-full h-full rounded-lg border border-border bg-[#111] relative grid place-items-center"
+        <div className="w-full h-full rounded-lg border border-border bg-surface-recessed relative grid place-items-center"
         style={{ transform: isRTL ?'scaleX(-1)' : "none" }}
         >
           

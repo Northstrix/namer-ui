@@ -45,28 +45,29 @@ export default function ComponentsLayout({
                   external: true,
                 },
                 { name: t("showcase"), link: getLinkWithLang("/showcase") },
+                { name: t("attribution"), link: getLinkWithLang("/attribution") },
               ]}
               homeRoute={getLinkWithLang("/")}
-              scrolledBg="hsl(var(--background))"
-              mobileBg="hsl(var(--background))"
+              scrolledBg="var(--surface-well)"
+              mobileBg="var(--surface-recessed)"
               outlineColor="hsl(var(--border))"
               navbarHoverOutline="var(--hovered-border)"
               placeholderText={t("search_placeholder_text")}
               shortcutKey="K"
-              buttonBg="hsl(var(--background))"
+              buttonBg="var(--surface-base)"
               buttonOutline="hsl(var(--border))"
               buttonHoverBg="hsl(var(--accent))"
-              keyAreaBg="hsl(var(--background))"
+              keyAreaBg="var(--surface-card)"
               keyAreaOutline="hsl(var(--border))"
               keyAreaHoverOutline="var(--hovered-border)"
-              keyAreaHoverBg="hsl(var(--background))"
+              keyAreaHoverBg="var(--surface-elevated)"
               buttonIconGap={28}
               buttonHoverOutline="hsl(var(--accent))"
             />
           </LimitedWidthWrapper>
         </div>
 
-        <main className="flex-1 overflow-y-auto overflow-x-hidden px-4">
+        <main className="flex-1 overflow-y-auto overflow-x-hidden bg-surface-void px-4">
           {children}
         </main>
       </div>
@@ -76,7 +77,7 @@ export default function ComponentsLayout({
   return (
     <div className="flex h-screen overflow-hidden">
       <AppSidebar key={pathname} />
-      <main className="flex-1 overflow-y-auto overflow-x-hidden px-8">
+      <main className="flex-1 overflow-y-auto overflow-x-hidden bg-surface-void px-8">
         {children}
       </main>
     </div>

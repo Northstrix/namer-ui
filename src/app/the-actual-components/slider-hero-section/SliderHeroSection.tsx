@@ -67,6 +67,7 @@ const SliderHeroSection: React.FC<SliderHeroSectionProps> = ({
   const [activeIndex, setActiveIndex] = useState(0);
   const [isMobileView, setIsMobileView] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const [inView, setInView] = useState(true);
   const containerRef = useRef<HTMLDivElement>(null);
   const imagesRef = useRef<HTMLDivElement>(null);
   const optionsRef = useRef<HTMLDivElement>(null);
@@ -84,7 +85,20 @@ const SliderHeroSection: React.FC<SliderHeroSectionProps> = ({
   }, [desktopVersionBottomThreshold]);
 
   useEffect(() => {
-    if (!isHovered) {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        setInView(entries[0]?.isIntersecting ?? true);
+      },
+      { threshold: 0.05 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isHovered && inView) {
       intervalRef.current = setInterval(() => {
         setActiveIndex((prevIndex) => (prevIndex + 1) % showcaseOptions.length);
       }, imageChangeInterval);
@@ -94,7 +108,7 @@ const SliderHeroSection: React.FC<SliderHeroSectionProps> = ({
         clearInterval(intervalRef.current);
       }
     };
-  }, [isHovered, imageChangeInterval, showcaseOptions.length]);
+  }, [isHovered, inView, imageChangeInterval, showcaseOptions.length]);
 
   useEffect(() => {
     if (imagesRef.current) {

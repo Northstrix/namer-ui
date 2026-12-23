@@ -557,18 +557,20 @@ export default function WordCard({
           font-weight: ${wordWeight};
           font-family: var(--font-headline, system-ui, sans-serif);
         }
-        #${cardId} .viewport-scroll::-webkit-scrollbar { width: 6px; }
+        #${cardId} .viewport-scroll { scrollbar-width: thin; scrollbar-color: #3d3d3d #0e0e0e; }
+        #${cardId} .viewport-scroll::-webkit-scrollbar { width: 7px; }
         #${cardId} .viewport-scroll::-webkit-scrollbar-track {
-          background: rgba(255,255,255,0.05);
-          border-radius: 3px;
+          background: #0e0e0e;
+          border-radius: 9999px;
+          box-shadow: inset 0 0 0 1px #1a1a1a;
         }
         #${cardId} .viewport-scroll::-webkit-scrollbar-thumb {
-          background: rgba(255,255,255,0.3);
-          border-radius: 3px;
-          border: 1px solid rgba(0,0,0,0.3);
+          background: linear-gradient(180deg, #3c3c3c 0%, #2a2a2a 100%);
+          border-radius: 9999px;
+          border: 1px solid #0e0e0e;
         }
         #${cardId} .viewport-scroll::-webkit-scrollbar-thumb:hover {
-          background: rgba(255,255,255,0.5);
+          background: linear-gradient(180deg, #565656 0%, #404040 100%);
         }
       `}</style>
 

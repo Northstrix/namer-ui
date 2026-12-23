@@ -159,7 +159,7 @@ const PlusIconRotate: React.FC<PlusIconRotateProps> = ({
 interface SubmitCardProps {
   id?: string;
   isRTL?: boolean;
-  link: string;
+  link?: string;
   title: string;
   description: string;
   imageSrc?: string;
@@ -208,11 +208,14 @@ export default function SubmitCard({
   const baseTextAlign = centerContent ? "center" : isRTL ? "right" : "left";
   const showImage = imageSrc && !imageError;
 
+  const Wrapper = (link ? motion.a : motion.div) as React.ElementType;
+  const linkProps = link
+    ? { href: link, target: "_blank", rel: "noopener noreferrer" }
+    : {};
+
   return (
-    <motion.a
-      href={link}
-      target="_blank"
-      rel="noopener noreferrer"
+    <Wrapper
+      {...linkProps}
       dir={textDirection}
       className="group block p-4 overflow-hidden transition-all duration-200"
       style={{
@@ -355,6 +358,6 @@ export default function SubmitCard({
           {description}
         </p>
       </div>
-    </motion.a>
+    </Wrapper>
   );
 }

@@ -5,21 +5,33 @@ import {
   useState,
   useEffect,
   useRef,
+  useCallback,
   type CSSProperties,
 } from "react";
+import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
 import clsx from "clsx";
 
 import TruncatingNavbar from "@/components/CustomizedTruncatingNavbar";
 import LimitedWidthWrapper from "@/components/landing-page/limited-width-wrapper";
-import TwoColumnLayout from "@/components/landing-page/hero-section/two-column-layout";
-import SingleColumnLayout from "@/components/landing-page/hero-section/single-column-layout";
+import UnifiedHeroLayout from "@/components/landing-page/hero-section/two-column-layout";
+import HeroBackdrop from "@/components/landing-page/hero-section/HeroBackdrop";
 import UnblurringWrapper from "@/components/landing-page/hero-section/unblurringWrapper";
-import CapabilitiesShowcaseSection from "@/components/landing-page/capabilities-showcase-section/CapabilitiesShowcaseSection";
 import Footer from "@/components/landing-page/footer/Footer";
+import {
+  FOOTER_CAT_DELAY_MS,
+  FOOTER_MIN_VISIBLE_TOP_PX,
+  HERO_CAT_DELAY_MS,
+  hasFooterTopEnteredViewport,
+} from "@/components/landing-page/cat-vs-tree/catVsTreeUtils";
 
 import { useTranslation, useApp } from "@/context/app-context";
 import useIsRTL from "@/hooks/useIsRTL";
+
+const loadCatVsTreeOverlay = () =>
+  import("@/components/landing-page/cat-vs-tree/CatVsTreeOverlay");
+
+const LazyCatVsTreeOverlay = dynamic(loadCatVsTreeOverlay, { ssr: false });
 
 export default function LandingPage() {
   const t = useTranslation();
@@ -27,31 +39,32 @@ export default function LandingPage() {
   const isRTL = useIsRTL();
 
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const [scrollContainerEl, setScrollContainerEl] =
+    useState<HTMLDivElement | null>(null);
+  const [heroContainerEl, setHeroContainerEl] =
+    useState<HTMLDivElement | null>(null);
 
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [windowSize, setWindowSize] = useState<{
-    width: number;
-    height: number;
-  }>({
-    width: 0,
-    height: 0,
-  });
+  const [heroPreviewEl, setHeroPreviewEl] = useState<HTMLDivElement | null>(
+    null
+  );
+  const [footerEl, setFooterEl] = useState<HTMLElement | null>(null);
+  const [isWindowLoaded, setIsWindowLoaded] = useState(
+    typeof document !== "undefined" ? document.readyState === "complete" : false
+  );
+  const [areFontsReady, setAreFontsReady] = useState(false);
+  const [heroSpecimenReady, setHeroSpecimenReady] = useState(false);
+  const [heroDelayElapsed, setHeroDelayElapsed] = useState(false);
+  const [footerEntered80Px, setFooterEntered80Px] = useState(false);
+  const [footerDelayElapsed, setFooterDelayElapsed] = useState(false);
 
-  useEffect(() => {
-    const handleResize = () => {
-      setWindowSize({
-        width: window.innerWidth,
-        height: window.innerHeight,
-      });
-    };
+  const handleHeroReady = useCallback(() => {
+    setHeroSpecimenReady(true);
+  }, []);
 
-    handleResize();
-
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
+  const assignScrollRef = useCallback((el: HTMLDivElement | null) => {
+    scrollContainerRef.current = el;
+    setScrollContainerEl(el);
   }, []);
 
   useEffect(() => {
@@ -69,13 +82,133 @@ export default function LandingPage() {
     };
   }, []);
 
+  // Track document load + font readiness so all hero elements are loaded before the 2.7s countdown starts
+  useEffect(() => {
+    let cancelled = false;
+
+    const markLoaded = () => {
+      if (!cancelled) setIsWindowLoaded(true);
+    };
+
+    if (document.readyState === "complete") {
+      markLoaded();
+    } else {
+      window.addEventListener("load", markLoaded, { once: true });
+    }
+
+    const fontsObj = (document as unknown as { fonts?: { ready?: Promise<unknown> } }).fonts;
+    if (fontsObj?.ready) {
+      fontsObj.ready.then(() => {
+        if (!cancelled) setAreFontsReady(true);
+      });
+    } else {
+      setAreFontsReady(true);
+    }
+
+    // Fallback safety timer in case fonts.ready or WebGL callback is suppressed
+    const fallbackId = window.setTimeout(() => {
+      if (!cancelled) {
+        setIsWindowLoaded(true);
+        setAreFontsReady(true);
+      }
+    }, 1500);
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener("load", markLoaded);
+      window.clearTimeout(fallbackId);
+    };
+  }, []);
+
+  const allHeroElementsLoaded =
+    isWindowLoaded && areFontsReady && heroSpecimenReady && Boolean(heroPreviewEl);
+
+  // Wait 2.7s after all Hero elements have loaded, prefetching CatVsTreeOverlay chunk in the meantime
+  useEffect(() => {
+    if (!allHeroElementsLoaded) return;
+
+    void loadCatVsTreeOverlay();
+    const timerId = window.setTimeout(() => {
+      setHeroDelayElapsed(true);
+    }, HERO_CAT_DELAY_MS);
+
+    return () => window.clearTimeout(timerId);
+  }, [allHeroElementsLoaded]);
+
+  // Detect when at least 80px of Footer's top height enters the viewport
+  useEffect(() => {
+    if (!footerEl) {
+      setFooterEntered80Px(false);
+      return;
+    }
+
+    let rafCheckId = 0;
+    const evaluateFooter = () => {
+      rafCheckId = 0;
+      const rect = footerEl.getBoundingClientRect();
+      const entered = hasFooterTopEnteredViewport(
+        rect,
+        window.innerHeight,
+        FOOTER_MIN_VISIBLE_TOP_PX
+      );
+      setFooterEntered80Px(entered);
+    };
+
+    const scheduleEval = () => {
+      if (rafCheckId) return;
+      rafCheckId = window.requestAnimationFrame(evaluateFooter);
+    };
+
+    evaluateFooter();
+    const scrollTarget = scrollContainerEl || window;
+    scrollTarget.addEventListener("scroll", scheduleEval, { passive: true });
+    window.addEventListener("resize", scheduleEval, { passive: true });
+
+    let observer: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== "undefined") {
+      observer = new IntersectionObserver(scheduleEval, {
+        root: null,
+        threshold: [0, 0.05, 0.1, 0.25],
+      });
+      observer.observe(footerEl);
+    }
+
+    return () => {
+      if (rafCheckId) window.cancelAnimationFrame(rafCheckId);
+      scrollTarget.removeEventListener("scroll", scheduleEval);
+      window.removeEventListener("resize", scheduleEval);
+      observer?.disconnect();
+    };
+  }, [footerEl, scrollContainerEl]);
+
+  // Wait 3.2s after at least 80px of Footer top height has entered viewport before mounting on Footer
+  useEffect(() => {
+    if (!footerEntered80Px) {
+      setFooterDelayElapsed(false);
+      return;
+    }
+
+    void loadCatVsTreeOverlay();
+    const timerId = window.setTimeout(() => {
+      setFooterDelayElapsed(true);
+    }, FOOTER_CAT_DELAY_MS);
+
+    return () => window.clearTimeout(timerId);
+  }, [footerEntered80Px]);
+
+  const catPlacement: "hero" | "footer" | null =
+    footerDelayElapsed && footerEntered80Px && footerEl
+      ? "footer"
+      : heroDelayElapsed && heroPreviewEl
+      ? "hero"
+      : null;
+
   const getLinkWithLang = (href: string) =>
     lang === "en" ? href : `${href}?lang=${lang}`;
 
-  const shouldShowTwoColumn =
-    windowSize.width >= 1280 && windowSize.height >= 800;
-
   const scrollContainerStyle: CSSProperties = {
+    position: "relative",
+    zIndex: 10,
     height: "100vh",
     width: "100vw",
     overflowY: "auto",
@@ -94,18 +227,28 @@ export default function LandingPage() {
 
   return (
     <Suspense fallback={null}>
-      <UnblurringWrapper delay={1.5} duration={0.5}>
-        <div style={scrollContainerStyle} ref={scrollContainerRef}>
+      {catPlacement !== null && (
+        <LazyCatVsTreeOverlay
+          active={true}
+          placement={catPlacement}
+          anchorEl={catPlacement === "footer" ? footerEl : heroPreviewEl}
+          mirrored={lang === "he"}
+          scrollContainerEl={scrollContainerEl}
+        />
+      )}
+
+      <UnblurringWrapper delay={0} duration={0.2}>
+        <div style={scrollContainerStyle} ref={assignScrollRef}>
           {/* Sticky header */}
           <div
             style={{
               position: "sticky",
               top: 0,
-              zIndex: 20,
+              zIndex: 40,
               width: "100%",
             }}
           >
-            <LimitedWidthWrapper expandToFull={isSearchOpen}>
+            <LimitedWidthWrapper expandToFull={isSearchOpen} maxWidth="1648px">
               <TruncatingNavbar
                 icon="/logo.png"
                 appName={t("namer_ui")}
@@ -125,23 +268,25 @@ export default function LandingPage() {
                   },
                 ]}
                 homeRoute={getLinkWithLang("/")}
-                scrolledBg="hsl(var(--background))"
-                mobileBg="hsl(var(--background))"
+                scrolledBg="rgba(10, 10, 14, 0.9)"
+                mobileBg="var(--surface-recessed)"
                 outlineColor="hsl(var(--border))"
                 navbarHoverOutline="var(--hovered-border)"
                 placeholderText={t("search_placeholder_text")}
                 shortcutKey="K"
                 onSearchStateChange={setIsSearchOpen}
                 scrollContainerRef={scrollContainerRef}
-                buttonBg="hsl(var(--background))"
+                baseMaxWidth="1200px"
+                scrolledMaxWidth="1600px"
+                buttonBg="var(--surface-base)"
                 buttonOutline="hsl(var(--border))"
-                buttonHoverBg="hsl(var(--accent))"
-                keyAreaBg="hsl(var(--background))"
+                buttonHoverBg="var(--surface-elevated)"
+                keyAreaBg="var(--surface-card)"
                 keyAreaOutline="hsl(var(--border))"
                 keyAreaHoverOutline="var(--hovered-border)"
-                keyAreaHoverBg="hsl(var(--background))"
+                keyAreaHoverBg="var(--surface-hover)"
                 buttonIconGap={28}
-                buttonHoverOutline="hsl(var(--accent))"
+                buttonHoverOutline="var(--hovered-border)"
               />
             </LimitedWidthWrapper>
           </div>
@@ -168,7 +313,7 @@ export default function LandingPage() {
                     opacity: 0,
                   }}
                   transition={{
-                    duration: 0.5,
+                    duration: 0.35,
                     ease: "easeInOut",
                   }}
                   className="fixed inset-0 z-10 bg-black/40"
@@ -176,16 +321,28 @@ export default function LandingPage() {
               )}
             </AnimatePresence>
 
-            {shouldShowTwoColumn ? (
-              <TwoColumnLayout scrollContainerRef={scrollContainerRef} />
-            ) : (
-              <LimitedWidthWrapper>
-                <SingleColumnLayout />
-              </LimitedWidthWrapper>
-            )}
+            <div
+              ref={setHeroContainerEl}
+              className="relative w-full min-h-screen overflow-hidden bg-[#02101a] -mt-[56px] pt-[56px] min-[940px]:-mt-[64px] min-[940px]:pt-[64px]"
+            >
+              <HeroBackdrop
+                scrollContainerEl={scrollContainerEl}
+                heroContainerEl={heroContainerEl}
+                isRTL={isRTL}
+              />
+              <div className="relative z-10 pointer-events-none">
+                <UnifiedHeroLayout
+                  previewCardRef={setHeroPreviewEl}
+                  onHeroReady={handleHeroReady}
+                />
+              </div>
+            </div>
 
-            <CapabilitiesShowcaseSection />
-            <Footer />
+            <Footer
+              onFooterElement={setFooterEl}
+              contentMaxWidth="1548px"
+              showStarfield={true}
+            />
           </div>
         </div>
       </UnblurringWrapper>

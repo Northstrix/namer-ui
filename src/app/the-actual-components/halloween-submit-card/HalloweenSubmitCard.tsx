@@ -148,7 +148,7 @@ export const PlusIconRotate: React.FC<{
 interface HalloweenSubmitCardProps {
   id?: string;
   isRTL?: boolean;
-  link: string;
+  link?: string;
   title: string;
   description: string;
   imageSrc?: string;
@@ -187,8 +187,8 @@ export default function HalloweenSubmitCard({
   accentAdjacentColor = "#b13d00",
   accentGlow = "rgba(255,117,24,0.9)",
   secondInteractiveColor = "#5f1907",
-  cardBg = "#0a0501",
-  innerBg = "#110903",
+  cardBg = "#080808",
+  innerBg = "#121212",
   textTitle = "#fffbe6",
   textDesc = "#ffa94d",
 
@@ -210,7 +210,7 @@ export default function HalloweenSubmitCard({
 
   const showImage = !!imageSrc && !imageError;
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
     const x = e.clientX - rect.left - rect.width / 2;
     const y = e.clientY - rect.top - rect.height / 2;
@@ -238,12 +238,15 @@ export default function HalloweenSubmitCard({
   const cardShadow = hover ? hoverShadow : baseShadow;
   const textAlign = centerText ? "center" : isRTL ? "right" : "left";
 
+  const Wrapper = (link ? motion.a : motion.div) as React.ElementType;
+  const linkProps = link
+    ? { href: link, target: "_blank", rel: "noopener noreferrer" }
+    : {};
+
   return (
-    <motion.a
+    <Wrapper
       id={componentId}
-      href={link}
-      target="_blank"
-      rel="noopener noreferrer"
+      {...linkProps}
       dir={isRTL ? "rtl" : "ltr"}
       className="group block transition-all duration-400"
       onMouseMove={handleMouseMove}
@@ -364,6 +367,6 @@ export default function HalloweenSubmitCard({
           {description}
         </p>
       </div>
-    </motion.a>
+    </Wrapper>
   );
 }

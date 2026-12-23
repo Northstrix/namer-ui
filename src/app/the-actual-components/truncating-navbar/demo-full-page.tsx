@@ -11,7 +11,7 @@ export default function TruncatingNavbarDemo() {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   return (
-    <div ref={scrollRef} className="w-full h-screen overflow-y-auto p-6 bg-[#060507]">
+    <div ref={scrollRef} className="w-full h-screen overflow-y-auto p-6 bg-[#080808]">
       <div className="sticky top-0 z-20 w-full">
         <TruncatingNavbar
           icon="/logo.png"
@@ -24,8 +24,8 @@ export default function TruncatingNavbarDemo() {
             },
           ]}
           homeRoute="/"
-          scrolledBg="#151419"
-          mobileBg="#060507"
+          scrolledBg="#141414"
+          mobileBg="#080808"
           placeholderText={t("truncating_navbar_search_placeholder_text")}
           shortcutKey="M"
           desktopThreshold={1024}

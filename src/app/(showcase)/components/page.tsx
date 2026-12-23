@@ -11,6 +11,52 @@ import { BentoGrid } from "@/components/BentoGrid";
 import { useRouter } from "next/navigation";
 import { useMetrics } from "@/hooks/useMetrics";
 
+function ViewportDemoSlot({ children }: { children: React.ReactNode }) {
+  const hostRef = useRef<HTMLDivElement | null>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = hostRef.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        const near = entries[0]?.isIntersecting ?? false;
+        setVisible(near);
+      },
+      { rootMargin: "280px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={hostRef}
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+      onClick={(e) => e.stopPropagation()}
+    >
+      {visible ? (
+        children
+      ) : (
+        <div
+          aria-hidden="true"
+          className="h-full w-full bg-[#09090b]"
+        />
+      )}
+    </div>
+  );
+}
+
 export default function ComponentsPage() {
   const t = useTranslation();
   const { lang } = useApp();
@@ -73,11 +119,22 @@ export default function ComponentsPage() {
   return (
     <div ref={containerRef} className="space-y-8 py-8 w-full">
       {/* HEADER */}
-      <header>
-        <h1 className="text-4xl font-bold tracking-tight">{t("component_index")}</h1>
-        <p className="mt-2 text-lg text-muted-foreground">
-          {t("component_index_description")}
-        </p>
+      <header className="rounded-xl border border-[var(--border-subtle)] bg-surface-base shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] px-6 py-6 sm:px-8 sm:py-7">
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
+          <div>
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+              {t("component_index")}
+            </h1>
+            <p className="mt-2 text-base sm:text-lg text-muted-foreground max-w-3xl">
+              {t("component_index_description")}
+            </p>
+          </div>
+          <div className="rounded-md border border-[var(--border-subtle)] bg-surface-panel px-2.5 py-1 text-xs font-mono tabular-nums text-muted-foreground">
+            <span>{componentsMetadata.length}</span>
+            <span aria-hidden="true"> · </span>
+            <span>{t("components")}</span>
+          </div>
+        </div>
       </header>
 
       {/* COMPONENTS GRID */}
@@ -89,7 +146,7 @@ export default function ComponentsPage() {
           const imagePath = isImagePreview ? `/previews/${slug}.webp` : undefined;
           const imageFailed = imagePath && imageErrorMap[slug];
           const DemoComp = meta.demo;
-          const hasDemo = typeof DemoComp === "function";
+          const hasDemo = Boolean(DemoComp);
 
           let mediaNode: React.ReactNode = null;
           if (isImagePreview && !imageFailed) {
@@ -110,18 +167,9 @@ export default function ComponentsPage() {
             );
           } else if (hasDemo) {
             mediaNode = (
-              <div
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-                onClick={(e) => e.stopPropagation()} // prevent bubbling
-              >
+              <ViewportDemoSlot>
                 <DemoComp />
-              </div>
+              </ViewportDemoSlot>
             );
           } else {
             mediaNode = <FallbackDemo />;
@@ -133,7 +181,7 @@ export default function ComponentsPage() {
               id={slug}
               title={t(meta.title)}
               description={t(meta.description)}
-              parentBackgroundColor="#0a0a0a"
+              parentBackgroundColor="hsl(var(--background))"
               cardRounding={16}
               fontSizes={{ title: "1.03rem", description: "0.95rem" }}
               margins={{ title: "0 0 0.24em 0", description: "0 0 0.3em 0" }}
@@ -150,7 +198,7 @@ export default function ComponentsPage() {
               buttonBackgroundHoverColor="hsl(var(--foreground))"
               imageHoverZoom={1.2}
               titleColor="hsl(var(--foreground))"
-              descriptionColor="#e1e1e1"
+              descriptionColor="hsl(var(--muted-foreground))"
               titleLineClamp={1}
               descriptionLineClamp={2}
               tags={[]}

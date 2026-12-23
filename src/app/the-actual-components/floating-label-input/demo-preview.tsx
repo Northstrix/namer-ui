@@ -15,7 +15,7 @@ export default function ShowcaseFloatingLabelInputPreview() {
           label="Username"
           parentBackground="#fff"
           inputOutlineColor="#919191"
-          inputFocusOutlineColor="#2e2b36"
+          inputFocusOutlineColor="#2c2c2c"
           outlineWidth="3px"
           foregroundColor="#333"
           mutedForegroundColor="#888"

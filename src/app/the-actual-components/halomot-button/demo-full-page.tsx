@@ -53,7 +53,7 @@ export default function HalomotButtonDemo() {
       <div style={{ width: "52px" }}>
         <HalomotButton
           inscription=""
-          backgroundColor="#111014"
+          backgroundColor="#111111"
           gradient="linear-gradient(135deg, #a123f4, #603dec)"
           fillWidth={true}
           href="https://github.com/Northstrix"
