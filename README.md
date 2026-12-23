@@ -87,6 +87,8 @@ The existence of this project (at least in its current form) wouldn’t’ve bee
 
 [Google AI Studio](https://aistudio.google.com/)
 
+[Claude](https://www.claude.ai/)
+
 </br>
 The credit for each individual component (where applicable) is available on that component’s dedicated page.
 </br></br>
